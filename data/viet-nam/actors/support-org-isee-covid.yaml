@@ -1,0 +1,36 @@
+id: support-org-isee-covid
+name:
+  vi: Dự án ISEE-COVID – Hỗ trợ hệ sinh thái doanh nghiệp tạo tác động xã hội ứng phó COVID-19
+  en: ISEE-COVID project – Leveraging Viet Nam's Social Impact Business Ecosystem in Response to COVID-19
+alt_names:
+- ISEE-COVID
+- ISEE COVID
+type: support_org
+categories:
+- Doanh nghiệp tạo tác động xã hội (SIB)
+- Dự án phát triển quốc tế
+status: inactive
+website: https://iseecovid.vn/
+description:
+  vi: Dự án do Global Affairs Canada tài trợ, UNDP và Cục Phát triển doanh nghiệp (Bộ KH&ĐT) thực hiện; hỗ trợ hơn 400 SIB, tạo gần 15.000 việc làm; kết thúc 12/2024.
+  en: Funded by Global Affairs Canada, implemented by UNDP and the Agency for Enterprise Development (MPI); supported 400+ SIBs and nearly 15,000 jobs; concluded December 2024.
+history:
+- date: 2022-08
+  text: 'Chương trình SIB Innovation Champion Launchpad do FTU – FIIS triển khai: bootcamp Hà Nội 24–26/8/2022 và TP.HCM 28–30/8/2022, coaching đến 11/2022, Harvest Day 12/2022.'
+  source: https://www.facebook.com/sib.ftu.fiis
+- date: '2024-12-11'
+  text: 'SIB Connect 2024 tại Hà Nội khép lại dự án: hỗ trợ hơn 400 SIB (60% do phụ nữ dẫn dắt), tạo gần 15.000 việc làm cho nhóm yếu thế, mở rộng thị trường cho 68 SIB, 5 SIB huy động hơn 25,5 tỷ đồng, mạng lưới câu lạc bộ SIB hơn 500 thành viên, đào tạo 55 coach, nâng năng lực 87 tổ chức trung gian, hơn 300 cán bộ nhà nước.'
+  source: https://www.undp.org/vietnam/press-releases/sib-connect2024-weaving-future-social-impact-business-ecosystem
+- date: '2025-07-25'
+  text: Phát hành bản tiếng Anh Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023, sách trắng đầu tiên về SIB.
+  source: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023
+- date: '2026-08-20'
+  text: 'Diễn đàn "Business Beyond Profit" thuộc SIB Connect tại InnoEx 2026 (TP.HCM): một năm sau khi dự án kết thúc, nhiều SIB tiếp tục mở rộng thị trường, đối tác và nhà đầu tư.'
+  source: https://www.undp.org/vietnam/press-releases/business-beyond-profit-vietnamese-social-impact-businesses-show-how-impact-can-drive-business-growth
+region: viet-nam
+verification:
+  level: source_checked
+sources:
+- UNDP Việt Nam – thông cáo báo chí 11/12/2024 và 21/8/2026
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/press-releases/sib-connect2024-weaving-future-social-impact-business-ecosystem

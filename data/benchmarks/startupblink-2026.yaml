@@ -114,6 +114,11 @@ country:
     sources:
     - StartupBlink 2026
     source: StartupBlink 2026
+  - theme: Cấu trúc hệ sinh thái
+    text: Có 26.027 doanh nghiệp, hợp tác xã tạo tác động xã hội (SIB) năm 2021 (3% tổng số, giảm 57% so với 60.479 năm 2020 do COVID-19), sử dụng 342.426 lao động, 57% là nữ, thu nhập bình quân 6,3 triệu đồng/tháng, cao hơn mức chung 10%; tập trung nhiều nhất ở Hà Nội (9.682) và TP.HCM (7.801) giai đoạn 2017–2021; 84 tổ chức hỗ trợ SIB.
+    sources:
+    - Sách trắng SIB Việt Nam 2023 (AED – UNDP)
+    source: Sách trắng SIB Việt Nam 2023 (AED – UNDP)
   report_metrics:
     ecosystem_value_usd: 75100000000
     unicorns: 3

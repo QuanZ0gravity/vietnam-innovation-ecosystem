@@ -1,0 +1,18 @@
+id: international-undp-viet-nam
+name:
+  vi: Chương trình Phát triển Liên hợp quốc (UNDP) tại Việt Nam
+  en: United Nations Development Programme (UNDP) Viet Nam
+alt_names:
+- UNDP Việt Nam
+- UNDP Viet Nam
+type: international
+website: https://www.undp.org/vietnam
+description:
+  vi: Cơ quan phát triển của Liên hợp quốc; thực hiện dự án ISEE-COVID về doanh nghiệp tạo tác động xã hội, Youth Co:Lab và Accelerator Lab tại Việt Nam.
+  en: UN development agency; implements the ISEE-COVID social impact business project, Youth Co:Lab and the Accelerator Lab in Viet Nam.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- UNDP Việt Nam (undp.org/vietnam)
+source_url: https://www.undp.org/vietnam/press-releases/sib-connect2024-weaving-future-social-impact-business-ecosystem

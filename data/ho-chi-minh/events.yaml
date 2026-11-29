@@ -563,3 +563,17 @@
   source: https://sihub.gov.vn/events/106
   time: 13:00–17:30
   price: free
+- id: sib-connect-innoex-2026
+  title: Impact Forum "Business Beyond Profit" – SIB Connect tại InnoEx 2026
+  start: '2026-08-20'
+  end: '2026-08-20'
+  venue: InnoEx 2026, TP.HCM
+  category: ecosystem
+  organizer: UNDP Việt Nam, Chính phủ Canada
+  organizer_ids:
+  - international-undp-viet-nam
+  - support-org-innoex
+  - international-global-affairs-canada
+  url: https://www.undp.org/vietnam/press-releases/business-beyond-profit-vietnamese-social-impact-businesses-show-how-impact-can-drive-business-growth
+  summary: Diễn đàn về cách tác động xã hội, môi trường tạo giá trị kinh doanh; doanh nhân SIB, nhà đầu tư, doanh nghiệp, cơ quan nhà nước Việt Nam và Canada; khu trưng bày SIB Connect.
+  source: https://www.undp.org/vietnam/press-releases/business-beyond-profit-vietnamese-social-impact-businesses-show-how-impact-can-drive-business-growth

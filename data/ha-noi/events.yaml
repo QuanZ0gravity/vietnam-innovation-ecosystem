@@ -113,3 +113,17 @@
   month: 10
   summary: Diễn đàn thường niên của mạng lưới các trường đại học, cao đẳng về đổi mới sáng tạo và khởi nghiệp, quy tụ đại diện các trường, cơ quan quản lý, doanh nghiệp và quỹ đầu tư.
   source: https://vnei.edu.vn/
+- id: sib-connect-2024
+  title: 'SIB Connect 2024: Dệt tương lai hệ sinh thái doanh nghiệp tạo tác động xã hội'
+  start: '2024-12-11'
+  end: '2024-12-11'
+  venue: Hà Nội
+  category: ecosystem
+  organizer: UNDP Việt Nam, Cục Phát triển doanh nghiệp (dự án ISEE-COVID)
+  organizer_ids:
+  - support-org-isee-covid
+  - international-undp-viet-nam
+  - government-cuc-phat-trien-doanh-nghiep
+  url: https://www.undp.org/vietnam/press-releases/sib-connect2024-weaving-future-social-impact-business-ecosystem
+  summary: 'Đối thoại chính sách cấp cao và ngày hội thường niên của hệ sinh thái SIB, khép lại dự án ISEE-COVID: đối thoại chính sách, kết nối, tư vấn, triển lãm sản phẩm SIB.'
+  source: https://www.undp.org/vietnam/press-releases/sib-connect2024-weaving-future-social-impact-business-ecosystem

@@ -1,0 +1,17 @@
+id: international-global-affairs-canada
+name:
+  vi: Bộ Các vấn đề toàn cầu Canada (Global Affairs Canada)
+  en: Global Affairs Canada
+alt_names:
+- GAC
+type: international
+website: https://www.international.gc.ca/
+description:
+  vi: Bộ Ngoại giao, thương mại và phát triển của Canada; nhà tài trợ dự án ISEE-COVID về doanh nghiệp tạo tác động xã hội tại Việt Nam.
+  en: Canada's foreign affairs, trade and development ministry; funder of the ISEE-COVID social impact business project in Viet Nam.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/press-releases/sib-connect2024-weaving-future-social-impact-business-ecosystem
