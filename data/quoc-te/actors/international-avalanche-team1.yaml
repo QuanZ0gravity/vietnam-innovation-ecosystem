@@ -7,6 +7,7 @@ sectors:
 website: https://www.team1.network/
 description:
   vi: 'Mạng lưới toàn cầu của builder, nhà phát triển, cộng đồng Avalanche: workshop, hackathon, sự kiện.'
+  en: Global network of Avalanche builders, developers and community members, running workshops, hackathons and events.
 region: quoc-te
 verification:
   level: source_checked

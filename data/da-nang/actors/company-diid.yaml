@@ -7,6 +7,7 @@ sectors:
 website: https://diid.vn
 description:
   vi: Công ty trí tuệ dữ liệu tại Đà Nẵng, giúp tổ chức khai thác dữ liệu kinh doanh thành quyết định; đơn vị phát triển DiFlow.
+  en: Data intelligence company in Da Nang that helps organisations turn business data into decisions; developer of DiFlow.
 region: da-nang
 verification:
   level: source_checked

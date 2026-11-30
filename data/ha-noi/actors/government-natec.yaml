@@ -7,6 +7,7 @@ type: government
 website: https://natec.gov.vn/
 description:
   vi: Cơ quan thuộc Bộ KH&CN về phát triển thị trường công nghệ và doanh nghiệp khoa học công nghệ; đối tác của SIHUB.
+  en: Agency under the Ministry of Science and Technology responsible for developing the technology market and science and technology enterprises; a partner of SIHUB.
 region: ha-noi
 verification:
   level: source_checked
