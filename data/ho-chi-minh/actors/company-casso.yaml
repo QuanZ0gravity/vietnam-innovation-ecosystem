@@ -10,6 +10,7 @@ sectors:
 address: I.102D, Nhà A, Khu Công Nghệ Phần Mềm, Đường Nội Bộ Đại Học Quốc Gia Thành Phố Hồ Chí Minh, Khu Phố 6, Phường Linh Xuân, TP. Hồ Chí Minh
 description:
   vi: Doanh nghiệp khoa học và công nghệ tại TP.HCM, được Sở KH&CN TP.HCM cấp giấy chứng nhận.
+  en: Science and technology enterprise in Ho Chi Minh City, certified by the Ho Chi Minh City Department of Science and Technology.
 region: ho-chi-minh
 verification:
   level: source_checked
