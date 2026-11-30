@@ -1,0 +1,17 @@
+id: company-vinasamex
+name:
+  vi: VINASAMEX
+  en: VINASAMEX
+type: company
+categories:
+- Doanh nghiệp tạo tác động xã hội (SIB)
+status: active
+description:
+  vi: Sản xuất, xuất khẩu quế và hồi hữu cơ, chứng nhận Fair for Life, UEBT; 4 nhà máy ở Yên Bái, Lào Cai, Lạng Sơn, liên kết hơn 3.000 hộ nông dân, nhiều phụ nữ dân tộc thiểu số.
+  en: Organic cinnamon and star anise producer and exporter (Fair for Life, UEBT); four factories in Yen Bai, Lao Cai and Lang Son working with 3,000+ farming households.
+region: viet-nam
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023

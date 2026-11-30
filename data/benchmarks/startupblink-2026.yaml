@@ -114,6 +114,11 @@ country:
     sources:
     - StartupBlink 2026
     source: StartupBlink 2026
+  - theme: Cấu trúc hệ sinh thái
+    text: Có 26.027 doanh nghiệp, hợp tác xã tạo tác động xã hội (SIB) năm 2021 (3% tổng số, giảm 57% so với 60.479 năm 2020 do COVID-19), sử dụng 342.426 lao động, 57% là nữ, thu nhập bình quân 6,3 triệu đồng/tháng, cao hơn mức chung 10%; tập trung nhiều nhất ở Hà Nội (9.682) và TP.HCM (7.801) giai đoạn 2017–2021; 84 tổ chức hỗ trợ SIB.
+    sources:
+    - Sách trắng SIB Việt Nam 2023 (AED – UNDP)
+    source: Sách trắng SIB Việt Nam 2023 (AED – UNDP)
   report_metrics:
     ecosystem_value_usd: 75100000000
     unicorns: 3
@@ -242,6 +247,11 @@ cities:
     sources:
     - SIHUB
     source: SIHUB
+  - theme: Cấu trúc hệ sinh thái
+    text: "TP.HCM đứng thứ hai cả nước về số doanh nghiệp, hợp tác xã tạo tác động xã hội (SIB): bình quân 7.802 SIB giai đoạn 2017–2021, 9.640 năm 2020, giảm còn 1.275 năm 2021 do COVID-19."
+    sources:
+    - Sách trắng SIB Việt Nam 2023 (AED – UNDP)
+    source: Sách trắng SIB Việt Nam 2023 (AED – UNDP)
 - id: ha-noi
   name: Hà Nội
   url: https://www.startupblink.com/startup-ecosystem/hanoi-vn
@@ -329,6 +339,11 @@ cities:
     - StartupBlink 2026
     - Bản đồ hệ sinh thái
     source: StartupBlink 2026
+  - theme: Cấu trúc hệ sinh thái
+    text: "Hà Nội có nhiều doanh nghiệp, hợp tác xã tạo tác động xã hội (SIB) nhất cả nước: bình quân 9.682 SIB giai đoạn 2017–2021, 13.813 năm 2020, giảm còn 2.667 năm 2021 do COVID-19."
+    sources:
+    - Sách trắng SIB Việt Nam 2023 (AED – UNDP)
+    source: Sách trắng SIB Việt Nam 2023 (AED – UNDP)
 - id: da-nang
   name: Đà Nẵng
   url: https://www.startupblink.com/startup-ecosystem/da-nang-vn
@@ -479,3 +494,8 @@ cities:
     sources:
     - StartupBlink 2026
     source: StartupBlink 2026
+  - theme: Cấu trúc hệ sinh thái
+    text: "Hải Phòng nằm trong 10 địa phương nhiều doanh nghiệp, hợp tác xã tạo tác động xã hội (SIB) nhất: bình quân 800 SIB giai đoạn 2017–2021, 992 năm 2020, 335 năm 2021."
+    sources:
+    - Sách trắng SIB Việt Nam 2023 (AED – UNDP)
+    source: Sách trắng SIB Việt Nam 2023 (AED – UNDP)

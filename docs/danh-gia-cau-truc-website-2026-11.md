@@ -78,3 +78,26 @@ Tham chiếu: StartupBlink (trang quốc gia và thành phố), Algeria Ecosyste
 - Logo đã thu thập trong các đợt 1–3 vẫn dùng cho danh bạ, hồ sơ, ảnh chia sẻ.
 
 - Định hướng khi vẽ lại bản đồ hệ sinh thái: theo cách trình bày của trang Bản đồ thị trường AI (`/ban-do-ai/`): mỗi nhóm một khung, bên trong là các ô logo và tên, có số lượng, lọc theo địa phương, bấm sang hồ sơ (người điều phối đề xuất, 23/11/2026).
+
+## Cải thiện SEO, GEO theo GEO Check (27/11/2026)
+
+Điểm ban đầu: 52/100 (SEO và GEO), 36/100 (khả năng được AI trích dẫn), 0/100 (bảo mật email).
+- Thương hiệu thống nhất: tiêu đề, H1 trang chủ, schema dùng cùng tên "Bản đồ hệ sinh thái khởi nghiệp ĐMST Việt Nam".
+- Ghi tác giả: thẻ `author`, schema Organization (đơn vị xuất bản) và Person (người khởi xướng) trên mọi trang.
+- Schema: BreadcrumbList cho mọi trang con, Dataset cho trang Dữ liệu, WebSite có publisher và author.
+- Mô tả trang luôn dài 70–160 ký tự (tự cắt hoặc bổ sung khi dựng); `lastmod` trong sitemap không vượt ngày dựng.
+- Trang 404 có nút về trang chủ và các mục chính.
+- `llms.txt`, `llms-full.txt` (tóm tắt, trang chính, dữ liệu tải về, cách trích dẫn, tình hình có nguồn, sự kiện sắp tới).
+- `robots.txt` cho phép rõ các trình thu thập AI; `_headers` thêm các header bảo mật (nosniff, Referrer-Policy, X-Frame-Options, Permissions-Policy, HSTS, COOP).
+- Bảo mật email: cần thêm bản ghi DNS (SPF, DMARC) trên Cloudflare, xem hướng dẫn trong trao đổi.
+
+## Sửa theo báo cáo SEO & GEO Audit (geo.sald.io, 27/11/2026: 70%, hạng C)
+
+- Thực thể và thương hiệu: Organization có `description` trùng mô tả trang chủ, địa chỉ (Đà Nẵng, VN), `contactPoint` (biểu mẫu GitHub), Person riêng cho người khởi xướng; cấu hình trong `data/site.yaml` (thêm Wikidata, LinkedIn của dự án vào `same_as` khi có).
+- Nội dung trả lời trực tiếp: trang chủ thêm "Số liệu nổi bật" có dẫn nguồn ngoài (StartupBlink, WIPO, HOIP, NSSC, cổng dữ liệu mở), "Câu hỏi thường gặp" kèm schema FAQPage, ngày cập nhật hiển thị bằng `<time>`.
+- Cho trợ lý AI: `/index.md` (liên kết `rel="alternate" type="text/markdown"`), `/ai/summary.json`, `/.well-known/ai.txt`, `/.well-known/api-catalog`, `llms.txt` mở rộng trên 800 từ; `robots.txt` nêu rõ Googlebot, Applebot, các bot trích dẫn và dòng `Content-Signal`.
+- Nguồn cập nhật: `/feed.xml` (RSS sự kiện, cơ hội) liên kết trong `<head>`; `lastmod` lấy theo lịch sử git thật (tự `git fetch --unshallow` khi Cloudflare clone nông).
+- Head: `robots` có `max-image-preview:large`, `theme-color`, `manifest.json`, `apple-touch-icon`, `og:image:alt`; script `defer`.
+- Ảnh: logo có `alt` theo tên tổ chức; ảnh đầu tiên mỗi trang tải ngay với `fetchpriority="high"`.
+- Header: thêm Content-Security-Policy và Cache-Control cho tài nguyên tĩnh; `security.txt`, `humans.txt`.
+- Việc của chủ trang: tạo hồ sơ Wikidata và trang LinkedIn cho dự án rồi thêm vào `data/site.yaml`; DMARC, MTA-STS là bản ghi DNS.

@@ -1,0 +1,18 @@
+id: company-koto
+name:
+  vi: KOTO
+  en: KOTO
+type: company
+categories:
+- Doanh nghiệp tạo tác động xã hội (SIB)
+status: active
+website: https://www.koto.com.au/
+description:
+  vi: Doanh nghiệp xã hội đào tạo nghề nhà hàng – khách sạn cho thanh niên khó khăn, thành lập 1999, doanh nghiệp xã hội đầu tiên được công nhận (2016); gần 1.500 học viên, 100% có việc làm.
+  en: Social enterprise training disadvantaged youth in hospitality since 1999; first officially recognised social enterprise in Viet Nam (2016); nearly 1,500 trainees, 100% employed.
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023

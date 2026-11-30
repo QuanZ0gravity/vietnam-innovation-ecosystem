@@ -1,0 +1,17 @@
+id: company-htx-tam-ngoc
+name:
+  vi: Hợp tác xã xã Tam Ngọc
+  en: Tam Ngoc Commune Cooperative
+type: company
+categories:
+- Doanh nghiệp tạo tác động xã hội (SIB)
+status: active
+description:
+  vi: Hợp tác xã lập năm 2019 ven Hà Nội, trồng dược liệu, trà thảo dược (3 sản phẩm OCOP 4 sao) và spa An Phúc; 41 lao động, trong đó 36 người khuyết tật.
+  en: Cooperative founded in 2019 near Hanoi growing herbs and making herbal teas (three 4-star OCOP products) plus a herbal spa; 41 workers, 36 with disabilities.
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023

@@ -1,0 +1,17 @@
+id: government-cuc-phat-trien-doanh-nghiep
+name:
+  vi: Cục Phát triển doanh nghiệp (AED)
+  en: Agency for Enterprise Development (AED)
+alt_names:
+- AED
+- Cục Phát triển doanh nghiệp
+type: government
+description:
+  vi: Cơ quan quản lý nhà nước về phát triển doanh nghiệp (trước đây thuộc Bộ Kế hoạch và Đầu tư); đồng thực hiện dự án ISEE-COVID và chủ trì Sách trắng SIB 2023.
+  en: State agency for enterprise development (formerly under the Ministry of Planning and Investment); co-implemented ISEE-COVID and led the 2023 SIB White Book.
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023

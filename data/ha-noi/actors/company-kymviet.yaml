@@ -1,0 +1,18 @@
+id: company-kymviet
+name:
+  vi: KymViet
+  en: KymViet
+type: company
+categories:
+- Doanh nghiệp tạo tác động xã hội (SIB)
+status: active
+website: https://kymviet.com.vn/
+description:
+  vi: 'Doanh nghiệp thủ công do doanh nhân khuyết tật lập năm 2013: thú nhồi bông, quà tặng do nghệ nhân khiếm thính và khuyết tật vận động làm; doanh thu 2022 tăng 60%.'
+  en: Handicraft company founded in 2013 by an entrepreneur with a disability; products made by deaf and mobility-impaired artisans; 2022 revenue up 60%.
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023
