@@ -19,7 +19,7 @@ Quy tắc chính xác nằm trong [`schema/actor.schema.json`](../schema/actor.s
 | `address`, `coordinates` | | Địa chỉ; tọa độ `[kinh độ, vĩ độ]` để hiện trên bản đồ |
 | `coordinates_source` | | Nguồn và độ chính xác của tọa độ, ví dụ `OpenStreetMap 11/2026, số nhà` |
 | `description.vi`, `description.en` | | Mô tả tự viết, tối đa 400 ký tự |
-| `region` | có | Tỉnh, thành hoặc khu vực, ví dụ `da-nang`, `former-quang-nam` |
+| `region` | có | Tỉnh, thành theo 34 đơn vị hành chính cấp tỉnh sau sáp nhập 2025, viết không dấu, ví dụ `da-nang`, `can-tho`, `dong-nai`; danh sách trong `REGION_VI` của `tools/build.py`. Ngoài ra có `former-quang-nam`, `viet-nam` (cấp quốc gia hoặc chưa rõ tỉnh), `quoc-te` (nước ngoài) |
 | `place` | | Mã đơn vị hành chính trong `places.yaml` |
 | `verification.level` | có | `unverified`, `source_checked`, `org_confirmed`, `partner_verified` |
 | `verification.date`, `verification.by` | | Ngày và người, đơn vị xác minh |
