@@ -18,7 +18,7 @@
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
   var TYPES = ["startup", "fund", "incubator", "accelerator", "space", "support_org", "university", "government", "company", "international", "community", "media", "creator", "expert", "research"];
-  var REGIONS = ["da-nang", "former-quang-nam", "ha-noi", "ho-chi-minh", "hai-phong", "viet-nam", "quoc-te"];
+  var REGIONS = ["da-nang", "former-quang-nam", "ha-noi", "ho-chi-minh", "hai-phong", "an-giang", "bac-ninh", "ca-mau", "can-tho", "cao-bang", "dak-lak", "dien-bien", "dong-nai", "dong-thap", "gia-lai", "ha-tinh", "hue", "hung-yen", "khanh-hoa", "lai-chau", "lam-dong", "lang-son", "lao-cai", "nghe-an", "ninh-binh", "phu-tho", "quang-ngai", "quang-ninh", "quang-tri", "son-la", "tay-ninh", "thai-nguyen", "thanh-hoa", "tuyen-quang", "vinh-long", "viet-nam", "quoc-te"];
   var VERS = ["partner_verified", "org_confirmed", "source_checked", "unverified"];
   var STATUSES = ["active", "inactive", "unknown"];
   var HAS = ["logo", "website", "description", "linkedin"];
