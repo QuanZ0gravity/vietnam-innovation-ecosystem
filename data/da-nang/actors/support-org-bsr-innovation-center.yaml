@@ -1,0 +1,44 @@
+id: support-org-bsr-innovation-center
+name:
+  vi: Trung tâm Đổi mới sáng tạo BSR (BSR-IC)
+  en: BSR Innovation Center (BSR-IC)
+alt_names:
+- BSR-IC
+- BSR Innovation Center
+- Chi nhánh Công ty cổ phần Lọc hóa dầu Bình Sơn – Trung tâm Đổi mới sáng tạo BSR
+- Branch of Binh Son Refining and Petrochemical Joint Stock Company – BSR Innovation Center
+type: support_org
+categories:
+- Trung tâm ĐMST của doanh nghiệp
+- Nghiên cứu, phát triển sản phẩm
+sectors:
+- climate
+- ai
+- deeptech
+founded: 2025
+status: active
+address: Lô A2, A3, tầng 6, Tòa nhà ICT1, Khu CNTT tập trung Công viên phần mềm số 2, đường Như Nguyệt, phường Hải Châu, TP. Đà Nẵng
+description:
+  vi: Chi nhánh của BSR tại Đà Nẵng, thúc đẩy nghiên cứu khoa học, chuyển đổi số, AI và phát triển sản phẩm mới (nhiên liệu xanh như SAF, hydro xanh, polymer kỹ thuật); cầu nối BSR với viện, trường, startup công nghệ.
+  en: BSR branch in Da Nang driving research, digital transformation, AI and new products (green fuels such as SAF, green hydrogen, engineering polymers); bridges BSR with institutes, universities and tech startups.
+leadership:
+- role: Người đại diện
+  name: Trần Hải Ninh
+  source: Thông tin đăng ký chi nhánh, MST 4300378569-003 (người điều phối cung cấp, 11/2026)
+history:
+- date: '2025-06-23'
+  text: Thành lập theo Quyết định số 2216 của BSR.
+  source: Thông tin đăng ký chi nhánh, MST 4300378569-003 (người điều phối cung cấp, 11/2026)
+- date: '2025-06-27'
+  text: Chi nhánh bắt đầu hoạt động (MST 4300378569-003); địa chỉ công bố ban đầu tại Tòa nhà Công viên phần mềm Đà Nẵng, 02 Quang Trung.
+  source: Thông tin đăng ký chi nhánh, MST 4300378569-003 (người điều phối cung cấp, 11/2026)
+- date: 2025-07
+  text: 'Khai trương văn phòng tại Đà Nẵng: phát triển nhóm nghiên cứu chuyên đề, thí điểm đề tài gần thị trường, không gian sáng tạo mở cho kỹ sư, nhà nghiên cứu nội bộ; cơ chế "đặt hàng nghiên cứu" với đối tác bên ngoài.'
+  source: https://bsr.com.vn/w/trung-tam-doi-moi-sang-tao-dong-luc-moi-cua-bsr
+region: da-nang
+verification:
+  level: source_checked
+sources:
+- Website BSR (bsr.com.vn, bài 14/07/2025)
+- Thông tin đăng ký chi nhánh, MST 4300378569-003 (người điều phối cung cấp, 11/2026)
+source_url: https://bsr.com.vn/w/trung-tam-doi-moi-sang-tao-dong-luc-moi-cua-bsr

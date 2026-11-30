@@ -1,0 +1,37 @@
+id: company-bsr
+name:
+  vi: Tổng Công ty Lọc hóa dầu Việt Nam (BSR)
+  en: Binh Son Refining and Petrochemical (BSR)
+alt_names:
+- BSR
+- Công ty CP Lọc hóa dầu Bình Sơn
+- Lọc hóa dầu Bình Sơn
+- Binh Son Refining and Petrochemical Joint Stock Company
+type: company
+categories:
+- Lọc hóa dầu, năng lượng
+- Doanh nghiệp lớn có trung tâm ĐMST
+sectors:
+- climate
+- deeptech
+status: active
+website: https://bsr.com.vn/
+description:
+  vi: Doanh nghiệp vận hành Nhà máy Lọc dầu Dung Quất (Petrovietnam); trước là Công ty CP Lọc hóa dầu Bình Sơn, nay là Tổng Công ty Lọc hóa dầu Việt Nam. Lấy khoa học công nghệ, ĐMST và chuyển đổi số làm ba trụ cột phát triển.
+  en: Operator of the Dung Quat Refinery (Petrovietnam); formerly Binh Son Refining and Petrochemical JSC, now Vietnam Refining and Petrochemical Corporation. Science and technology, innovation and digital transformation are its three growth pillars.
+history:
+- date: 2022-07
+  text: Vận hành toàn diện hệ thống ERP, tích hợp báo cáo thông minh trên Power BI và Azure; hoàn tất 15 phân hệ quản trị.
+  source: https://bsr.com.vn/w/trung-tam-doi-moi-sang-tao-dong-luc-moi-cua-bsr
+- date: '2024'
+  text: 1.064 sản phẩm sáng tạo đăng ký chương trình "Đổi mới sáng tạo Dầu khí 2024–2028"; dẫn đầu Petrovietnam về sáng kiến giai đoạn 2021–2024.
+  source: https://bsr.com.vn/w/trung-tam-doi-moi-sang-tao-dong-luc-moi-cua-bsr
+- date: '2025-06-23'
+  text: Thành lập Chi nhánh Trung tâm Đổi mới sáng tạo BSR (BSR-IC) tại Đà Nẵng (Quyết định số 2216).
+  source: Thông tin đăng ký chi nhánh, MST 4300378569-003 (người điều phối cung cấp, 11/2026)
+region: viet-nam
+verification:
+  level: source_checked
+sources:
+- Website BSR (bsr.com.vn, bài 14/07/2025)
+source_url: https://bsr.com.vn/w/trung-tam-doi-moi-sang-tao-dong-luc-moi-cua-bsr
