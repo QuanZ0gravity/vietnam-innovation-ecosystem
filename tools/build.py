@@ -469,8 +469,17 @@ write("danh-ba/index.html", page("Danh bạ", dir_body, "dir", scripts=["map.js"
 
 # ---------- trang từng tác nhân ----------
 VIE_TYPE = {"research": "Viện, tổ chức KH&CN", "expert": "Chuyên gia", "startup": "Startup", "fund": "Quỹ đầu tư", "incubator": "Vườn ươm", "accelerator": "Chương trình tăng tốc", "space": "Không gian đổi mới sáng tạo", "support_org": "Tổ chức hỗ trợ khởi nghiệp", "university": "Trường, viện", "government": "Cơ quan nhà nước", "company": "Doanh nghiệp", "international": "Đối tác quốc tế", "community": "Cộng đồng", "media": "Truyền thông", "creator": "Dự án sáng tạo"}
-REGION_VI = {"da-nang": "Đà Nẵng", "former-quang-nam": "Khu vực Quảng Nam cũ", "ha-noi": "Hà Nội", "ho-chi-minh": "TP. Hồ Chí Minh",
-             "hai-phong": "Hải Phòng", "viet-nam": "Việt Nam", "quoc-te": "Quốc tế"}
+# Vùng: 4 thành phố có trang riêng, khu vực Quảng Nam cũ, rồi các tỉnh, thành còn lại trong 34 đơn vị hành chính cấp tỉnh
+# (Nghị quyết 202/2025/QH15), sau cùng là viet-nam (chưa rõ tỉnh hoặc cấp quốc gia) và quoc-te. Thứ tự này là thứ tự bảng thống kê.
+REGION_VI = {"da-nang": "Đà Nẵng", "former-quang-nam": "Khu vực Quảng Nam cũ", "ho-chi-minh": "TP. Hồ Chí Minh", "ha-noi": "Hà Nội",
+             "hai-phong": "Hải Phòng",
+             "an-giang": "An Giang", "bac-ninh": "Bắc Ninh", "ca-mau": "Cà Mau", "can-tho": "Cần Thơ", "cao-bang": "Cao Bằng", "dak-lak": "Đắk Lắk",
+             "dien-bien": "Điện Biên", "dong-nai": "Đồng Nai", "dong-thap": "Đồng Tháp", "gia-lai": "Gia Lai", "ha-tinh": "Hà Tĩnh", "hue": "Huế",
+             "hung-yen": "Hưng Yên", "khanh-hoa": "Khánh Hòa", "lai-chau": "Lai Châu", "lam-dong": "Lâm Đồng", "lang-son": "Lạng Sơn",
+             "lao-cai": "Lào Cai", "nghe-an": "Nghệ An", "ninh-binh": "Ninh Bình", "phu-tho": "Phú Thọ", "quang-ngai": "Quảng Ngãi",
+             "quang-ninh": "Quảng Ninh", "quang-tri": "Quảng Trị", "son-la": "Sơn La", "tay-ninh": "Tây Ninh", "thai-nguyen": "Thái Nguyên",
+             "thanh-hoa": "Thanh Hóa", "tuyen-quang": "Tuyên Quang", "vinh-long": "Vĩnh Long",
+             "viet-nam": "Việt Nam", "quoc-te": "Quốc tế"}
 SECT_VI = {k: vi for k, vi, _, _ in SECTORS}
 def richness(x):
     return (2 if x.get("logo") else 0) + (2 if (x.get("description") or {}).get("vi") else 0) + (1 if x.get("website") else 0) - (5 if x.get("status") == "inactive" else 0)
@@ -1286,7 +1295,7 @@ for a in actors:
 open(os.path.join(OUT, "data", "actors.csv"), "w", encoding="utf-8-sig", newline="").write(buf.getvalue())
 def pct(n, d): return f"{round(100 * n / d) if d else 0}%"
 q_rows = ""
-for r in ["da-nang", "former-quang-nam", "ho-chi-minh", "ha-noi", "hai-phong", "viet-nam", "quoc-te"]:
+for r in REGION_VI:
     xs = [a for a in actors if a["region"] == r]
     if not xs: continue
     n = len(xs)
