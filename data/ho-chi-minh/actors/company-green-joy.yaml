@@ -1,0 +1,17 @@
+id: company-green-joy
+name:
+  vi: Green Joy
+  en: Green Joy
+type: company
+categories:
+- Doanh nghiệp tạo tác động xã hội (SIB)
+status: active
+description:
+  vi: Tiên phong ống hút cỏ bàng ở Việt Nam và châu Á, phân hủy sinh học 100%, theo hướng kinh tế tuần hoàn; tạo việc làm cho hơn 100 lao động địa phương, 70% là phụ nữ.
+  en: Pioneer of 100% biodegradable Lepironia grass straws in Viet Nam and Asia with a circular model; 100+ local jobs, 70% women.
+region: ho-chi-minh
+verification:
+  level: source_checked
+sources:
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP, bản tiếng Anh 25/7/2025)
+source_url: https://www.undp.org/vietnam/publications/viet-nam-social-impact-business-white-book-2023
