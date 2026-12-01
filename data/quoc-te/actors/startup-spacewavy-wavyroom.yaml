@@ -1,0 +1,17 @@
+id: startup-spacewavy-wavyroom
+name:
+  vi: Spacewavy / Wavyroom
+type: startup
+sectors:
+- property
+website: http://www.wavyroom.com
+description:
+  vi: Thiết kế và sản xuất nhà mô-đun theo hướng công nghiệp hóa, sản phẩm hóa ngành xây dựng.
+  en: Designs and manufactures modular houses, towards industrialising and productising the construction sector.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026

@@ -1,0 +1,18 @@
+id: startup-jamit
+name:
+  vi: Jamit
+type: startup
+sectors:
+- ai
+website: https://jamit.app
+linkedin: https://www.linkedin.com/company/jamithq
+description:
+  vi: Nền tảng AI giúp người sáng tạo chuyển ý tưởng thành truyện, podcast, kịch truyền thanh và sách nói.
+  en: AI platform helping creators turn ideas into stories, podcasts, audio dramas and audiobooks.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026

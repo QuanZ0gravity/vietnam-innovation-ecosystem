@@ -1,0 +1,16 @@
+id: startup-vouchify
+name:
+  vi: Vouchify
+type: startup
+website: https://usevouchify.com/
+linkedin: https://www.linkedin.com/company/use-vouchify
+description:
+  vi: Hạ tầng B2B giúp cửa hàng địa phương chuyển dịch vụ một lần thành gói thuê bao, có doanh thu đều đặn.
+  en: B2B infrastructure helping local shops turn one-off services into subscription packages with recurring revenue.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026
