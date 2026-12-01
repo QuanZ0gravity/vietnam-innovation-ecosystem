@@ -1,0 +1,16 @@
+id: startup-ai-enterprise-platform
+name:
+  vi: AI Enterprise Platform
+type: startup
+sectors:
+- ai
+website: https://aizcorp.vn/
+region: ha-noi
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/davas-2026
+description:
+  vi: Nền tảng AI hợp nhất của AIZ giúp doanh nghiệp tích hợp dữ liệu và tự động hóa vận hành.
+  en: AIZ's unified AI platform helping businesses integrate data and automate operations.

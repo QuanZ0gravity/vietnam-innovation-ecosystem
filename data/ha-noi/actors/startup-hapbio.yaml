@@ -1,0 +1,19 @@
+id: startup-hapbio
+name:
+  vi: Hapbio
+alt_names:
+- HAPBIO
+type: startup
+sectors:
+- climate
+website: https://hapbio.com.vn
+description:
+  vi: Bao bì phân hủy sinh học hoàn toàn từ tinh bột thực vật, thay thế nhựa dùng một lần.
+  en: Fully biodegradable packaging made from plant starch, replacing single-use plastics.
+region: ha-noi
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/startup-wheel-2026
