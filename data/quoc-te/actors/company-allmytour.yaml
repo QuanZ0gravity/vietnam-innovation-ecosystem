@@ -1,0 +1,18 @@
+id: company-allmytour
+name:
+  vi: Allmytour
+type: company
+sectors:
+- ai
+- tourism
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- ALLMYTOUR
+description:
+  vi: Bedbank B2B ứng dụng AI kết nối đối tác du lịch với phòng khách sạn.
+  en: AI-powered B2B bedbank connecting travel partners with hotel rooms.

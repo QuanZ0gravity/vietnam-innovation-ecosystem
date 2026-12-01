@@ -1,0 +1,18 @@
+id: company-binaryus
+name:
+  vi: Binaryus
+type: company
+sectors:
+- ai
+- mobility
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- BINARYUS COMPANY
+description:
+  vi: Hệ điều hành ô tô định nghĩa bằng phần mềm (BINOS) và công cụ AI cho phát triển phần mềm xe.
+  en: Software-defined vehicle operating system (BINOS) and AI tools for vehicle software development.

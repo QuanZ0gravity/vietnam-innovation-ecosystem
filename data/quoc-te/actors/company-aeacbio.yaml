@@ -1,0 +1,20 @@
+id: company-aeacbio
+name:
+  vi: Aeacbio
+alt_names:
+- AEACBIO CO.,LTD.
+type: company
+sectors:
+- ai
+- deeptech
+website: https://aeacbio.com
+description:
+  vi: Chăm sóc cá nhân bằng AI kết hợp thiết bị pha chế theo yêu cầu.
+  en: AI-powered personal care combined with an on-demand formulation device.
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
