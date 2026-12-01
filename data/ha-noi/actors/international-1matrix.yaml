@@ -1,0 +1,15 @@
+id: international-1matrix
+name:
+  vi: 1Matrix
+type: company
+website: https://1matrix.org/
+website_status: Tên miền 1matrix.org không còn hoạt động (11/2026)
+description:
+  vi: Công ty công nghệ phát triển nền tảng blockchain Layer-1 'Make in Vietnam', cung cấp dịch vụ blockchain (BaaS) cho doanh nghiệp, cơ quan nhà nước và startup, và vận hành hạ tầng cho mạng dịch vụ blockchain đa chuỗi VBSN.
+  en: Technology company building a 'Make in Vietnam' Layer-1 blockchain, offering blockchain-as-a-service to businesses, government agencies and startups, and operating infrastructure for the VBSN multi-chain blockchain service network.
+region: ha-noi
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/web3-builders-summit-2026
