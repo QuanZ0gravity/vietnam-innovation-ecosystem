@@ -502,3 +502,11 @@ img.person{border-radius:50%!important;object-fit:cover!important;padding:0!impo
 .oh-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
 .oh-list a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:inherit}
 .oh-list a:hover{border-color:var(--sea)}.oh-list .nm{font-weight:600;flex:1}.oh-ico{color:var(--sea);display:inline-flex}
+.cld{margin:8px 0 10px}.cld-wrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.cld-map{display:block;width:100%;min-width:640px;height:auto}
+.cld-map .cld-cat{font-size:12px;font-weight:800;fill:var(--ink)}.cld-map .cld-t{fill:#fff;font-weight:700}.cld-map .cld-v{fill:#fff;opacity:.9}
+.cld-map .cld-more{font-size:11px;fill:var(--muted)}.cld-map rect:hover{opacity:.85}
+.cld-legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0}.cld-lg{display:inline-flex;align-items:center;gap:6px;font-size:.9rem}
+.cld-lg i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.cld-list{margin:8px 0 0;padding-left:0;list-style:none}.cld-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.cld-list .cld-pct{margin-left:auto}

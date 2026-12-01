@@ -1778,6 +1778,113 @@ def trend_chart(series, qs):
     return f'<div class="legend">{legend}</div><figure class="chart"><svg viewBox="0 0 {Wt} {Ht}" role="img" aria-label="Xu hướng theo quý">{g}</svg></figure><p class="small muted">Quý 4/2026 mới có số liệu tháng 10, 11.</p>'
 by_year = collections.Counter(i["month"].split()[-1] for i in MMI)
 top_q = {g: max(qs, key=lambda q: dict(s)[q] if False else 0) for g in TREND}
+# ---------- Bản đồ chi tiêu AI thực tế (Cledara Research, CC BY-NC 4.0) ----------
+def _squarify(items, x, y, w, h):
+    """items: [(value, payload)] giảm dần; trả về [(x, y, w, h, payload)] theo thuật toán squarified treemap."""
+    out = []; items = [it for it in items if it[0] > 0]
+    total = sum(v for v, _ in items)
+    if total <= 0 or w <= 0 or h <= 0: return out
+    scale = (w * h) / total
+    vals = [(v * scale, pl) for v, pl in items]
+    def worst(row, side):
+        s = sum(a for a, _ in row); mx = max(a for a, _ in row); mn = min(a for a, _ in row)
+        return max(side * side * mx / (s * s), (s * s) / (side * side * mn))
+    def layout(row, x, y, w, h):
+        s = sum(a for a, _ in row)
+        if w >= h:
+            cw = s / h; cy = y
+            for a, pl in row:
+                ch = a / cw; out.append((x, cy, cw, ch, pl)); cy += ch
+            return x + cw, y, w - cw, h
+        ch = s / w; cx = x
+        for a, pl in row:
+            cw = a / ch; out.append((cx, y, cw, ch, pl)); cx += cw
+        return x, y + ch, w, h - ch
+    row = []
+    while vals:
+        side = min(w, h); a = vals[0]
+        if not row or worst(row + [a], side) <= worst(row, side):
+            row.append(a); vals.pop(0)
+        else:
+            x, y, w, h = layout(row, x, y, w, h); row = []
+    if row: layout(row, x, y, w, h)
+    return out
+
+CLD_PATH = os.path.join(ROOT, "data", "benchmarks", "cledara-ai-market-map.json")
+cledara_html = ""
+if os.path.exists(CLD_PATH):
+    CLD = json.load(open(CLD_PATH, encoding="utf-8"))
+    _rows = [r for r in CLD["rows"] if r.get("payment_activity_share_pct") and r.get("category") not in (None, "Unknown")]
+    _cat = collections.defaultdict(list)
+    for r in _rows: _cat[r["category"]].append(r)
+    _cats = sorted(_cat.items(), key=lambda kv: -sum(r["payment_activity_share_pct"] for r in kv[1]))
+    CAT_VI = {"AI Platforms & Model Ops": "Nền tảng AI, vận hành mô hình", "Collaboration & Productivity": "Cộng tác, năng suất", "Marketing & Growth": "Marketing, tăng trưởng",
+              "Engineering & DevOps": "Kỹ thuật, DevOps", "Data & Analytics": "Dữ liệu, phân tích", "Sales & Revenue": "Bán hàng, doanh thu", "Customer Success & Support": "Chăm sóc, hỗ trợ khách hàng",
+              "Legal, Risk & Compliance": "Pháp lý, rủi ro, tuân thủ", "Finance & Accounting": "Tài chính, kế toán", "Operations & Supply Chain": "Vận hành, chuỗi cung ứng",
+              "IT & Security": "CNTT, bảo mật", "People Ops & Talent": "Nhân sự, tuyển dụng"}
+    CLS = {"AI-Native": ("AI gốc", "#0B6E69"), "AI-Embedded": ("AI tích hợp", "#C98A04"), "Hyperscaler": ("Hạ tầng đám mây lớn", "#6B4FA0")}
+    _tot = sum(r["payment_activity_share_pct"] for r in _rows)
+    _cls_tot = collections.Counter()
+    for r in _rows: _cls_tot[r["ai_classification"]] += r["payment_activity_share_pct"]
+    def _pct(v):
+        return (f"{v:.1f}" if v >= 1 else f"{v:.2f}" if v >= 0.1 else f"{v:.3f}").replace(".", ",") + "%"
+    W, H = 1000, 620
+    rects = _squarify([(sum(r["payment_activity_share_pct"] for r in rs), (c, rs)) for c, rs in _cats], 0, 0, W, H)
+    svg = [f'<svg class="cld-map" viewBox="0 0 {W} {H}" role="img" aria-label="Bản đồ chi tiêu AI theo nhóm, diện tích là tỷ lệ giao dịch mua phần mềm">']
+    for (x, y, w, h, (c, rs)) in rects:
+        csum = sum(r["payment_activity_share_pct"] for r in rs)
+        svg.append(f'<g><rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" fill="var(--surface)" stroke="var(--bg)" stroke-width="3"/>')
+        head = 20 if h > 46 and w > 70 else 0
+        if head:
+            _lab = f"{CAT_VI.get(c, c)} · {_pct(csum)}"
+            _maxc = int((w - 10) / 6.6)
+            if len(_lab) > _maxc: _lab = (_lab[: max(3, _maxc - 1)] + "…") if _maxc > 4 else ""
+            svg.append(f'<text x="{x+6:.1f}" y="{y+15:.1f}" class="cld-cat">{e(_lab)}<title>{e(CAT_VI.get(c, c))} · {_pct(csum)}</title></text>')
+        rs_sorted = sorted(rs, key=lambda r: -r["payment_activity_share_pct"])
+        ix, iy, iw, ih = x + 2, y + head + 1, max(0, w - 4), max(0, h - head - 3)
+        min_area = 260
+        area_per = (iw * ih) / csum if csum else 0
+        big = [r for r in rs_sorted if r["payment_activity_share_pct"] * area_per >= min_area][:40]
+        rest = [r for r in rs_sorted if r not in big]
+        items = [(r["payment_activity_share_pct"], r) for r in big]
+        if rest: items.append((sum(r["payment_activity_share_pct"] for r in rest), {"_rest": len(rest)}))
+        for (tx, ty, tw, th, r) in _squarify(items, ix, iy, iw, ih):
+            if r.get("_rest"):
+                svg.append(f'<rect x="{tx+1:.1f}" y="{ty+1:.1f}" width="{max(0,tw-2):.1f}" height="{max(0,th-2):.1f}" fill="var(--line)" rx="3"><title>{e(CAT_VI.get(c,c))}: thêm {r["_rest"]} công cụ</title></rect>')
+                if tw > 46 and th > 16: svg.append(f'<text x="{tx+5:.1f}" y="{ty+14:.1f}" class="cld-more">+{r["_rest"]}</text>')
+                continue
+            col = CLS.get(r["ai_classification"], ("", "#777"))[1]
+            svg.append(f'<rect x="{tx+1:.1f}" y="{ty+1:.1f}" width="{max(0,tw-2):.1f}" height="{max(0,th-2):.1f}" fill="{col}" rx="3"><title>#{r["rank"]} {e(r["product"])} · {_pct(r["payment_activity_share_pct"])} · {e(CLS.get(r["ai_classification"],("",))[0])} · {e(r.get("subcategory") or "")}</title></rect>')
+            if tw > 54 and th > 18:
+                fs = 15 if (tw > 160 and th > 60) else 12 if (tw > 90 and th > 34) else 10
+                name = r["product"] if len(r["product"]) * fs * 0.55 < tw - 8 else r["product"][: max(3, int((tw - 8) / (fs * 0.55)) - 1)] + "…"
+                svg.append(f'<text x="{tx+6:.1f}" y="{ty+fs+5:.1f}" class="cld-t" font-size="{fs}">{e(name)}</text>')
+                if th > fs * 2 + 14: svg.append(f'<text x="{tx+6:.1f}" y="{ty+2*fs+9:.1f}" class="cld-v" font-size="{max(9,fs-2)}">{_pct(r["payment_activity_share_pct"])}</text>')
+        svg.append("</g>")
+    svg.append("</svg>")
+    top = sorted(_rows, key=lambda r: -r["payment_activity_share_pct"])
+    claude, gpt = top[0], top[1]
+    legend = "".join(f'<span class="cld-lg"><i style="background:{col}"></i>{lab} {_pct(_cls_tot.get(k,0) / _tot * 100)}</span>' for k, (lab, col) in CLS.items())
+    det = ""
+    for c, rs in _cats:
+        rs = sorted(rs, key=lambda r: -r["payment_activity_share_pct"])
+        lis = "".join(f'<li><span class="muted small">#{r["rank"]}</span> <a href="{e(r["url"] or "#")}" rel="noopener nofollow" target="_blank">{e(r["product"])}</a> '
+                      f'<span class="tag">{e(CLS.get(r["ai_classification"],(r["ai_classification"],))[0])}</span> <span class="muted small">{e(r.get("subcategory") or "")}</span> <b class="cld-pct">{_pct(r["payment_activity_share_pct"])}</b></li>' for r in rs[:15])
+        det += (f'<details class="faq"><summary><h3>{e(CAT_VI.get(c, c))} · {_pct(sum(r["payment_activity_share_pct"] for r in rs))} · {len(rs)} công cụ</h3></summary>'
+                f'<ol class="cld-list">{lis}</ol>' + (f'<p class="small muted">và {len(rs)-15} công cụ khác.</p>' if len(rs) > 15 else "") + '</details>')
+    cledara_html = f"""<div class="cld">
+<h3 data-vi="Bản đồ chi tiêu AI thực tế của doanh nghiệp (Cledara, {e(fmt_date(CLD['updated']))})" data-en="Real-world AI spending map (Cledara)">Bản đồ chi tiêu AI thực tế của doanh nghiệp (Cledara, {e(fmt_date(CLD['updated']))})</h3>
+<p>Khác các bản đồ thị trường vẽ theo nhận định, bản đồ này đo <b>doanh nghiệp thực sự trả tiền cho công cụ AI nào</b>: diện tích mỗi ô là tỷ lệ của công cụ trong tổng số giao dịch mua, gia hạn phần mềm trên nền tảng quản lý chi tiêu Cledara trong 12 tháng gần nhất (số liệu đến {e(CLD['observation_through'])}).</p>
+<div class="kpis"><div class="kpi"><p class="kv">{_pct(claude['payment_activity_share_pct'])}</p><p class="kl">{e(claude['product'])}: khoảng 1/{round(100/claude['payment_activity_share_pct'])} lượt mua phần mềm</p></div>
+<div class="kpi"><p class="kv">{_pct(gpt['payment_activity_share_pct'])}</p><p class="kl">{e(gpt['product'])}</p></div>
+<div class="kpi"><p class="kv">{format(len(CLD['rows']), ',').replace(',', '.')}</p><p class="kl">công cụ được phân loại, {len(_cats)} nhóm</p></div>
+<div class="kpi"><p class="kv">{_pct(_tot)}</p><p class="kl">tổng các công cụ trên bản đồ trong toàn bộ chi tiêu phần mềm</p></div></div>
+<p class="cld-legend">{legend}</p>
+<div class="cld-wrap">{''.join(svg)}</div>
+<p class="small muted">Rê chuột (hoặc chạm) vào ô để xem hạng, tỷ lệ, phân loại. Ô xám là nhóm công cụ nhỏ được gộp.</p>
+{det}
+<p class="small muted" style="margin-top:12px">Nguồn: <a href="{e(CLD['page'])}" rel="noopener">Cledara Research – AI Market Map</a>, cập nhật {e(fmt_date(CLD['updated']))}, truy cập {e(fmt_date(CLD['accessed']))}. Dữ liệu theo giấy phép <a href="{e(CLD['license'])}" rel="noopener">CC BY-NC 4.0</a> (không dùng cho mục đích thương mại), không thuộc giấy phép CC BY 4.0 của bản đồ này. Dữ liệu phản ánh khách hàng của Cledara (chủ yếu doanh nghiệp tại châu Âu, Mỹ), không đại diện cho thị trường Việt Nam.</p>
+</div>"""
 lib = json.dumps([{"t": i["title"], "a": i["author"], "m": i["month"], "c": i["cat"], "g": i["group"], "u": i["url"]} for i in MMI], ensure_ascii=False).replace("</", "<\\/")
 gchips = "".join(f'<button type="button" class="chip sm" data-g="{g}">{e(GROUP_VI.get(g, g))}<b>{n}</b></button>' for g, n in bars)
 vn_layers_count = {k: len(ai_companies.get(k, [])) for k, *_ in AI_LAYERS}
@@ -1803,6 +1910,8 @@ aimap_body = f"""
 <h3 style="margin-top:24px" data-vi="Theo quý: năm chủ đề lớn" data-en="By quarter: five major topics">Theo quý: năm chủ đề lớn</h3>{trend_chart(series, qs)}
 <p class="small muted">Nguồn: <a href="{AIMM["repo"]}" rel="noopener">Awesome AI Market Maps</a> (Joy Larkin, giấy phép MIT), truy cập {AIMM["accessed"]}. Nhóm chủ đề do bản đồ này gộp lại từ {len({i["cat"] for i in MMI})} nhãn gốc.</p></section>
 <section id="thu-vien" class="sec"><h2 data-vi="Thư viện bản đồ AI toàn cầu" data-en="Global AI market map library">Thư viện bản đồ AI toàn cầu</h2>
+{cledara_html}
+<h3 style="margin-top:28px" data-vi="Tra cứu bản đồ thị trường AI" data-en="Search AI market maps">Tra cứu bản đồ thị trường AI</h3>
 <div class="bigsearch"><span class="bs-ico">{icon_svg_any("search", 20)}</span><input id="mmq" type="search" placeholder="Tìm theo tên bản đồ, tác giả, chủ đề…" autocomplete="off"></div>
 <div class="chiprow sm" id="mmg"><button type="button" class="chip sm on" data-g="">Tất cả<b>{len(MMI)}</b></button>{gchips}</div>
 <p class="small muted" id="mmc"></p><ul class="mm-lib" id="mml"></ul>
