@@ -1,0 +1,14 @@
+id: company-tovchain
+name:
+  vi: TOVchain
+type: company
+website: https://tovchain.vn/
+description:
+  vi: Đối tác của Swiss EP Việt Nam.
+  en: A partner of Swiss EP Vietnam.
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- swissep.org (22/11/2026)
+source_url: https://swissep.org/countries/vietnam
