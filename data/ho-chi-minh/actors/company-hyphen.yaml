@@ -1,0 +1,19 @@
+id: company-hyphen
+name:
+  vi: Hyphen
+type: company
+sectors:
+- ai
+- deeptech
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- Công ty TNHH Hyphen Duex
+- CÔNG TY TNHH HYPHEN DUEX HYPHEN DEUX
+description:
+  vi: 'Hyphen Deux: nghiên cứu chip vi điều khiển và chip AI SoC cho IoT.'
+  en: 'Hyphen Deux: research on microcontroller chips and AI SoC chips for IoT.'

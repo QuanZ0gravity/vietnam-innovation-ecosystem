@@ -1,0 +1,17 @@
+id: company-mstar
+name:
+  vi: Mstar
+type: company
+sectors:
+- ai
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- MSTAR CORP
+description:
+  vi: Hạ tầng công nghệ thông tin, bảo mật dữ liệu, AI và chuyển đổi số.
+  en: IT infrastructure, data security, AI and digital transformation.

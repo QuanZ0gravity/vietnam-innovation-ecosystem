@@ -1,0 +1,14 @@
+id: company-ngan-hang-uob-viet
+name:
+  vi: Ngân Hàng UOB Việt
+type: company
+sectors:
+- fintech
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- NGÂN HÀNG UOB VIỆT NAM
