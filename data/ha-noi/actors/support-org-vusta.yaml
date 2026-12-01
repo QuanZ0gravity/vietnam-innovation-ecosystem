@@ -1,0 +1,35 @@
+id: support-org-vusta
+name:
+  vi: Liên hiệp các Hội Khoa học và Kỹ thuật Việt Nam (VUSTA)
+  en: Vietnam Union of Science and Technology Associations (VUSTA)
+alt_names:
+- VUSTA
+- Liên hiệp Hội Việt Nam
+type: support_org
+categories:
+- Tổ chức khoa học và công nghệ
+- Mạng lưới hội ngành, liên hiệp hội tỉnh
+founded: 1983
+status: active
+website: https://vusta.vn/
+description:
+  vi: Tổ chức hội trong hệ thống Mặt trận Tổ quốc, thành lập 1983; 126 hội thành viên (92 hội ngành toàn quốc, 34 liên hiệp hội tỉnh, thành), hơn 500 đơn vị nghiên cứu, phát triển công nghệ, đào tạo.
+  en: Association within the Fatherland Front system, founded 1983; 126 member associations (92 national, 34 provincial), 500+ research, technology development and training units.
+leadership:
+- role: Chủ tịch
+  name: GS. VS. Châu Văn Minh
+  source: https://vietnam.vnanet.vn/vietnamese/tin-van/giai-thuong-sang-tao-ky-thuat-toan-quoc-phat-hien-boi-duong-nhieu-tai-nang-ve-khoa-hoc-cong-nghe-479891.html
+history:
+- date: '1983-07-29'
+  text: Thành lập theo Quyết định số 121 BT của Hội đồng Bộ trưởng, ban đầu có 15 hội thành viên.
+  source: https://vusta.vn/gioi-thieu-lien-hiep-cac-hoi-khoa-hoc-va-ky-thuat-viet-nam-p1.html
+- date: '2026-11-30'
+  text: Cùng VIFOTEC tổ chức Lễ tổng kết và trao giải Hội thi Sáng tạo kỹ thuật toàn quốc lần thứ 18 (2024–2025) tại Hà Nội; phát động Hội thi lần thứ 19 (2026–2027).
+  source: https://vietnam.vnanet.vn/vietnamese/tin-van/giai-thuong-sang-tao-ky-thuat-toan-quoc-phat-hien-boi-duong-nhieu-tai-nang-ve-khoa-hoc-cong-nghe-479891.html
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Website VUSTA (vusta.vn)
+- Báo ảnh Việt Nam/TTXVN, 01/12/2026
+source_url: https://vusta.vn/gioi-thieu-lien-hiep-cac-hoi-khoa-hoc-va-ky-thuat-viet-nam-p1.html

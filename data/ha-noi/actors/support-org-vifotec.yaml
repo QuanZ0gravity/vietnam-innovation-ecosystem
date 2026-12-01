@@ -1,0 +1,26 @@
+id: support-org-vifotec
+name:
+  vi: Quỹ Hỗ trợ sáng tạo kỹ thuật Việt Nam (VIFOTEC)
+  en: Vietnam Fund for Supporting Technological Creations (VIFOTEC)
+alt_names:
+- VIFOTEC
+- Quỹ VIFOTEC
+type: support_org
+categories:
+- Giải thưởng, hội thi sáng tạo kỹ thuật
+status: active
+website: https://vifotec.vn/
+description:
+  vi: Quỹ thuộc Liên hiệp các Hội KH&KT Việt Nam; tổ chức Hội thi Sáng tạo kỹ thuật toàn quốc hai năm một lần (hơn 10.000 giải pháp mỗi kỳ, 34 tỉnh, thành), giải thưởng và cuộc thi sáng tạo khoa học – công nghệ.
+  en: Fund under VUSTA; runs the biennial National Technical Innovation Contest (10,000+ solutions per round across 34 provinces), plus science and technology creativity awards and competitions.
+history:
+- date: '2026-11-30'
+  text: 'Hội thi lần thứ 18 (2024–2025): 443 giải pháp vào vòng toàn quốc ở 6 lĩnh vực; trao 84 giải (6 Nhất, 12 Nhì, 24 Ba, 42 Khuyến khích) và Giải thưởng WIPO.'
+  source: https://vietnam.vnanet.vn/vietnamese/tin-van/giai-thuong-sang-tao-ky-thuat-toan-quoc-phat-hien-boi-duong-nhieu-tai-nang-ve-khoa-hoc-cong-nghe-479891.html
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Website VIFOTEC (vifotec.vn)
+- Báo ảnh Việt Nam/TTXVN, 01/12/2026
+source_url: https://vifotec.vn/hoi-thi
