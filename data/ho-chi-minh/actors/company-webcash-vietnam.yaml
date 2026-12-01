@@ -1,0 +1,20 @@
+id: company-webcash-vietnam
+name:
+  vi: Webcash Vietnam
+alt_names:
+- Công ty TNHH Webcash Vietnam
+- CÔNG TY TNHH WEBCASH VIETNAM WEBCASH VIETNAM COMPANY LIMITED
+type: company
+sectors:
+- fintech
+website: https://webcashvietnam.com
+description:
+  vi: Giải pháp quản lý tài chính cho doanh nghiệp, thành viên Webcash Group.
+  en: Financial management solutions for businesses, a member of Webcash Group.
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
