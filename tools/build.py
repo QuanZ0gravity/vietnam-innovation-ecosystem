@@ -1885,6 +1885,81 @@ if os.path.exists(CLD_PATH):
 {det}
 <p class="small muted" style="margin-top:12px">Nguồn: <a href="{e(CLD['page'])}" rel="noopener">Cledara Research – AI Market Map</a>, cập nhật {e(fmt_date(CLD['updated']))}, truy cập {e(fmt_date(CLD['accessed']))}. Dữ liệu theo giấy phép <a href="{e(CLD['license'])}" rel="noopener">CC BY-NC 4.0</a> (không dùng cho mục đích thương mại), không thuộc giấy phép CC BY 4.0 của bản đồ này. Dữ liệu phản ánh khách hàng của Cledara (chủ yếu doanh nghiệp tại châu Âu, Mỹ), không đại diện cho thị trường Việt Nam.</p>
 </div>"""
+# ---------- State of AI Report 2026: tóm tắt, mô hình hóa ----------
+SOAI_PATH = os.path.join(ROOT, "data", "benchmarks", "state-of-ai-2026.yaml")
+soai_html = ""
+if os.path.exists(SOAI_PATH):
+    SO = yaml.safe_load(open(SOAI_PATH, encoding="utf-8"))
+    CH = SO["charts"]
+    def _num(v):
+        if v >= 1000: return format(int(round(v)), ",").replace(",", ".")
+        return (f"{v:.1f}" if v % 1 else f"{int(v)}").replace(".", ",") if v < 1000 else str(v)
+    COLS = {"us": "#0B6E69", "cn": "#C0392B", "a": "#2F6FB0", "b": "#C98A04", "c": "#0B6E69"}
+    def _hbar(items, unit="", log=False, w=640):
+        rows = len(items); bh, gap, lw = 28, 10, 270
+        H = rows * (bh + gap) + 6
+        vals = [it[1] for it in items]
+        import math
+        f = (lambda v: math.log10(max(v, 1)) + 1) if log else (lambda v: v)
+        mx = max(f(v) for v in vals) or 1
+        out = [f'<svg class="soai-ch" viewBox="0 0 {w} {H}" role="img">']
+        for k, it in enumerate(items):
+            lab, v = it[0], it[1]; col = COLS.get(it[2], "#0B6E69") if len(it) > 2 else "#0B6E69"
+            y = k * (bh + gap) + 3; bw = max(4, (w - lw - 110) * f(v) / mx)
+            out.append(f'<text x="{lw-8}" y="{y+bh*0.68:.1f}" text-anchor="end" class="soai-l">{e(lab)}</text>'
+                       f'<rect x="{lw}" y="{y}" width="{bw:.1f}" height="{bh}" rx="4" fill="{col}"/>'
+                       f'<text x="{lw+bw+6:.1f}" y="{y+bh*0.68:.1f}" class="soai-v">{_num(v)}{(" " + e(unit)) if unit else ""}</text>')
+        out.append("</svg>"); return "".join(out)
+    def _pair(items, l1, l2, unit=""):
+        rows = []
+        for lab, a, b in items:
+            rows.append((f"{lab} · {l1}", a, "a")); rows.append((f"{lab} · {l2}", b, "c"))
+        return _hbar(rows, unit)
+    def _share(items):
+        cols = ["#C98A04", "#2F6FB0", "#9AA5A8"]; x = 0; segs = []; leg = []
+        for k, (lab, v) in enumerate(items):
+            segs.append(f'<rect x="{x:.1f}" y="0" width="{v*6.4:.1f}" height="34" fill="{cols[k%3]}"/>')
+            if v > 8: segs.append(f'<text x="{x+8:.1f}" y="22" class="soai-in">{e(lab)} {_num(v)}%</text>')
+            leg.append(f'<span class="cld-lg"><i style="background:{cols[k%3]}"></i>{e(lab)} {_num(v)}%</span>'); x += v * 6.4
+        return f'<svg class="soai-ch" viewBox="0 0 640 34" role="img">{"".join(segs)}</svg><p class="cld-legend">{"".join(leg)}</p>'
+    def _fig(key, body, note=""):
+        c = CH[key]
+        return (f'<figure class="soai-fig"><figcaption><b>{e(c["title"])}</b> <span class="muted small">(slide {c["page"]})</span></figcaption>{body}'
+                + (f'<p class="small muted">{e(note)}</p>' if note else "") + '</figure>')
+    figs = "".join([
+        _fig("intelligence_index", _hbar(CH["intelligence_index"]["items"], "điểm"), "Màu đỏ: mô hình mã nguồn mở tốt nhất của Trung Quốc."),
+        _fig("lab_revenue", _hbar(CH["lab_revenue"]["items"], "tỷ USD")),
+        _fig("token_share", _share(CH["token_share"]["items"])),
+        _fig("open_weight_mentions", _pair(CH["open_weight_mentions"]["items"], "2024", "2026", "%")),
+        _fig("spend_per_employee", _hbar(CH["spend_per_employee"]["items"], "USD", log=True), "Thang logarit: top 1% chi gấp khoảng 580 lần trung vị."),
+        _fig("vc_backed_spend", _pair(CH["vc_backed_spend"]["items"], "9/2023", "8/2026", "USD"), "Doanh nghiệp có vốn mạo hiểm tăng 24 lần, doanh nghiệp khác 3,9 lần."),
+        _fig("ai_native_growth", _pair(CH["ai_native_growth"]["items"], "AI gốc", "có thêm AI", "%"), "AI gốc: công ty mà AI là sản phẩm; có thêm AI: phần mềm sẵn có bổ sung AI (Standard Metrics)."),
+        _fig("mega_rounds", _hbar(CH["mega_rounds"]["items"], "%")),
+    ])
+    summ = "".join(f'<div class="soai-card"><h3>{e(k)}</h3><ul>' + "".join(f"<li>{e(x)}</li>" for x in v) + "</ul></div>" for k, v in SO["summary"].items())
+    facts = "".join(f'<li>{e(f["text"])} <span class="muted small">(slide {f["page"]})</span></li>' for f in SO["facts"])
+    preds = "".join(f"<li>{e(x)}</li>" for x in SO["predictions"])
+    _n_vn_ai = n_ai if "n_ai" in globals() else None
+    soai_html = f"""<section id="state-of-ai-2026" class="sec"><h2 data-vi="State of AI 2026: bức tranh toàn cầu" data-en="State of AI 2026: the global picture">State of AI 2026: bức tranh toàn cầu</h2>
+<p>Tóm tắt và mô hình hóa từ <a href="{e(SO['url'])}" rel="noopener">State of AI Report 2026</a> ({e(SO['publisher'])}, {e(fmt_date(SO['date']))}), báo cáo thường niên lần thứ 9 về nghiên cứu, công nghiệp, chính trị và an toàn AI. Biểu đồ do bản đồ này vẽ lại từ số liệu trong báo cáo; số slide ghi kèm để đối chiếu.</p>
+<div class="soai-grid">{summ}</div>
+<h3 style="margin-top:22px" data-vi="Số liệu chính" data-en="Key figures">Số liệu chính</h3>
+<div class="soai-figs">{figs}</div>
+<h3 style="margin-top:22px" data-vi="Hạ tầng, vốn, chính sách" data-en="Infrastructure, capital, policy">Hạ tầng, vốn, chính sách</h3>
+<ul class="insights">{facts}</ul>
+<h3 style="margin-top:22px" data-vi="Ý nghĩa với hệ sinh thái AI Việt Nam" data-en="What it means for Vietnam">Ý nghĩa với hệ sinh thái AI Việt Nam</h3>
+<ul class="insights">
+<li><b>Chi phí giảm nhanh, lợi thế dịch chuyển sang ứng dụng theo ngành:</b> giá cho cùng năng lực giảm khoảng 13 lần mỗi năm, và các công ty AI theo ngành đã tự huấn luyện thêm mô hình mở để vượt mô hình tiên phong trong lĩnh vực của mình. Đây là hướng phù hợp với phần lớn doanh nghiệp AI Việt Nam trên bản đồ (ứng dụng theo ngành, AI Agent).</li>
+<li><b>Dữ liệu và "bộ khung" quan trọng không kém mô hình:</b> dữ liệu thực thi, hồ sơ chuyên ngành và cách tổ chức tác tử tạo khác biệt, nên doanh nghiệp Việt có dữ liệu ngành riêng có lợi thế dù không tự làm mô hình nền.</li>
+<li><b>Mô hình mở Trung Quốc đang lan rộng:</b> lựa chọn mô hình cần tính đến chi phí, giấy phép và quy định dữ liệu, xuất khẩu.</li>
+<li><b>AI có chủ quyền:</b> 67 quốc gia đã có dự án; kinh nghiệm Hàn Quốc (nhà nước là khách hàng đầu tiên, GPU do nhà nước dẫn dắt, mô hình trong nước) là tham chiếu cho chính sách AI của Việt Nam và các địa phương.</li>
+<li><b>Vốn tập trung vào các vòng rất lớn:</b> 94% vốn vào công ty AI tư nhân nằm trong vòng từ 250 triệu USD, khiến startup AI giai đoạn sớm cần nguồn vốn trong nước, quỹ mạo hiểm khu vực và chương trình nhà nước.</li>
+<li><b>An ninh mạng:</b> lỗ hổng nghiêm trọng tăng gấp đôi; tổ chức triển khai tác tử AI cần quy trình kiểm soát quyền truy cập và giám sát.</li>
+</ul>
+<h3 style="margin-top:22px" data-vi="9 dự báo cho 12 tháng tới" data-en="9 predictions for the next 12 months">9 dự báo cho 12 tháng tới</h3>
+<ol class="soai-pred">{preds}</ol>
+<p class="small muted">Nguồn: {e(SO['publisher'])}, <a href="{e(SO['pdf'])}" rel="noopener">State of AI Report 2026 (PDF)</a>, {e(fmt_date(SO['date']))}; truy cập {e(fmt_date(SO['accessed']))}. Phần diễn giải tiếng Việt và "Ý nghĩa với Việt Nam" do bản đồ này biên soạn, không phải nhận định của tác giả báo cáo.</p>
+</section>"""
 lib = json.dumps([{"t": i["title"], "a": i["author"], "m": i["month"], "c": i["cat"], "g": i["group"], "u": i["url"]} for i in MMI], ensure_ascii=False).replace("</", "<\\/")
 gchips = "".join(f'<button type="button" class="chip sm" data-g="{g}">{e(GROUP_VI.get(g, g))}<b>{n}</b></button>' for g, n in bars)
 vn_layers_count = {k: len(ai_companies.get(k, [])) for k, *_ in AI_LAYERS}
@@ -1894,7 +1969,7 @@ aimap_body = f"""
 <h1 data-vi="Bản đồ thị trường AI Việt Nam" data-en="Vietnam AI market map">Bản đồ thị trường AI Việt Nam</h1>
 <p class="lead" data-vi="{n_ai} startup, doanh nghiệp AI xếp theo tầng công nghệ và ngành ứng dụng, cùng {len(sup)} quỹ, trung tâm, cộng đồng hỗ trợ; đặt cạnh xu hướng từ {len(MMI)} bản đồ thị trường AI toàn cầu." data-en="{n_ai} AI startups and companies by technology layer and application, plus {len(sup)} supporting funds, centres and communities, set against trends from {len(MMI)} global AI market maps.">{n_ai} startup, doanh nghiệp AI xếp theo tầng công nghệ và ngành ứng dụng, cùng {len(sup)} quỹ, trung tâm, cộng đồng hỗ trợ; đặt cạnh xu hướng từ {len(MMI)} bản đồ thị trường AI toàn cầu.</p></div>
 <div class="wrap" style="padding-bottom:72px">
-<nav class="onpage small"><a href="#viet-nam" data-vi="Bản đồ Việt Nam" data-en="Vietnam map">Bản đồ Việt Nam</a><a href="#xu-huong" data-vi="Xu hướng toàn cầu" data-en="Global trends">Xu hướng toàn cầu</a><a href="#thu-vien" data-vi="Thư viện bản đồ AI" data-en="Market map library">Thư viện bản đồ AI</a></nav>
+<nav class="onpage small"><a href="#viet-nam" data-vi="Bản đồ Việt Nam" data-en="Vietnam map">Bản đồ Việt Nam</a><a href="#xu-huong" data-vi="Xu hướng toàn cầu" data-en="Global trends">Xu hướng toàn cầu</a><a href="#state-of-ai-2026" data-vi="State of AI 2026" data-en="State of AI 2026">State of AI 2026</a><a href="#thu-vien" data-vi="Thư viện bản đồ AI" data-en="Market map library">Thư viện bản đồ AI</a></nav>
 <section id="viet-nam" class="sec"><h2 data-vi="Bản đồ Việt Nam" data-en="Vietnam map">Bản đồ Việt Nam</h2>
 <div class="chiprow mm-reg">{mm_chips}</div>
 <div class="mm">{mm_boxes}</div>
@@ -1909,6 +1984,7 @@ aimap_body = f"""
 <h3 style="margin-top:24px" data-vi="Số bản đồ thị trường AI theo chủ đề (2024–2026)" data-en="AI market maps by topic (2024–2026)">Số bản đồ thị trường AI theo chủ đề (2024–2026)</h3>{bar_svg}
 <h3 style="margin-top:24px" data-vi="Theo quý: năm chủ đề lớn" data-en="By quarter: five major topics">Theo quý: năm chủ đề lớn</h3>{trend_chart(series, qs)}
 <p class="small muted">Nguồn: <a href="{AIMM["repo"]}" rel="noopener">Awesome AI Market Maps</a> (Joy Larkin, giấy phép MIT), truy cập {AIMM["accessed"]}. Nhóm chủ đề do bản đồ này gộp lại từ {len({i["cat"] for i in MMI})} nhãn gốc.</p></section>
+{soai_html}
 <section id="thu-vien" class="sec"><h2 data-vi="Thư viện bản đồ AI toàn cầu" data-en="Global AI market map library">Thư viện bản đồ AI toàn cầu</h2>
 {cledara_html}
 <h3 style="margin-top:28px" data-vi="Tra cứu bản đồ thị trường AI" data-en="Search AI market maps">Tra cứu bản đồ thị trường AI</h3>

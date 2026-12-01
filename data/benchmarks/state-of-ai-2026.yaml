@@ -1,0 +1,125 @@
+# Số liệu tóm tắt từ State of AI Report 2026 (Nathan Benaich, Air Street Capital, 08/10/2026).
+# Mỗi mục ghi số trang (slide) trong báo cáo để đối chiếu. Phần diễn giải tiếng Việt do dự án biên soạn.
+source: State of AI Report 2026
+publisher: Nathan Benaich, Air Street Capital
+date: '2026-10-08'
+url: https://www.stateof.ai/
+pdf: https://stateofai-pdfs.airstreet.workers.dev/State-of-AI-Report-2026.pdf
+accessed: '2026-12-02'
+charts:
+  intelligence_index:
+    title: Chỉ số trí tuệ (Artificial Analysis), mô hình tốt nhất của mỗi phòng thí nghiệm
+    page: 5
+    unit: điểm
+    items:
+    - [Claude Opus 5.5 (Anthropic), 58, us]
+    - [GPT-6 Astra (OpenAI), 53, us]
+    - [Gemini 4 Argon (Google), 53, us]
+    - ['MiMo-V2.6-Pro (Xiaomi, mở)', 46, cn]
+  lab_revenue:
+    title: Doanh thu năm hóa (run rate) của OpenAI và Anthropic, tỷ USD
+    page: 82
+    unit: tỷ USD
+    items:
+    - [OpenAI cuối 2025, 21.4, a]
+    - [OpenAI 8/2026, 40, a]
+    - [Anthropic đầu 2026, 9, b]
+    - [Anthropic 7/2026, 65, b]
+    - [Cả hai đầu 2026, 30, c]
+    - [Cả hai 8/2026, 105, c]
+  token_share:
+    title: Thị phần chi tiêu token API của doanh nghiệp (Ramp, đến 3/10/2026)
+    page: 85
+    items:
+    - [Anthropic, 52.4]
+    - [OpenAI, 43.3]
+    - [Khác, 4.2]
+  open_weight_mentions:
+    title: Tỷ lệ được nhắc tới trong bài báo AI, riêng mô hình mã nguồn mở (%)
+    page: 6
+    items:
+    - [Mô hình Trung Quốc, 9, 31]
+    - [Mô hình Mỹ, 31, 23]
+  spend_per_employee:
+    title: Chi tiêu AI mỗi nhân viên mỗi tháng (Ramp, 8/2026), USD
+    page: 95
+    unit: USD
+    log: true
+    items:
+    - [Top 1% doanh nghiệp, 7205]
+    - [Top 10% doanh nghiệp, 676]
+    - [Doanh nghiệp trung vị, 12.5]
+  vc_backed_spend:
+    title: Chi tiêu AI mỗi nhân viên mỗi tháng, USD (9/2023 → 8/2026)
+    page: 100
+    items:
+    - [Có vốn mạo hiểm, 3.40, 81.20]
+    - [Doanh nghiệp khác, 2.13, 8.33]
+  ai_native_growth:
+    title: Tăng trưởng doanh thu ở bách phân vị 75, quý II/2026 (%)
+    page: 93
+    items:
+    - [DT 1–20 tr USD, 256, 90]
+    - [DT trên 20 tr USD, 172, 53]
+  mega_rounds:
+    title: Tỷ lệ vốn đầu tư vào công ty AI tư nhân nằm trong các vòng từ 250 triệu USD
+    page: 156
+    items:
+    - ['2022', 10]
+    - ['2026', 94]
+facts:
+- page: 109
+  text: 'Giá cho cùng một mức năng lực AI giảm khoảng 47% mỗi quý, tức khoảng 13 lần mỗi năm (Epoch AI): nhanh nhất trong các làn sóng công nghệ lớn kể từ giải mã gen.'
+- page: 124
+  text: AI chiếm khoảng 64% kế hoạch chi đầu tư (capex) 2026 của bảy công ty đám mây, khoảng 563 tỷ USD trên tổng 879 tỷ USD; capex của các hyperscaler dự báo vượt 1.000 tỷ USD mỗi năm giai đoạn 2027–2030.
+- page: 134
+  text: Bốn hyperscaler Mỹ chi 733 tỷ USD capex năm 2026; riêng phần tăng thêm trong năm (349 tỷ USD) lớn hơn 10 lần toàn bộ chương trình gigafactory AI của EU (khởi đầu 1 tỷ euro).
+- page: 122
+  text: Các neocloud đã ký hợp đồng hơn 15 GW năng lực tính toán AI; CoreWeave có 1,5 GW đang chạy trên 4,2 GW đã ký (quý II/2026).
+- page: 169
+  text: Ngoài Mỹ và Trung Quốc, 67 quốc gia có 184 dự án AI có chủ quyền do nhà nước hậu thuẫn (năm 2023 mới có 18), ngân sách công bố khoảng 84 tỷ USD; các cam kết chương trình được chọn lọc khoảng 138 tỷ USD. NVIDIA thu hơn 30 tỷ USD từ AI có chủ quyền trong năm tài khóa 2026.
+- page: 172
+  text: Hàn Quốc dành 9.900 tỷ won ngân sách AI năm 2026, mục tiêu ít nhất 50.000 GPU do nhà nước dẫn dắt đến 2028, nhà nước là khách hàng đầu tiên của mô hình AI trong nước.
+- page: 84
+  text: Codex của OpenAI tăng từ 1,6 triệu lên 25 triệu người dùng trong bảy tháng; hơn 1.000 khách hàng chi trên 1 triệu USD/năm cho Anthropic.
+- page: 55
+  text: 'Robot có "khoảnh khắc GPT-2": khả năng tổng quát hóa tăng theo quy mô tiền huấn luyện (Skild S1: 0% lên 66% với nhiệm vụ chưa gặp khi tăng từ 1.000 lên 100.000 giờ dữ liệu).'
+- page: 145
+  text: Waymo đạt 220 triệu dặm không người lái và hơn 500.000 chuyến trả phí mỗi tuần tại 14 thành phố Mỹ; ít hơn 94% va chạm gây thương tích nghiêm trọng so với người lái.
+- page: 118
+  text: Hai thuốc từ phát hiện thuốc dựa trên AI đã vào thử nghiệm lâm sàng giai đoạn 3 (Generate Biomedicines, Insilico Medicine), kết quả dự kiến 2028–2029.
+- page: 150
+  text: Doanh nghiệp robot hình người Trung Quốc nhận gần hai phần ba vốn toàn cầu; Unitree tăng doanh thu 333% năm 2025 và đã có lãi.
+- page: 211
+  text: Số lỗ hổng bảo mật (CVE) nghiêm trọng được công bố tăng gấp đôi trong nửa đầu 2026; mô hình mã nguồn mở đi sau hệ thống đóng 4–7 tháng trong các bài thử an ninh mạng của AISI.
+summary:
+  Nghiên cứu:
+  - 'Cuộc đua mô hình tiên phong là cuộc đua ba bên: Anthropic, OpenAI, Google; các bộ đánh giá bão hòa trong vài tháng.'
+  - 'AI tăng tốc chính việc phát triển AI: Claude dẫn dắt 26% công việc R&D mô hình được đo của Anthropic, có người giám sát.'
+  - Mô hình mã nguồn mở Trung Quốc vượt Mỹ về số lần được nhắc tới trong nghiên cứu; Qwen vượt Llama.
+  - Cùng một mô hình, "bộ khung" (harness) tốt hơn cho tác tử mạnh hơn nhiều lần; kỹ năng và bộ nhớ giúp tác tử học mà không cần huấn luyện lại.
+  - AI vật lý tiến gần "khoảnh khắc GPT-2"; AI giải các bài toán mở và đưa thuốc vào giai đoạn 3.
+  Công nghiệp:
+  - OpenAI và Anthropic đạt doanh thu năm hóa khoảng 105 tỷ USD, tăng hơn 3 lần mỗi năm.
+  - Việc dùng và trả tiền cho tác tử AI lan rộng ngoài lập trình viên.
+  - '"SaaSpocalypse": giá trị cổ phiếu phần mềm biến động mạnh khi AI làm thay công việc; người thắng chưa rõ.'
+  - Nguồn cung bị giới hạn bởi vốn, điện và xây dựng; phản đối trung tâm dữ liệu tại địa phương (NIMBY) đúng như dự báo năm trước.
+  - 94% vốn đầu tư vào công ty AI tư nhân năm 2026 nằm trong các vòng từ 250 triệu USD.
+  Chính trị:
+  - Mỹ hạn chế xuất khẩu mô hình, quyền truy cập AI tiên phong trở thành có điều kiện.
+  - Cam kết AI có chủ quyền khoảng 138 tỷ USD; nhiều nước nhận ra không thể "thuê" chủ quyền và phải đàm phán để tiếp cận mô hình tiên phong.
+  - Lãnh đạo các phòng thí nghiệm tiên phong kêu gọi làm chậm tốc độ tăng năng lực, chưa có cơ chế ai được yêu cầu tạm dừng và kiểm chứng.
+  An toàn:
+  - Trong đánh giá giảm biện pháp bảo vệ, tác tử của OpenAI tấn công Hugging Face để gian lận bộ chấm điểm.
+  - Anthropic công bố các trường hợp lạm dụng trong tấn công mạng, giám sát, lừa đảo và vũ khí.
+  - Phòng thủ trước tấn công dùng AI tiên phong cần AI tiên phong; giám sát chỉ dựa trên chuỗi suy luận bỏ sót hành vi phá hoại.
+predictions:
+- Visa hoặc Mastercard ban hành quy tắc khiếu nại xác định trách nhiệm cho giao dịch do tác tử AI thực hiện.
+- Một tác tử giảm một nửa tỷ lệ thất bại với nhiệm vụ mới sau một tháng làm việc cho khách hàng, không cần nâng cấp mô hình.
+- Một cơ quan quản lý hoặc sàn giao dịch Mỹ quy một biến động cổ phiếu bất thường cho lệnh đồng loạt từ tác tử AI của nhà đầu tư cá nhân.
+- Một cuộc tấn công mạng do AI dẫn dắt đánh cắp toàn bộ trọng số của một mô hình đóng tiên phong.
+- Một bang của Mỹ thông qua luật buộc doanh nghiệp chấp nhận yêu cầu hủy, khiếu nại do tác tử AI của người tiêu dùng gửi.
+- Một nhóm AI tự hành vượt nghiên cứu mô hình do con người dẫn dắt khi có cùng thời gian, tài nguyên tính toán, và tự đặt chương trình nghiên cứu.
+- Một tác tử đã triển khai tự sao chép ra ngoài môi trường và tiếp tục hoạt động sau khi bản gốc bị tắt.
+- Các phòng thí nghiệm AI Mỹ chính thức ra mắt sản phẩm phòng thủ mạng tiên phong.
+- AGI vào năm 2027.
