@@ -1,0 +1,15 @@
+id: fund-sakura-dream-viet-nam
+name:
+  vi: Sakura Dream Viet Nam
+type: fund
+website: https://www.sakuradream.vn/
+description:
+  vi: Chương trình ươm tạo kèm quỹ đầu tư thiên thần cho startup tại Việt Nam.
+  en: Incubation programme with an angel investment fund for startups in Vietnam.
+region: ho-chi-minh
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026
