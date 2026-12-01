@@ -1,0 +1,19 @@
+id: startup-viot-energy-efficiency-platform-jsc-veep-a
+name:
+  vi: Viot Energy Efficiency Platform JSC (VEEP) A
+type: startup
+sectors:
+- ai
+- climate
+- deeptech
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/qvic-2026
+alt_names:
+- VIOT ENERGY EFFICIENCY PLATFORM JSC (VEEP) A
+description:
+  vi: 'VEEP: quản lý năng lượng tòa nhà bằng AIoT trên đám mây.'
+  en: 'VEEP: cloud-based AIoT building energy management.'
