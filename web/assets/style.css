@@ -497,3 +497,8 @@ img.person{border-radius:50%!important;object-fit:cover!important;padding:0!impo
 .faq summary{cursor:pointer;list-style:none}.faq summary::-webkit-details-marker{display:none}
 .faq summary h3{display:inline;font-size:1rem;margin:0}.faq summary::before{content:"+";font-weight:800;color:var(--sea);margin-right:10px}
 .faq[open] summary::before{content:"–"}.faq p{margin:10px 0 2px;line-height:1.6}
+.other-hits{margin:4px 0 14px}.other-hits:empty{display:none}
+.oh-title{font-weight:700;margin:0 0 8px}
+.oh-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.oh-list a{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);text-decoration:none;color:inherit}
+.oh-list a:hover{border-color:var(--sea)}.oh-list .nm{font-weight:600;flex:1}.oh-ico{color:var(--sea);display:inline-flex}

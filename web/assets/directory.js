@@ -57,7 +57,7 @@
     return [a[k]];
   }
   function matches(a, skip) {
-    if (st.q) { var ws = norm(st.q).split(/\s+/).filter(Boolean), h = hay(a); for (var i = 0; i < ws.length; i++) if (!VIE.hit(h, ws[i])) return false; }
+    if (st.q && !VIE.match(hay(a), norm(st.q))) return false;
     for (var j = 0; j < KEYS.length; j++) {
       var k = KEYS[j]; if (k === skip || !st[k].length) continue;
       var v = val(a, k);
@@ -154,6 +154,7 @@
     });
     var pages = Math.max(1, Math.ceil(list.length / PER)); if (st.page > pages) st.page = pages;
     $("count").textContent = VIE.t("results", { n: list.length });
+    otherBlock();
     var box = $("results"); box.replaceChildren(); CUR = list;
     $("mapwrap").hidden = st.view !== "map"; box.hidden = st.view === "map"; $("pager").hidden = st.view === "map";
     if (st.view === "map") { VIEMAP.render($("mapbox"), list.map(function (a) { return a.id; }), $("mapnote")); }
@@ -175,13 +176,32 @@
     $("v-list").setAttribute("aria-pressed", st.view === "list"); $("v-cards").setAttribute("aria-pressed", st.view === "cards"); $("v-map").setAttribute("aria-pressed", st.view === "map");
     $("sort").value = st.sort;
   }
+  /* sự kiện, cơ hội khớp từ khóa: hiện phía trên kết quả danh bạ */
+  function otherBlock() {
+    var box = $("other-hits");
+    if (!box) { box = VIE.el("div", "other-hits"); box.id = "other-hits"; $("count").parentNode.insertBefore(box, $("count")); }
+    box.replaceChildren(); var q = norm(st.q); if (q.length < 2) return;
+    VIE.loadOther().then(function (other) {
+      if (norm(st.q) !== q) return;
+      var hits = VIE.otherHits(other, q, 6); if (!hits.length) return;
+      box.append(VIE.el("p", "oh-title", L("Sự kiện, cơ hội khớp “", "Events and opportunities matching “") + st.q + "”"));
+      var ul = VIE.el("ul", "oh-list");
+      hits.forEach(function (x) {
+        var li = document.createElement("li"), a = VIE.el("a"); a.href = VIE.root + x.url;
+        var ic = VIE.el("span", "oh-ico"); ic.innerHTML = ICON(x.kind === "event" ? "calendar" : "clock", 16);
+        a.append(ic, VIE.el("span", "nm", x.title), VIE.el("span", "muted small", (x.kind === "event" ? L("Sự kiện", "Event") : L("Cơ hội", "Opportunity")) + (x.date ? " · " + x.date : "") + (x.past ? L(" · đã diễn ra", " · past") : "")));
+        li.append(a); ul.append(li);
+      });
+      box.append(ul);
+    });
+  }
   /* gợi ý tức thì dưới ô tìm */
   var sel = -1;
   function suggest() {
     var q = $("q").value.trim(), ul = $("sugg"); ul.replaceChildren(); sel = -1;
     if (q.length < 2) { ul.hidden = true; $("q").setAttribute("aria-expanded", "false"); return; }
     var ws = norm(q).split(/\s+/), nq = norm(q);
-    var hits = all.filter(function (a) { var h = hay(a); return ws.every(function (w) { return VIE.hit(h, w); }); })
+    var hits = all.filter(function (a) { return VIE.match(hay(a), nq); })
       .sort(function (a, b) { var an = norm(VIE.name(a)).indexOf(nq) === 0 ? 0 : 1, bn = norm(VIE.name(b)).indexOf(nq) === 0 ? 0 : 1; return an - bn || score(b) - score(a); }).slice(0, 7);
     hits.forEach(function (x, k) {
       var li = VIE.el("li"); li.setAttribute("role", "option"); li.id = "sg" + k;

@@ -71,7 +71,34 @@
     el: function (tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; },
     /* Từ tìm (đã bỏ dấu) có trong chuỗi h không. Từ ngắn (≤ 3 ký tự) phải khớp ở đầu một từ,
        nếu không "ai" sẽ khớp "đại", "hải", "mại" và trả về gần hết danh bạ. */
-    hit: function (h, w) { return w.length > 3 ? h.indexOf(w) >= 0 : new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(h); }
+    hit: function (h, w) { return w.length > 3 ? h.indexOf(w) >= 0 : new RegExp("(^|[^a-z0-9])" + w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(h); },
+    /* khớp cả khi người dùng gõ tách hoặc liền chữ: "tech fest" ~ "techfest", "start up" ~ "startup" */
+    match: function (h, q) {
+      var ws = q.split(/\s+/).filter(Boolean);
+      if (ws.every(function (w) { return VIE.hit(h, w); })) return true;
+      var cq = q.replace(/[^a-z0-9]/g, "");
+      return cq.length > 3 && h.replace(/[^a-z0-9]/g, "").indexOf(cq) >= 0;
+    },
+    /* sự kiện và cơ hội khớp từ khóa (tải một lần) */
+    _other: null,
+    loadOther: function () {
+      if (!VIE._other) VIE._other = Promise.all([VIE.load("events.json").catch(function () { return []; }), VIE.load("opportunities.json").catch(function () { return []; })])
+        .then(function (r) {
+          var n = function (s) { return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase(); };
+          var today = new Date().toISOString().slice(0, 10);
+          var ev = r[0].map(function (e) { return { kind: "event", title: e.title, date: String(e.start || ""), past: String(e.end || e.start || "") < today, url: "su-kien/" + e.id + "/", h: n([e.title, e.organizer, e.summary, e.venue].join(" ")) }; });
+          var op = r[1].map(function (o) { return { kind: "opp", title: o.title, date: String(o.deadline || o.event_date || ""), past: o.status === "closed", url: "co-hoi/" + String(o.id).replace(/^opp-/, "") + "/", h: n([o.title, o.organizer, o.eligibility, o.benefits].join(" ")) }; });
+          return ev.concat(op);
+        });
+      return VIE._other;
+    },
+    otherHits: function (list, q, max) {
+      var cq = q.replace(/[^a-z0-9]/g, "");
+      var n = function (s) { return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase().replace(/[^a-z0-9]/g, ""); };
+      var rank = function (x) { var t = n(x.title); return t.indexOf(cq) === 0 ? 0 : t.indexOf(cq) >= 0 ? 1 : 2; };
+      return list.filter(function (x) { return VIE.match(x.h, q); })
+        .sort(function (a, b) { return (a.past - b.past) || (rank(a) - rank(b)) || (a.kind === b.kind ? 0 : a.kind === "event" ? -1 : 1) || (a.past ? (b.date > a.date ? 1 : -1) : (a.date > b.date ? 1 : -1)); }).slice(0, max || 6);
+    }
   };
   document.addEventListener("DOMContentLoaded", function () {
     var lb = document.getElementById("lang-toggle");
@@ -109,7 +136,7 @@
     inp.addEventListener("input", function () {
       ul.replaceChildren(); sel = -1; if (!data) return;
       var q = norm(inp.value.trim()); if (q.length < 2) return; var ws = q.split(/\s+/);
-      var hits = data.filter(function (a) { var h = norm([a.name.vi, a.name.en, (a.alt_names || []).join(" "), (a.categories || []).join(" ")].join(" ")); return ws.every(function (w) { return VIE.hit(h, w); }); })
+      var hits = data.filter(function (a) { var h = norm([a.name.vi, a.name.en, (a.alt_names || []).join(" "), (a.categories || []).join(" ")].join(" ")); return VIE.match(h, q); })
         .sort(function (a, b) { return (norm(a.name.vi).indexOf(q) === 0 ? 0 : 1) - (norm(b.name.vi).indexOf(q) === 0 ? 0 : 1) || (b.logo ? 1 : 0) - (a.logo ? 1 : 0); }).slice(0, 8);
       hits.forEach(function (x) {
         var li = document.createElement("li"); li.setAttribute("role", "option"); var a = document.createElement("a"); a.href = VIE.root + (x.url || ("to-chuc/" + x.id + "/"));
@@ -117,6 +144,16 @@
         if (x.logo) { im = document.createElement("img"); im.src = VIE.root + x.logo; im.alt = ""; } else { im = VIE.el("span", "ini", (x.name.vi[0] || "?").toUpperCase()); }
         im.className = "sg-logo" + (x.logo ? "" : " ini"); a.append(im);
         var t = VIE.el("span", "sg-t"); t.append(VIE.el("span", "nm", VIE.name(x)), VIE.el("span", "muted small", VIE.typeLabel(x.type) + " · " + VIE.regionLabel(x.region))); a.append(t); li.append(a); ul.append(li);
+      });
+      var token = inp.value;
+      VIE.loadOther().then(function (other) {
+        if (inp.value !== token) return;
+        VIE.otherHits(other, q, 3).forEach(function (x) {
+          var li = document.createElement("li"); li.setAttribute("role", "option"); var a = document.createElement("a"); a.href = VIE.root + x.url;
+          var ic = VIE.el("span", "sg-logo ini"); ic.innerHTML = ICON(x.kind === "event" ? "calendar" : "clock", 16); a.append(ic);
+          var t = VIE.el("span", "sg-t"); t.append(VIE.el("span", "nm", x.title), VIE.el("span", "muted small", (x.kind === "event" ? (VIE.lang() === "en" ? "Event" : "Sự kiện") : (VIE.lang() === "en" ? "Opportunity" : "Cơ hội")) + (x.date ? " · " + x.date : "")));
+          a.append(t); li.append(a); ul.insertBefore(li, ul.querySelector(".sg-all"));
+        });
       });
       var all = VIE.el("li", "sg-all"); all.innerHTML = ICON("search", 16) + "<span></span>"; all.querySelector("span").textContent = (VIE.lang() === "en" ? "Search the directory for “" : "Tìm trong danh bạ “") + inp.value.trim() + "”";
       all.onclick = function () { location.href = VIE.root + "danh-ba/?q=" + encodeURIComponent(inp.value.trim()); }; ul.append(all);
