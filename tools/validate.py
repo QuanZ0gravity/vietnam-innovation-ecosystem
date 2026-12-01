@@ -136,6 +136,16 @@ for region_dir in sorted(glob.glob(os.path.join(ROOT, "data", "*"))):
             if x not in ids:
                 errors.append(f"{rel} [{oid}]: '{x}' không có trong danh bạ")
 
+# Mọi tệp YAML khác trong data/ (số liệu tham chiếu, site.yaml…) phải đọc được, để lỗi cú pháp
+# được phát hiện ở bước kiểm tra thay vì làm hỏng bước dựng trang.
+for path in sorted(glob.glob(os.path.join(ROOT, "data", "**", "*.yaml"), recursive=True)):
+    if os.sep + "actors" + os.sep in path:
+        continue
+    try:
+        yaml.safe_load(open(path, encoding="utf-8"))
+    except yaml.YAMLError as ex:
+        errors.append(f"{os.path.relpath(path, ROOT)}: YAML không hợp lệ: {str(ex).splitlines()[0]}")
+
 if errors:
     print(f"Có {len(errors)} lỗi:\n" + "\n".join(errors))
     sys.exit(1)

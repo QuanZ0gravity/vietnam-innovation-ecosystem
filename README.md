@@ -39,21 +39,24 @@ Việt Nam đã có một hệ sinh thái khởi nghiệp đáng kể: hạng 50
 
 Chi phí thấp, lợi ích tích lũy: mỗi đóng góp nhỏ (một hồ sơ, một logo, một sự kiện) làm toàn bộ bản đồ có giá trị hơn cho mọi người dùng. Cách làm mở và có kiểm tra giúp bản đồ sống lâu hơn các ấn phẩm một lần, và trở thành nền dữ liệu chung cho chính quyền, vườn ươm, nhà đầu tư, nhà nghiên cứu và báo chí.
 
-## Hiện có gì (cập nhật 22/11/2026)
+## Hiện có gì (cập nhật 01/12/2026)
 
-**1,873 hồ sơ**: 678 startup, 449 viện, tổ chức KH&CN, 309 doanh nghiệp, 103 dự án sáng tạo, 76 quỹ đầu tư, 61 đối tác quốc tế, 59 tổ chức hỗ trợ, 41 chuyên gia, 37 trường, 29 cơ quan nhà nước, 17 không gian ĐMST, 10 vườn ươm, 4 chương trình tăng tốc. Kèm 48 sự kiện, 26 cơ hội, 124 văn bản chính sách, 725 logo và 40 ảnh chuyên gia.
+**2.177 hồ sơ**: 690 startup, 450 viện, tổ chức KH&CN, 351 doanh nghiệp, 195 trường đại học, cao đẳng, học viện, 124 tổ chức hỗ trợ, 101 dự án sáng tạo, 73 quỹ đầu tư, 72 đối tác quốc tế, 41 chuyên gia, 31 cơ quan nhà nước, 19 không gian ĐMST, 18 vườn ươm, 6 chương trình tăng tốc, 6 cộng đồng. Kèm 60 sự kiện, 39 cơ hội, 124 văn bản chính sách, 533 quan hệ giữa các tổ chức (ươm tạo, thuộc, đầu tư, đối tác, hợp nhất), 1.127 hồ sơ có logo và 40 ảnh chuyên gia.
 
 | Khu vực | Hồ sơ | Startup | Sự kiện | Cơ hội |
 | --- | --- | --- | --- | --- |
-| TP. Hồ Chí Minh | 920 | 234 | 33 | 7 |
-| Đà Nẵng | 447 | 279 | 8 | 17 |
-| Khu vực Quảng Nam cũ (thuộc Đà Nẵng) | 104 | 0 | – | – |
-| Hà Nội | 24 | 10 | 7 | 2 |
-| Hải Phòng | 8 | 6 | 0 | 0 |
-| Việt Nam, chưa rõ tỉnh | 257 | 119 | 0 | 0 |
-| Quốc tế | 113 | 30 | 0 | 0 |
+| TP. Hồ Chí Minh | 1.028 | 239 | 34 | 7 |
+| Đà Nẵng | 464 | 283 | 15 | 29 |
+| Khu vực Quảng Nam cũ (thuộc Đà Nẵng) | 105 | 0 | – | – |
+| Hà Nội | 143 | 20 | 11 | 3 |
+| Hải Phòng | 14 | 6 | 0 | 0 |
+| 24 tỉnh, thành khác (Thái Nguyên, Đồng Nai, Vĩnh Long, Nghệ An, Đắk Lắk, Cần Thơ, Huế…) | 86 | 16 | 0 | 0 |
+| Việt Nam, chưa rõ tỉnh | 161 | 82 | 0 | 0 |
+| Quốc tế | 176 | 44 | 0 | 0 |
 
-Phần lớn hồ sơ đang ở mức **chưa xác minh** hoặc **đã đối chiếu nguồn**. Cộng đồng giúp được nhiều nhất ở việc bổ sung, xác nhận hồ sơ: xem [Cách đóng góp](CONTRIBUTING.md).
+Mức xác minh: 999 hồ sơ chưa xác minh, 987 đã đối chiếu nguồn, 191 được đơn vị hỗ trợ xác nhận. Cộng đồng giúp được nhiều nhất ở việc bổ sung, xác nhận hồ sơ: xem [Cách đóng góp](CONTRIBUTING.md).
+
+**Bổ sung gần đây (11–12/2026):** 95 thành viên mạng lưới VNEI (trường và trung tâm khởi nghiệp trong trường); 78 trường đại học, học viện kèm logo; mạng lưới đối tác NSSC; hệ sinh thái doanh nghiệp tạo tác động xã hội (Sách trắng SIB 2023 của AED – UNDP, dự án ISEE-COVID, 32 doanh nghiệp xã hội được CSIP hỗ trợ, SIB Connect); chương trình SIC của BK Holdings; Trung tâm ĐMST BSR; VUSTA, VIFOTEC và Hội thi Sáng tạo kỹ thuật toàn quốc; mô tả tiếng Anh cho hơn 1.000 hồ sơ; hồ sơ được xếp về đúng tỉnh, thành sau sắp xếp đơn vị hành chính.
 
 ## Sơ đồ bộ dữ liệu
 
@@ -190,20 +193,20 @@ flowchart LR
 
 ```mermaid
 pie showData
-  title 1,873 hồ sơ theo loại (22/11/2026)
-    "Startup" : 678
-    "Viện, tổ chức KH&CN" : 449
-    "Doanh nghiệp" : 309
-    "Dự án sáng tạo" : 103
-    "Quỹ đầu tư" : 76
-    "Đối tác quốc tế" : 61
-    "Tổ chức hỗ trợ" : 59
+  title 2.177 hồ sơ theo loại (01/12/2026)
+    "Startup" : 690
+    "Viện, tổ chức KH&CN" : 450
+    "Doanh nghiệp" : 351
+    "Trường" : 195
+    "Tổ chức hỗ trợ" : 124
+    "Dự án sáng tạo" : 101
+    "Quỹ đầu tư" : 73
+    "Đối tác quốc tế" : 72
     "Chuyên gia" : 41
-    "Trường" : 37
-    "Cơ quan nhà nước" : 29
-    "Không gian ĐMST" : 17
-    "Vườn ươm" : 10
-    "Tăng tốc" : 4
+    "Cơ quan nhà nước" : 31
+    "Không gian ĐMST" : 19
+    "Vườn ươm" : 18
+    "Tăng tốc, cộng đồng" : 12
 ```
 
 ## Website có gì
@@ -214,7 +217,8 @@ pie showData
 - **Lĩnh vực** và **Bản đồ thị trường AI Việt Nam** (`/ban-do-ai/`), đối chiếu với 618 bản đồ AI toàn cầu.
 - **Sự kiện** kiểu Luma: dòng thời gian, lịch tháng, lịch thường niên, sự kiện năm sau dự kiến, thêm vào lịch (.ics).
 - **Cơ hội** (gọi vốn, cuộc thi, demo day, ươm tạo), **Chính sách** (văn bản và kết quả thực hiện), **Dữ liệu**, **Giới thiệu, Phương pháp, Đóng góp, Quyền riêng tư, Điều khoản**.
-- Tiếng Việt, tiếng Anh, chế độ tối; dữ liệu có cấu trúc schema.org, sitemap chia theo nhóm.
+- Tiếng Việt, tiếng Anh, chế độ tối; dữ liệu có cấu trúc schema.org (Organization, Person, Dataset, FAQPage, BreadcrumbList), sitemap chia theo nhóm.
+- Cho công cụ tìm kiếm và trợ lý AI: `llms.txt`, `llms-full.txt`, `index.md`, `ai/summary.json`, `.well-known/ai.txt`, nguồn tin RSS `feed.xml`.
 
 ## Bắt đầu trong 5 phút
 
@@ -235,13 +239,14 @@ Mở `http://localhost:8000`.
 
 ```
 data/
-  <địa-phương>/            # da-nang, ho-chi-minh, ha-noi, hai-phong, viet-nam, quoc-te
+  <địa-phương>/            # da-nang, ho-chi-minh, ha-noi, hai-phong, các tỉnh khác, viet-nam (chưa rõ tỉnh), quoc-te
     actors/<id>.yaml       # mỗi hồ sơ một tệp
     relations.csv          # quan hệ: ươm tạo, thuộc, hợp nhất, đầu tư, đối tác
     events.yaml            # sự kiện
     opportunities.yaml     # cơ hội: kêu gọi hồ sơ, cuộc thi, demo day, kết nối đầu tư
   da-nang/policies.yaml    # văn bản chính sách và kết quả thực hiện
-  benchmarks/              # số liệu tham chiếu có trích nguồn (StartupBlink, bản đồ AI toàn cầu)
+  benchmarks/              # số liệu tham chiếu có trích nguồn (StartupBlink, GII, báo cáo vốn, Sách trắng SIB)
+  site.yaml                # nhận diện của trang: mô tả, hồ sơ của dự án trên các nền tảng
   LICENSE.md
 logos/                     # logo tổ chức (nhãn hiệu của chủ sở hữu, không thuộc CC BY)
 photos/                    # ảnh chuyên gia (thuộc người trong ảnh, không thuộc CC BY)
@@ -250,6 +255,8 @@ tools/validate.py          # kiểm tra schema, trùng lặp, tham chiếu, sự
 tools/build.py             # dựng trang tĩnh, JSON, CSV, GeoJSON, sitemap, ảnh chia sẻ
 tools/og.py                # tạo ảnh chia sẻ 1200 × 630
 tools/suggest_sectors.py   # gợi ý lĩnh vực từ mô tả
+tools/add_logo.py          # chuẩn hóa và lưu một logo (128 px, WebP)
+tools/logo_candidates.py   # tìm logo hàng loạt từ website; duyệt bằng tools/logo_review.html, áp dụng bằng tools/apply_logos.py
 web/                       # giao diện: CSS, JavaScript, biểu tượng, phông chữ
 docs/                      # mô hình dữ liệu, nhật ký rà soát, đánh giá cấu trúc website
 site/                      # thư mục xuất bản, tạo tự động, không đưa vào Git
@@ -262,17 +269,34 @@ Chi tiết từng trường: [docs/data-model.md](docs/data-model.md). Nhật k�
 - startupdanang.vn, Sở KH&CN Đà Nẵng (ấn phẩm Hệ sinh thái khởi nghiệp ĐMST Đà Nẵng 2025), Cổng dịch vụ dữ liệu Đà Nẵng (congdulieu.vn)
 - Danh mục ươm tạo của DNES, Ecomdy, Decentralab, Trung tâm Công nghệ sinh học Đà Nẵng, Songhan Incubator
 - HOIP và SIHUB (TP.HCM), Cổng dữ liệu mở TP.HCM (Sở KH&CN TP.HCM)
-- indanang.vn (sự kiện, DAVAS, case study), YBA Đà Nẵng, TechFest, thuvienphapluat.vn
-- StartupBlink Global Startup Ecosystem Index 2026 (trang công khai và báo cáo), Awesome AI Market Maps (MIT)
-- Website chính thức của từng tổ chức
+- NSSC (mạng lưới đối tác), VNEI (95 thành viên), VUSTA và VIFOTEC
+- Sách trắng Doanh nghiệp tạo tác động xã hội Việt Nam 2023 (AED – UNDP), thông cáo UNDP Việt Nam, danh sách doanh nghiệp xã hội được CSIP hỗ trợ
+- indanang.vn (sự kiện, DAVAS, case study), YBA Đà Nẵng, TechFest, thuvienphapluat.vn, Báo ảnh Việt Nam/TTXVN
+- StartupBlink Global Startup Ecosystem Index 2026, WIPO GII 2025, báo cáo VPCA, TVS, DealStreetAsia, Endeavor; Awesome AI Market Maps (MIT)
+- Website chính thức của từng tổ chức; logo từ website chính thức, Wikimedia Commons, thư viện logo haitrieu.com
 
 Mỗi hồ sơ ghi nguồn riêng trong trường `sources`.
 
 ## Đóng góp
 
+- **Không dùng Git:** mở [Issue "Thêm hoặc sửa một hồ sơ"](../../issues/new/choose) và điền biểu mẫu, hoặc bấm **Đề xuất sửa** trên từng hồ sơ.
 - **Biết Git:** sửa hoặc thêm tệp trong `data/`, gửi Pull Request; kiểm tra tự động chạy ngay.
-- **Không dùng Git:** mở [Issue "Thêm hoặc sửa một hồ sơ"](../../issues/new/choose) và điền biểu mẫu.
 - **Thêm tỉnh, thành mới:** tạo `data/<tên-tỉnh>/` theo cấu trúc trên.
+
+Mọi thay đổi vào `main` đều đi qua Pull Request, kể cả của người duy trì. Không sửa hay đẩy thẳng lên `main`; luôn làm trên nhánh tạo mới từ bản trên GitHub:
+
+```bash
+git fetch origin
+git switch -C ten-nhanh origin/main   # luôn tạo nhánh mới từ main trên GitHub
+# sửa dữ liệu, hoặc: git apply duong-dan/thay-doi.patch
+python3 tools/validate.py             # phải báo "OK: … không có lỗi"
+git branch --show-current             # phải là tên nhánh, không phải main
+git add -A && git commit -s -m "Mô tả thay đổi"
+git push -u origin ten-nhanh
+gh pr create --fill
+```
+
+Sau khi PR được gộp, Cloudflare tự dựng lại trang trong vài phút. Nếu PR báo xung đột, cập nhật nhánh theo `main` mới nhất rồi đẩy lại; không tự gộp tay trên `main`.
 
 Xem [CONTRIBUTING.md](CONTRIBUTING.md) và [GOVERNANCE.md](GOVERNANCE.md).
 
@@ -287,7 +311,7 @@ Xem [CONTRIBUTING.md](CONTRIBUTING.md) và [GOVERNANCE.md](GOVERNANCE.md).
 
 ## Quyền riêng tư
 
-- Hồ sơ tổ chức chỉ dùng kênh liên hệ chung; không công bố tên người đại diện, số điện thoại, email cá nhân lấy từ tài liệu.
+- Hồ sơ tổ chức chỉ dùng kênh liên hệ chung (website, email, điện thoại cố định của tổ chức). Tên lãnh đạo, người đại diện chỉ ghi khi đã được tổ chức, cơ quan nhà nước hoặc báo chí công bố công khai, kèm nguồn; không công bố số di động, email cá nhân.
 - Hồ sơ chuyên gia chỉ lấy từ nền tảng mà chính người đó đăng ký và đồng ý công khai (HOIP): tên, ảnh, lĩnh vực, giới thiệu; email chỉ hiện qua nút "Gửi email", không có trong dữ liệu tải về.
 - Mọi người có quyền yêu cầu xem, sửa, ẩn, xoá thông tin về mình: xem trang Quyền riêng tư trên website.
 
@@ -303,8 +327,8 @@ Xem [CONTRIBUTING.md](CONTRIBUTING.md) và [GOVERNANCE.md](GOVERNANCE.md).
 
 **Why this map:** ecosystem information in Vietnam is scattered across incubator spreadsheets, city platforms, fan pages, policy documents and annual PDF reports, and past ecosystem maps were one-off publications. This project treats ecosystem data as open public infrastructure: a shared, sourced, continuously updated dataset that helps cities see and measure their ecosystems, helps investors and partners find startups beyond Hanoi and Ho Chi Minh City, and gives national policy makers comparable, evidence-based data.
 
-An open, community-maintained directory of Vietnam's startup and innovation ecosystem: 1,873 profiles of startups, funds, incubators, research institutes, universities, government bodies and experts across Ho Chi Minh City, Da Nang, Hanoi and Hai Phong, plus innovation events (annual calendar), open calls, policies with implementation results, city growth benchmarks and a Vietnam AI market map. Website: https://innovation.invietnam.vn.
+An open, community-maintained directory of Vietnam's startup and innovation ecosystem: 2,177 profiles of startups, funds, incubators, research institutes, universities, social impact businesses, government bodies and experts across Ho Chi Minh City, Da Nang, Hanoi, Hai Phong and 24 other provinces, plus innovation events (annual calendar), open calls, policies with implementation results, city growth benchmarks and a Vietnam AI market map. Website: https://innovation.invietnam.vn.
 
 Data lives as YAML and CSV files in this repository. Every change goes through a pull request, automated checks (schema, duplicates, references) and review. Each record carries a verification level and its sources.
 
-Quick start: `pip install -r requirements.txt && python tools/validate.py && python tools/build.py`, then serve `site/`. Contribute by pull request, or open an issue with the "Thêm hoặc sửa một hồ sơ" form. Code is MIT; data is CC BY 4.0 (logos, photos and verbatim third-party descriptions excluded).
+Quick start: `pip install -r requirements.txt && python tools/validate.py && python tools/build.py`, then serve `site/`. Every change to `main` goes through a pull request (branch from `origin/main`, run `tools/validate.py`, open a PR). Contribute by pull request, or open an issue with the "Thêm hoặc sửa một hồ sơ" form. Code is MIT; data is CC BY 4.0 (logos, photos and verbatim third-party descriptions excluded).
