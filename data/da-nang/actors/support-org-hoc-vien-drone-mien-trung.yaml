@@ -1,0 +1,21 @@
+id: support-org-hoc-vien-drone-mien-trung
+name:
+  vi: Học viện Drone miền Trung
+  en: Central Vietnam Drone Academy
+type: support_org
+categories:
+- Đào tạo UAV
+sectors:
+- edu
+- deeptech
+founded: 2021
+status: active
+description:
+  vi: Đơn vị đào tạo người điều khiển và ứng dụng UAV, ra mắt năm 2021 trên cơ sở hợp tác giữa Trung tâm Phát triển phần mềm, Đại học Đà Nẵng và AGS Technologies. Là một trong các cơ sở đào tạo của Đề án kinh tế không gian tầm thấp.
+  en: Drone pilot and UAV applications training unit launched in 2021 by the University of Da Nang Software Development Centre with AGS Technologies. One of the training partners of the city's low-altitude economy scheme.
+region: da-nang
+verification:
+  level: unverified
+sources:
+- Báo Nhân Dân, 27/3/2021
+- QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 4

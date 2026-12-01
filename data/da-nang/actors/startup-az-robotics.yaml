@@ -1,0 +1,27 @@
+id: startup-az-robotics
+name:
+  vi: AZ-Robotics
+  en: AZ-Robotics
+alt_names:
+- Công ty TNHH AZ-Robotics
+- AZ-Robotics Co., Ltd.
+type: startup
+categories:
+- UAV
+- Robotics
+sectors:
+- deeptech
+- mobility
+status: active
+website: https://azrobotics.com
+address: Tòa nhà X2 Office, 458 Nguyễn Hữu Thọ, phường Cẩm Lệ, TP Đà Nẵng
+description:
+  vi: Thiết kế, sản xuất linh kiện và hệ thống UAV tại Đà Nẵng, gồm bộ điều khiển bay, bộ điều tốc, hệ động lực, truyền dẫn đa kênh, AI trên thiết bị và phần mềm quản lý đội bay. Có tên trong danh bạ đối tác của Đề án kinh tế không gian tầm thấp (QĐ 5480/QĐ-UBND).
+  en: Da Nang company designing and building UAV components and systems, including flight controllers, ESCs, propulsion, multi-channel datalinks, onboard AI and fleet software. Listed in the partner directory of the city's low-altitude economy scheme (Decision 5480/QD-UBND).
+region: da-nang
+verification:
+  level: unverified
+sources:
+- QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 4
+- azrobotics.com
+source_url: https://azrobotics.com

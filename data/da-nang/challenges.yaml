@@ -17,12 +17,44 @@
   source: Bản đồ hệ sinh thái (tổng hợp từ chính sách và ý kiến lãnh đạo địa phương)
 - id: challenge-03
   title:
-    vi: 'Kinh tế tầm thấp: drone và UAV'
-    en: 'Low-altitude economy: drones and UAVs'
+    vi: 'Kinh tế tầm thấp: công nghệ lõi UAV và doanh nghiệp chuyên biệt'
+    en: 'Low-altitude economy: core UAV technology and specialised ventures'
   summary:
-    vi: 'Thành phố đã đưa kinh tế không gian tầm thấp vào nghị trình. Bài toán: giao hàng, kiểm tra hạ tầng, nông nghiệp chính xác, cứu hộ ven biển và miền núi.'
-    en: 'The city has put the low-altitude economy on its agenda. Problems: delivery, infrastructure inspection, precision farming, coastal and mountain rescue.'
-  source: Bản đồ hệ sinh thái (tổng hợp từ chính sách và ý kiến lãnh đạo địa phương)
+    vi: 'QĐ 5480/QĐ-UBND (30/11/2026) phê duyệt Đề án thí điểm kinh tế không gian tầm thấp 2026-2030. Thành phố công bố 15 công nghệ lõi (8 ưu tiên: quản lý bay mở UTM, liên lạc an toàn, chống nhiễu định vị, AI cạnh và vi mạch, phát hiện UAV, lidar, dữ liệu, an ninh mạng), đặt hàng 2 nhiệm vụ đầu tiên (liên lạc ba lớp; AI cạnh cho bản sao số), ươm tạo doanh nghiệp chuyên biệt (SPV) chu kỳ 18 tháng tại Khu công nghệ cao, đợt 1 dự kiến 12/2027.'
+    en: 'Decision 5480/QD-UBND (30 Nov 2026) approves the 2026-2030 low-altitude economy pilot. The city lists 15 core technologies (8 priority: open UTM, secure links, anti-jamming GNSS, edge AI and chips, drone detection, lidar, data, cybersecurity), will commission 2 first R&D tasks (three-layer links; edge AI for digital twins) and incubate specialised ventures (SPVs) on an 18-month cycle at the Hi-Tech Park, first intake planned 12/2027.'
+  source: QĐ 5480/QĐ-UBND ngày 30/11/2026 của UBND TP Đà Nẵng
+- id: challenge-11
+  title:
+    vi: 'UAV vận chuyển vùng núi phía Tây và y tế khẩn cấp'
+    en: 'Drone logistics for the western highlands and emergency health'
+  summary:
+    vi: 'Bốn bài toán trong danh mục 12 giải pháp của QĐ 5480: chở sâm Ngọc Linh, quế, dược liệu từ vùng núi (nhà vườn trả phí theo chuyến); giao hàng thiết yếu chặng cuối đến thôn bản (Nhà nước đặt hàng thử nghiệm); kéo dây mồi, chở vật tư lưới điện, viễn thông; chở thuốc, máu, vật tư y tế đến vùng bị chia cắt khi mưa lũ (ngân sách chi trả theo kết quả).'
+    en: 'Four of the 12 listed solutions in Decision 5480: flying Ngoc Linh ginseng, cinnamon and herbs down from the mountains (paid per trip by growers); last-mile essentials to highland villages (city-commissioned pilot); pilot-line pulling and parts delivery for power and telecom; medicine, blood and supplies to areas cut off by floods (paid by the budget on results).'
+  source: QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 2, giải pháp 1-4
+- id: challenge-12
+  title:
+    vi: 'Truy xuất vùng trồng bằng UAV: rừng keo EUDR, sâm và quế'
+    en: 'Drone-based origin tracing: EUDR acacia, ginseng and cinnamon'
+  summary:
+    vi: 'Lập bản đồ ranh giới lô rừng keo, đối chiếu mốc 31/12/2020 để chứng minh không gây mất rừng theo quy định EUDR của EU (doanh nghiệp xuất khẩu gỗ chi trả). Lập hồ sơ vùng trồng sâm Ngọc Linh, quế Trà My gắn mã số, tem truy xuất, chống giả mạo. Đây là một trong ba giải pháp khởi động năm 2027.'
+    en: 'Mapping acacia plot boundaries against the 31 Dec 2020 baseline to prove deforestation-free timber for the EU EUDR (paid by exporters), and building growing-area records for Ngoc Linh ginseng and Tra My cinnamon with codes and traceability stamps. One of three launch solutions for 2027.'
+  source: QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 2, giải pháp 5-6
+- id: challenge-13
+  title:
+    vi: 'UAV cho du lịch, sự kiện, di sản và cứu hộ biển'
+    en: 'Drones for tourism, events, heritage and beach rescue'
+  summary:
+    vi: 'Cứu hộ đuối nước, giám sát dù kéo, lướt ván ở An Bàng – Cửa Đại (đặt hàng theo mùa); bay trải nghiệm, lớp STEM, hỗ trợ dù lượn tại Công viên công nghệ Sơn Trà; biểu diễn drone ánh sáng ngoài đô thị trung tâm; số hóa 3D, giám sát xuống cấp di sản Mỹ Sơn. Các hoạt động tại Sơn Trà chỉ triển khai khi Vùng xanh được chấp thuận.'
+    en: 'Beach rescue and water-sports monitoring at An Bang – Cua Dai (seasonal city orders); flight experiences, STEM classes and paragliding support at the Son Tra tech park; drone light shows outside the city core; 3D scanning and condition monitoring at My Son. Son Tra work starts only once its green zone is approved.'
+  source: QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 2, giải pháp 7-10
+- id: challenge-14
+  title:
+    vi: 'UAV cho khu công nghiệp, hạ tầng và môi trường'
+    en: 'Drones for industrial parks, infrastructure and environment'
+  summary:
+    vi: 'Bản sao số tài sản Khu công nghệ cao, khu công nghiệp, khu thương mại tự do; quan trắc chỉ thị không khí; logistics Bắc Đà Nẵng nối cảng Liên Chiểu, khu thương mại tự do, Khu công nghệ cao; phun thuốc, bón phân; kiểm tra lưới điện, cầu, cáp treo, cảng; giám sát xả lũ thủy điện Vu Gia – Thu Bồn; huấn luyện người điều khiển. Mục tiêu đến 2030: giảm 40% thời gian, 30% chi phí mỗi chuyến.'
+    en: 'Digital twins of assets in the Hi-Tech Park, industrial parks and free trade zone; air-quality indicator monitoring; North Da Nang logistics linking Lien Chieu port, the FTZ and the Hi-Tech Park; crop spraying; inspection of power lines, bridges, cable cars and ports; hydropower release monitoring on the Vu Gia – Thu Bon; pilot training. 2030 target: 40% less time and 30% lower cost per flight.'
+  source: QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 2, giải pháp 11-12, Thí điểm 01-02 và giải pháp bổ sung
 - id: challenge-04
   title:
     vi: Chuyển đổi số cho doanh nghiệp nhỏ và hộ kinh doanh

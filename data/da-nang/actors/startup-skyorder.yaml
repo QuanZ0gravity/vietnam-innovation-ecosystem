@@ -1,0 +1,25 @@
+id: startup-skyorder
+name:
+  vi: SkyOrder
+  en: SkyOrder
+alt_names:
+- Công ty TNHH SkyOrder
+type: startup
+categories:
+- UAV
+- UTM, quản lý bay
+sectors:
+- deeptech
+- mobility
+status: active
+website: https://skyorder.vn
+description:
+  vi: Nền tảng quản lý bay mở cho phương tiện không người lái (đăng ký, định danh, lịch bay chung, giám sát thời gian thực). Đã khảo sát và đề xuất phương án Công viên công nghệ, Vùng xanh UAV tại bán đảo Sơn Trà trong Đề án kinh tế không gian tầm thấp; chưa được xác lập quyền vận hành.
+  en: Open flight-management (UTM) platform for drones covering registration, identification, shared flight schedules and live tracking. Surveyed and proposed the Son Tra drone tech park and green zone in the city's low-altitude economy scheme; no operating rights granted yet.
+region: da-nang
+verification:
+  level: unverified
+sources:
+- QĐ 5480/QĐ-UBND ngày 30/11/2026, Phụ lục 3 và 4
+- skyorder.vn
+source_url: https://skyorder.vn
