@@ -1,13 +1,13 @@
-id: support-org-trung-tam-giao-duc-nguoi-khiem-thinh-ced
+id: company-ecolife
 name:
-  vi: Trung tâm Tư vấn Giáo dục Người Khiếm thính (CED)
-type: support_org
+  vi: Du lịch sinh thái cộng đồng Ecolife
+type: company
 categories:
 - Doanh nghiệp tạo tác động xã hội (SIB)
 description:
   vi: Doanh nghiệp, tổ chức tạo tác động xã hội trong danh sách được CSIP (Trung tâm Hỗ trợ Sáng kiến Phục vụ Cộng đồng) hỗ trợ; thông tin chi tiết chưa xác minh.
   en: Social impact business or organisation listed among those supported by CSIP (Centre for Social Initiatives Promotion); details not yet verified.
-region: viet-nam
+region: ninh-binh
 verification:
   level: unverified
 sources:
