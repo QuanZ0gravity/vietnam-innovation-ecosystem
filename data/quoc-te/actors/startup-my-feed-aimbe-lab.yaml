@@ -1,0 +1,19 @@
+id: startup-my-feed-aimbe-lab
+name:
+  vi: My Feed (Aimbe Lab)
+type: startup
+sectors:
+- agrifood
+- deeptech
+website: http://www.aimbelab.com
+description:
+  vi: Cảm biến theo dõi lượng cám trong bồn chứa chăn nuôi, cảnh báo và đặt hàng qua điện thoại.
+  en: Sensors that monitor feed levels in livestock storage bins, with alerts and ordering via phone.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Website chính thức
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026

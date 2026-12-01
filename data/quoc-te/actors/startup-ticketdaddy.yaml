@@ -1,0 +1,18 @@
+id: startup-ticketdaddy
+name:
+  vi: TicketDaddy
+type: startup
+sectors:
+- fintech
+- tourism
+website: https://ticketdaddy.io/
+description:
+  vi: Nền tảng gộp tìm kiếm, bán vé, thanh toán và quản lý cho sự kiện, du lịch và lưu trú.
+  en: Platform combining search, ticketing, payment and management for events, travel and accommodation.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026

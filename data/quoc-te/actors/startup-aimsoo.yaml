@@ -1,0 +1,20 @@
+id: startup-aimsoo
+name:
+  vi: Aimsoo
+alt_names:
+- AIMSOO
+type: startup
+sectors:
+- ai
+website: https://aimsoo.ai/
+linkedin: https://www.linkedin.com/company/aimsoo
+description:
+  vi: Nền tảng không cần lập trình giúp doanh nghiệp nhỏ kiểm soát cách mình được các hệ thống AI giới thiệu.
+  en: No-code platform helping small businesses control how AI systems recommend them.
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- indanang.vn
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+source_url: https://indanang.vn/ecosystem-activities/davas-2026
