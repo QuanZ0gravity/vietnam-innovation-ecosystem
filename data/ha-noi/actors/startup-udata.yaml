@@ -1,0 +1,19 @@
+id: startup-udata
+name:
+  vi: Udata
+alt_names:
+- UDATA JSC
+type: startup
+sectors:
+- ai
+website: https://udata.ai
+description:
+  vi: Nền tảng AI hỗ trợ kỹ thuật, xử lý sự cố và tối ưu vận hành nhà máy.
+  en: AI platform supporting technical work, troubleshooting and optimising factory operations.
+region: ha-noi
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/qvic-2026
