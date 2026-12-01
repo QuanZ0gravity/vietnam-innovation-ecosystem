@@ -1,0 +1,17 @@
+id: company-estsolution
+name:
+  vi: Estsolution
+type: company
+sectors:
+- climate
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- ESTSOLUTION, INC.
+description:
+  vi: Công nghệ hydro xanh và điện phân nước PEM.
+  en: Green hydrogen and PEM water electrolysis technology.
