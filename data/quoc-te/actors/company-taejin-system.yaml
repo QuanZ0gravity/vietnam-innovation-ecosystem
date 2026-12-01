@@ -1,0 +1,18 @@
+id: company-taejin-system
+name:
+  vi: Taejin System
+type: company
+sectors:
+- ai
+- deeptech
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- TAEJIN SYSTEM CO., LTD.
+description:
+  vi: Giải pháp MES, tự động hóa, robot và AI cho nhà máy.
+  en: MES, automation, robotics and AI solutions for factories.
