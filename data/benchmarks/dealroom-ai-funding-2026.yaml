@@ -1,0 +1,81 @@
+# Dữ liệu đầu tư AI toàn cầu 2026 do Dealroom.co cung cấp cho State of AI Report 2026 (Air Street Capital).
+# Số liệu đến 16/09/2026. Diễn giải tiếng Việt do dự án biên soạn.
+source: 'State of AI Report 2026: the funding data'
+publisher: Dealroom.co × Air Street Capital
+date: '2026-10-08'
+data_through: '2026-09-16'
+url: https://dealroom.co/airstreet/2026/
+accessed: '2026-12-02'
+headline:
+  total_2026_usd_b: 519
+  us_share_pct: 76
+  vs_2025: 2.3
+funding_by_region:   # tỷ USD
+  regions: [Mỹ, Trung Quốc, Châu Âu, Phần còn lại châu Á, Khác]
+  years:
+    '2016': [9.8, 3, 2.4, 1.1, 0.2]
+    '2017': [15, 8.5, 3.7, 2.2, 1.5]
+    '2018': [25, 16, 5.3, 5.8, 1.1]
+    '2019': [30, 7, 7.3, 4, 1.7]
+    '2020': [36, 8.2, 8.3, 4.7, 1.2]
+    '2021': [75, 16, 16, 11, 3.8]
+    '2022': [44, 8.5, 15, 10, 3]
+    '2023': [51, 5.4, 11, 6.4, 2.2]
+    '2024': [89, 8.8, 14, 11, 3.2]
+    '2025': [175, 11, 25, 11, 5]
+    '2026*': [393, 59, 40, 18, 8]
+top_rounds:   # [công ty, tỷ USD, nhóm (gen/other), quốc gia nếu không phải Mỹ, vòng]
+- [OpenAI, 122, gen, '', Late VC]
+- [Anthropic, 65, gen, '', Series H]
+- [Anthropic, 30, gen, '', Series G]
+- [xAI, 20, gen, '', Series E]
+- [Waymo, 16, other, '', Late VC]
+- [Prometheus, 12, other, '', Growth Equity]
+- [DeepSeek, 8, gen, Trung Quốc, Series B]
+- [DeepSeek, 7.4, gen, Trung Quốc, Early VC]
+- [VNET, 5, other, Trung Quốc, Late VC]
+- [Safe Superintelligence, 5, gen, '', Growth Equity]
+- [Databricks, 5, other, '', Late VC]
+- [Anduril, 5, other, '', Series H]
+- [DayOne, 4.5, other, Singapore, Series C]
+- [Crusoe, 3.9, other, '', Series F]
+- [Moonshot AI, 3.5, gen, Trung Quốc, Late VC]
+valuations:   # tỷ USD
+  history:
+    OpenAI: [[2021.4, 14], [2022.4, 20], [2023.0, 29], [2023.7, 90], [2024.1, 80], [2024.4, 157], [2025.2, 300], [2025.4, 500], [2026.2, 852], [2026.6, 852]]
+    Anthropic: [[2021.3, 0.845], [2022.3, 2], [2023.1, 3], [2023.3, 4], [2024.1, 15], [2024.4, 18], [2025.0, 60], [2025.2, 62], [2025.4, 183], [2026.1, 350], [2026.3, 965]]
+  latest: [[Anthropic, 965], [OpenAI, 852], [xAI, 250], [Mistral AI, 23], [Perplexity, 20], [Cohere, 20]]
+revenue:   # [mốc, OpenAI run rate tỷ USD, định giá, Anthropic run rate, định giá]
+- [12/2023, 2, 90, 0.1, 4]
+- [12/2024, 6, 157, 1, 18]
+- [12/2025, 21, 500, 9, 183]
+- [7–8/2026, 40, 852, 65, 965]
+model_makers:   # [năm, có vốn, chưa có vốn]
+- ['2016', 5, 0]
+- ['2017', 8, 3]
+- ['2018', 11, 1]
+- ['2019', 11, 3]
+- ['2020', 14, 3]
+- ['2021', 22, 3]
+- ['2022', 16, 9]
+- ['2023', 54, 17]
+- ['2024', 29, 36]
+- ['2025', 30, 89]
+- ['2026*', 15, 27]
+us_stack:   # [tầng, số công ty ≥1 tỷ USD (thành lập từ 2010, trước 2010), giá trị doanh nghiệp nghìn tỷ USD (từ 2010, trước 2010, tổng theo Dealroom)]
+- [Hạ tầng, 81, 86, 0.682, 20.1, 20.7]
+- [Mô hình, 55, 6, 2.3, 5.9, 8.2]
+- [Ứng dụng, 249, 50, 1.2, 6.7, 7.9]
+- [Công cụ và dữ liệu, 39, 5, 0.478, 0.110, 0.588]
+nvidia_rounds: [['2021', 6], ['2022', 7], ['2023', 25], ['2024', 33], ['2025', 51], ['2026*', 76]]
+nvidia_acquisitions: [[Groq, '2025', 20000], [Hugging Face, '2026', 13000], [Enfabrica, '2025', 900], [Run:AI, '2024', 700], [Kumo, '2026', 400], [Deci AI, '2024', 300], [illumex, '2026', 60]]
+mna:   # [năm, số thương vụ, giá trị công bố tỷ USD]
+- ['2019', 235, 19]
+- ['2020', 211, 14]
+- ['2021', 350, 51]
+- ['2022', 310, 20]
+- ['2023', 295, 17]
+- ['2024', 378, 63]
+- ['2025', 549, 115]
+- ['2026*', 467, 137]
+mna_projection_2026: 659

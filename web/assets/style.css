@@ -517,3 +517,7 @@ img.person{border-radius:50%!important;object-fit:cover!important;padding:0!impo
 .soai-fig{margin:0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:12px 14px}.soai-fig figcaption{margin-bottom:8px}
 .soai-ch{width:100%;height:auto;display:block}.soai-ch .soai-l{font-size:15px;fill:var(--ink)}.soai-ch .soai-v{font-size:15px;font-weight:700;fill:var(--ink)}.soai-ch .soai-in{font-size:14px;font-weight:700;fill:#fff}
 .soai-pred li{margin:6px 0;line-height:1.5}
+.soai-ch .dr-ax{font-size:12px;fill:var(--muted)}.soai-ch .dr-tot{font-size:12px;font-weight:700;fill:var(--ink)}
+.ai-ico{width:20px;height:20px;border-radius:5px;vertical-align:-4px;margin-right:6px;object-fit:contain;background:#fff}
+.ai-chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ai-chip{display:inline-flex;align-items:center;gap:4px;padding:6px 10px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:.92rem}

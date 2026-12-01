@@ -1885,6 +1885,20 @@ if os.path.exists(CLD_PATH):
 {det}
 <p class="small muted" style="margin-top:12px">Nguồn: <a href="{e(CLD['page'])}" rel="noopener">Cledara Research – AI Market Map</a>, cập nhật {e(fmt_date(CLD['updated']))}, truy cập {e(fmt_date(CLD['accessed']))}. Dữ liệu theo giấy phép <a href="{e(CLD['license'])}" rel="noopener">CC BY-NC 4.0</a> (không dùng cho mục đích thương mại), không thuộc giấy phép CC BY 4.0 của bản đồ này. Dữ liệu phản ánh khách hàng của Cledara (chủ yếu doanh nghiệp tại châu Âu, Mỹ), không đại diện cho thị trường Việt Nam.</p>
 </div>"""
+# Logo công ty dùng trong biểu đồ AI toàn cầu (web/assets/ai-logos/*.webp, biểu tượng website chính thức)
+AI_LOGO_KEYS = [("Anthropic", "anthropic"), ("Claude", "anthropic"), ("OpenAI", "openai"), ("GPT", "openai"), ("Gemini", "gemini"), ("Google", "google"),
+                ("Xiaomi", "xiaomi"), ("MiMo", "xiaomi"), ("xAI", "xai"), ("Waymo", "waymo"), ("DeepSeek", "deepseek"), ("VNET", "vnet"), ("Databricks", "databricks"),
+                ("Anduril", "anduril"), ("DayOne", "dayone"), ("Crusoe", "crusoe"), ("Moonshot", "moonshot"), ("Mistral", "mistral"), ("Perplexity", "perplexity"),
+                ("Cohere", "cohere"), ("NVIDIA", "nvidia"), ("Groq", "groq"), ("Hugging Face", "huggingface"), ("Enfabrica", "enfabrica"), ("Ramp", "ramp")]
+def _ailogo(label):
+    for k, slug in AI_LOGO_KEYS:
+        if k.lower() in str(label).lower() and os.path.exists(os.path.join(WEB, "assets", "ai-logos", slug + ".webp")):
+            return f"{SITE_ROOT}assets/ai-logos/{slug}.webp"
+    return None
+def _ailogo_img(label, size=20):
+    u = _ailogo(label)
+    return f'<img class="ai-ico" src="{u}" alt="" width="{size}" height="{size}" loading="lazy">' if u else ""
+
 # ---------- State of AI Report 2026: tóm tắt, mô hình hóa ----------
 SOAI_PATH = os.path.join(ROOT, "data", "benchmarks", "state-of-ai-2026.yaml")
 soai_html = ""
@@ -1906,7 +1920,9 @@ if os.path.exists(SOAI_PATH):
         for k, it in enumerate(items):
             lab, v = it[0], it[1]; col = COLS.get(it[2], "#0B6E69") if len(it) > 2 else "#0B6E69"
             y = k * (bh + gap) + 3; bw = max(4, (w - lw - 110) * f(v) / mx)
-            out.append(f'<text x="{lw-8}" y="{y+bh*0.68:.1f}" text-anchor="end" class="soai-l">{e(lab)}</text>'
+            _lg = _ailogo(lab)
+            if _lg: out.append(f'<image href="{_lg}" x="{lw-31}" y="{y+2}" width="{bh-4}" height="{bh-4}"/>')
+            out.append(f'<text x="{lw-(36 if _lg else 8)}" y="{y+bh*0.68:.1f}" text-anchor="end" class="soai-l">{e(lab)}</text>'
                        f'<rect x="{lw}" y="{y}" width="{bw:.1f}" height="{bh}" rx="4" fill="{col}"/>'
                        f'<text x="{lw+bw+6:.1f}" y="{y+bh*0.68:.1f}" class="soai-v">{_num(v)}{(" " + e(unit)) if unit else ""}</text>')
         out.append("</svg>"); return "".join(out)
@@ -1920,7 +1936,7 @@ if os.path.exists(SOAI_PATH):
         for k, (lab, v) in enumerate(items):
             segs.append(f'<rect x="{x:.1f}" y="0" width="{v*6.4:.1f}" height="34" fill="{cols[k%3]}"/>')
             if v > 8: segs.append(f'<text x="{x+8:.1f}" y="22" class="soai-in">{e(lab)} {_num(v)}%</text>')
-            leg.append(f'<span class="cld-lg"><i style="background:{cols[k%3]}"></i>{e(lab)} {_num(v)}%</span>'); x += v * 6.4
+            leg.append(f'<span class="cld-lg"><i style="background:{cols[k%3]}"></i>{_ailogo_img(lab)}{e(lab)} {_num(v)}%</span>'); x += v * 6.4
         return f'<svg class="soai-ch" viewBox="0 0 640 34" role="img">{"".join(segs)}</svg><p class="cld-legend">{"".join(leg)}</p>'
     def _fig(key, body, note=""):
         c = CH[key]
@@ -1942,6 +1958,7 @@ if os.path.exists(SOAI_PATH):
     _n_vn_ai = n_ai if "n_ai" in globals() else None
     soai_html = f"""<section id="state-of-ai-2026" class="sec"><h2 data-vi="State of AI 2026: bức tranh toàn cầu" data-en="State of AI 2026: the global picture">State of AI 2026: bức tranh toàn cầu</h2>
 <p>Tóm tắt và mô hình hóa từ <a href="{e(SO['url'])}" rel="noopener">State of AI Report 2026</a> ({e(SO['publisher'])}, {e(fmt_date(SO['date']))}), báo cáo thường niên lần thứ 9 về nghiên cứu, công nghiệp, chính trị và an toàn AI. Biểu đồ do bản đồ này vẽ lại từ số liệu trong báo cáo; số slide ghi kèm để đối chiếu.</p>
+<div class="ai-chips" aria-label="Các phòng thí nghiệm và công ty được nhắc nhiều trong báo cáo">{"".join(f'<span class="ai-chip">{_ailogo_img(n, 22)}<b>{n}</b></span>' for n in ["Anthropic", "OpenAI", "Google", "xAI", "DeepSeek", "Moonshot AI", "Mistral AI", "Xiaomi", "NVIDIA", "Hugging Face", "Waymo"])}</div>
 <div class="soai-grid">{summ}</div>
 <h3 style="margin-top:22px" data-vi="Số liệu chính" data-en="Key figures">Số liệu chính</h3>
 <div class="soai-figs">{figs}</div>
@@ -1960,6 +1977,100 @@ if os.path.exists(SOAI_PATH):
 <ol class="soai-pred">{preds}</ol>
 <p class="small muted">Nguồn: {e(SO['publisher'])}, <a href="{e(SO['pdf'])}" rel="noopener">State of AI Report 2026 (PDF)</a>, {e(fmt_date(SO['date']))}; truy cập {e(fmt_date(SO['accessed']))}. Phần diễn giải tiếng Việt và "Ý nghĩa với Việt Nam" do bản đồ này biên soạn, không phải nhận định của tác giả báo cáo.</p>
 </section>"""
+# ---------- Bức tranh đầu tư AI toàn cầu 2026 (Dealroom × Air Street) ----------
+DR_PATH = os.path.join(ROOT, "data", "benchmarks", "dealroom-ai-funding-2026.yaml")
+dr_html = ""
+if os.path.exists(DR_PATH):
+    DR = yaml.safe_load(open(DR_PATH, encoding="utf-8"))
+    def _f(v, d=1):
+        if v >= 1000: return format(int(round(v)), ",").replace(",", ".")
+        if not v % 1: return f"{int(v)}"
+        t = f"{v:.{d}f}"
+        if "." in t: t = t.rstrip("0").rstrip(".")
+        return t.replace(".", ",")
+    RC = ["#0B6E69", "#C0392B", "#2F6FB0", "#C98A04", "#9AA5A8"]
+    def _stack(cats, series, labels, unit="", w=760, h=300, total_label=True, colors=RC):
+        n = len(cats); pad_l, pad_b, pad_t = 44, 26, 22; cw = (w - pad_l - 10) / n; bw = cw * 0.66
+        tots = [sum(v) for v in series]; mx = max(tots) or 1
+        out = [f'<svg class="soai-ch" viewBox="0 0 {w} {h}" role="img">']
+        for g in range(5):
+            y = pad_t + (h - pad_t - pad_b) * g / 4; val = mx * (1 - g / 4)
+            out.append(f'<line x1="{pad_l}" x2="{w-6}" y1="{y:.1f}" y2="{y:.1f}" stroke="var(--line)"/><text x="{pad_l-6}" y="{y+4:.1f}" text-anchor="end" class="dr-ax">{_f(val,0)}</text>')
+        for k, (c, vals) in enumerate(zip(cats, series)):
+            x = pad_l + k * cw + (cw - bw) / 2; y = h - pad_b
+            for j, v in enumerate(vals):
+                bh = (h - pad_t - pad_b) * v / mx; y -= bh
+                out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" fill="{colors[j % len(colors)]}"><title>{e(c)} · {e(labels[j])}: {_f(v)}{(" " + unit) if unit else ""}</title></rect>')
+            if total_label: out.append(f'<text x="{x+bw/2:.1f}" y="{y-5:.1f}" text-anchor="middle" class="dr-tot">{_f(sum(vals),0)}</text>')
+            out.append(f'<text x="{x+bw/2:.1f}" y="{h-8}" text-anchor="middle" class="dr-ax">{e(c)}</text>')
+        out.append("</svg>")
+        leg = "".join(f'<span class="cld-lg"><i style="background:{colors[j % len(colors)]}"></i>{_ailogo_img(l)}{e(l)}</span>' for j, l in enumerate(labels))
+        return "".join(out) + f'<p class="cld-legend">{leg}</p>'
+    def _logline(hist, w=760, h=300):
+        import math
+        pad_l, pad_b, pad_t = 54, 26, 14; x0, x1 = 2021.0, 2026.8; lo, hi = -0.3, 3.1  # log10 tỷ USD
+        X = lambda t: pad_l + (w - pad_l - 12) * (t - x0) / (x1 - x0)
+        Y = lambda v: pad_t + (h - pad_t - pad_b) * (hi - math.log10(v)) / (hi - lo)
+        out = [f'<svg class="soai-ch" viewBox="0 0 {w} {h}" role="img">']
+        for v, lab in [(1, "1 tỷ"), (10, "10 tỷ"), (100, "100 tỷ"), (1000, "1.000 tỷ")]:
+            out.append(f'<line x1="{pad_l}" x2="{w-8}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" stroke="var(--line)"/><text x="{pad_l-6}" y="{Y(v)+4:.1f}" text-anchor="end" class="dr-ax">{lab}</text>')
+        for yr in range(2021, 2027):
+            out.append(f'<text x="{X(yr):.1f}" y="{h-8}" text-anchor="middle" class="dr-ax">{yr}</text>')
+        cols = {"OpenAI": "#2F6FB0", "Anthropic": "#C98A04"}
+        for name, pts in hist.items():
+            d = " ".join(f"{'M' if i == 0 else 'L'}{X(t):.1f},{Y(v):.1f}" for i, (t, v) in enumerate(pts))
+            out.append(f'<path d="{d}" fill="none" stroke="{cols[name]}" stroke-width="3"/>')
+            for t, v in pts: out.append(f'<circle cx="{X(t):.1f}" cy="{Y(v):.1f}" r="4" fill="{cols[name]}"><title>{name}: {_f(v)} tỷ USD</title></circle>')
+            t, v = pts[-1]; dy = -12 if name == "Anthropic" else 20
+            _lg = _ailogo(name)
+            if _lg: out.append(f'<image href="{_lg}" x="{X(t)-24:.1f}" y="{Y(v)+dy-15:.1f}" width="18" height="18"/>')
+            out.append(f'<text x="{X(t)-(30 if _lg else 8):.1f}" y="{Y(v)+dy:.1f}" text-anchor="end" class="dr-tot" style="fill:{cols[name]}">{name} {_f(v,0)} tỷ USD</text>')
+        out.append("</svg>"); return "".join(out)
+    H = DR["headline"]; fr = DR["funding_by_region"]
+    years = list(fr["years"].keys())
+    ch1 = _stack(years, [fr["years"][y] for y in years], fr["regions"], "tỷ USD")
+    tr = DR["top_rounds"]
+    ch2 = _hbar([(f'{r[0]}{" (" + r[3] + ")" if r[3] else ""}', r[1], "b" if r[2] == "gen" else "a") for r in tr], "tỷ USD")
+    ch3 = _logline(DR["valuations"]["history"])
+    rv = DR["revenue"]
+    ch4 = _stack([r[0] for r in rv], [[r[1], r[3]] for r in rv], ["OpenAI", "Anthropic"], "tỷ USD", colors=["#2F6FB0", "#C98A04"], total_label=False)
+    mult = "".join(f'<tr><td>{e(r[0])}</td><td>{_f(r[1])} tỷ · {_f(r[2]/r[1],0)}×</td><td>{_f(r[3])} tỷ · {_f(r[4]/r[3],0)}×</td></tr>' for r in rv)
+    mm = DR["model_makers"]
+    ch5 = _stack([m[0] for m in mm], [[m[1], m[2]] for m in mm], ["Đã có vốn", "Chưa ghi nhận vốn"], colors=["#0B6E69", "#9AA5A8"])
+    us = DR["us_stack"]
+    stack_rows = "".join(f'<tr><td>{e(r[0])}</td><td>{r[1]+r[2]}</td><td>{r[1]} / {r[2]}</td><td>{_f(r[5])} nghìn tỷ</td></tr>' for r in us)
+    ch7 = _stack([n[0] for n in DR["nvidia_rounds"]], [[n[1]] for n in DR["nvidia_rounds"]], ["Số vòng gọi vốn NVIDIA tham gia"], colors=["#5FA544"])
+    acq = "".join(f'<li>{_ailogo_img(a[0], 18)}<b>{e(a[0])}</b> ({a[1]}): {_f(a[2]/1000) + " tỷ USD" if a[2] >= 1000 else _f(a[2]) + " triệu USD"}</li>' for a in DR["nvidia_acquisitions"])
+    mn = DR["mna"]
+    ch8 = _stack([m[0] for m in mn], [[m[1]] for m in mn], ["Số thương vụ mua lại công ty AI có vốn mạo hiểm"], colors=["#6B4FA0"])
+    ch8b = _hbar([(m[0], m[2], "c") for m in mn], "tỷ USD")
+    dr_html = f"""<section id="dau-tu-ai" class="sec"><h2 data-vi="Bức tranh đầu tư AI toàn cầu 2026" data-en="Global AI investment landscape 2026">Bức tranh đầu tư AI toàn cầu 2026</h2>
+<p>Số liệu vốn, định giá, mua bán của Dealroom.co cung cấp cho State of AI Report 2026 (Air Street Capital), tính đến {e(fmt_date(DR['data_through']))}. Biểu đồ do bản đồ này vẽ lại.</p>
+<div class="kpis"><div class="kpi"><p class="kv">{H['total_2026_usd_b']} tỷ USD</p><p class="kl">vốn mạo hiểm vào công ty AI năm 2026 (đến giữa tháng 9), nhiều hơn bất kỳ năm nào</p></div>
+<div class="kpi"><p class="kv">{H['us_share_pct']}%</p><p class="kl">vào công ty trụ sở tại Mỹ (393 tỷ USD); Trung Quốc 59 tỷ, châu Âu 40 tỷ</p></div>
+<div class="kpi"><p class="kv">{_f(H['vs_2025'])} lần</p><p class="kl">so với cả năm 2025 (226 tỷ USD)</p></div>
+<div class="kpi"><p class="kv">84%</p><p class="kl">vốn của 15 vòng lớn nhất thuộc về AI tạo sinh (261/312 tỷ USD)</p></div></div>
+<div class="soai-figs">
+<figure class="soai-fig"><figcaption><b>Vốn mạo hiểm vào công ty AI theo khu vực trụ sở, tỷ USD</b> <span class="muted small">(*2026 đến 16/9)</span></figcaption>{ch1}</figure>
+<figure class="soai-fig"><figcaption><b>15 vòng gọi vốn AI lớn nhất năm 2026, tỷ USD</b></figcaption>{ch2}<p class="small muted">Màu vàng: AI tạo sinh; xanh: AI khác. 10 vòng thuộc công ty Mỹ, 4 vòng thuộc công ty Trung Quốc.</p></figure>
+<figure class="soai-fig"><figcaption><b>Định giá OpenAI và Anthropic, thang logarit</b></figcaption>{ch3}<div class="ai-chips">{"".join(f'<span class="ai-chip">{_ailogo_img(n, 22)}<b>{e(n)}</b> {_f(v,0)} tỷ USD</span>' for n, v in DR["valuations"]["latest"])}</div><p class="small muted">Từ 2023, định giá Anthropic tăng gấp đôi khoảng mỗi 5 tháng, OpenAI khoảng mỗi 8 tháng. Mới nhất: xAI 250 tỷ (khi sáp nhập vào SpaceX, 2/2026), Mistral AI 23 tỷ, Perplexity 20 tỷ, Cohere 20 tỷ USD.</p></figure>
+<figure class="soai-fig"><figcaption><b>Doanh thu năm hóa (run rate), tỷ USD, và bội số định giá</b></figcaption>{ch4}<div class="tblwrap"><table class="tbl small"><thead><tr><th>Mốc</th><th>OpenAI</th><th>Anthropic</th></tr></thead><tbody>{mult}</tbody></table></div><p class="small muted">Doanh thu tăng nhanh hơn định giá: bội số giảm còn 21× (OpenAI) và 15× (Anthropic).</p></figure>
+<figure class="soai-fig"><figcaption><b>Số công ty làm mô hình AI thành lập theo năm</b></figcaption>{ch5}<p class="small muted">119 công ty thành lập năm 2025, nhiều nhất từ trước tới nay; mới 30 công ty có vốn được ghi nhận. Không tính công ty ứng dụng AI.</p></figure>
+<figure class="soai-fig"><figcaption><b>Chuỗi công nghệ AI của Mỹ: 571 công ty từ 1 tỷ USD, tổng giá trị khoảng 37 nghìn tỷ USD</b></figcaption>
+<div class="tblwrap"><table class="tbl small"><thead><tr><th>Tầng</th><th>Số công ty</th><th>Từ 2010 / trước 2010</th><th>Giá trị (USD)</th></tr></thead><tbody>{stack_rows}</tbody></table></div>
+<p class="small muted">Tầng ứng dụng đông công ty nhất (299) nhưng hạ tầng giữ phần lớn giá trị (20,7 nghìn tỷ USD, 55%); 87% giá trị nằm ở công ty thành lập trước 2010 như NVIDIA, Microsoft, Amazon.</p></figure>
+<figure class="soai-fig"><figcaption><b>NVIDIA: nhà đầu tư và người mua công ty AI</b></figcaption>{ch7}<ul class="small">{acq}</ul><p class="small muted">Cộng thêm 10 thương vụ không công bố giá; NVIDIA mua 17 công ty AI từ 2021.</p></figure>
+<figure class="soai-fig"><figcaption><b>Mua lại công ty AI có vốn mạo hiểm</b></figcaption>{ch8}<p class="small" style="margin:6px 0 2px"><b>Giá trị công bố, tỷ USD</b></p>{ch8b}<p class="small muted">Năm 2026 dự kiến khoảng {DR['mna_projection_2026']} thương vụ nếu giữ nhịp hiện tại; chỉ 18% thương vụ công bố giá nên giá trị là mức tối thiểu. Big Tech chiếm 67/2.795 thương vụ từ 2019 nhưng 22% giá trị công bố.</p></figure>
+</div>
+<h3 style="margin-top:22px" data-vi="Ý nghĩa với Việt Nam" data-en="What it means for Vietnam">Ý nghĩa với Việt Nam</h3>
+<ul class="insights">
+<li><b>Vốn AI toàn cầu rất lớn nhưng rất tập trung:</b> 76% vào Mỹ, phần lớn vào vài phòng thí nghiệm mô hình. Đông Nam Á nằm trong nhóm "phần còn lại của châu Á" (18 tỷ USD năm 2026), so với 509 triệu USD vốn mạo hiểm vào toàn bộ startup Việt Nam năm 2025 (xem <a href="{SITE_ROOT}von-dau-tu/">Đầu tư mạo hiểm 2026</a>).</li>
+<li><b>Tầng ứng dụng đông nhưng ít giá trị:</b> giá trị dồn về hạ tầng và mô hình; doanh nghiệp AI Việt Nam (đa số ở tầng ứng dụng theo ngành) cần lợi thế dữ liệu, khách hàng và chi phí, thay vì cạnh tranh trực diện ở tầng mô hình.</li>
+<li><b>Mua bán sáp nhập kỷ lục:</b> mua lại là lối thoát vốn chính cho startup AI; nhà sáng lập Việt Nam nên chuẩn bị sớm cho khả năng được mua bởi doanh nghiệp lớn trong và ngoài nước.</li>
+<li><b>NVIDIA là nhà đầu tư chiến lược tích cực nhất</b> (76 vòng năm 2026): các chương trình hợp tác với NVIDIA (Inception, trung tâm R&D) là kênh tiếp cận vốn, công nghệ đáng theo đuổi.</li>
+</ul>
+<p class="small muted">Nguồn: <a href="{e(DR['url'])}" rel="noopener">{e(DR['source'])}</a>, {e(DR['publisher'])}, {e(fmt_date(DR['date']))}; dữ liệu Dealroom.co đến {e(fmt_date(DR['data_through']))}, doanh thu theo tổng hợp của Epoch AI; truy cập {e(fmt_date(DR['accessed']))}. Diễn giải tiếng Việt và mục "Ý nghĩa với Việt Nam" do bản đồ này biên soạn.</p>
+</section>"""
 lib = json.dumps([{"t": i["title"], "a": i["author"], "m": i["month"], "c": i["cat"], "g": i["group"], "u": i["url"]} for i in MMI], ensure_ascii=False).replace("</", "<\\/")
 gchips = "".join(f'<button type="button" class="chip sm" data-g="{g}">{e(GROUP_VI.get(g, g))}<b>{n}</b></button>' for g, n in bars)
 vn_layers_count = {k: len(ai_companies.get(k, [])) for k, *_ in AI_LAYERS}
@@ -1969,7 +2080,7 @@ aimap_body = f"""
 <h1 data-vi="Bản đồ thị trường AI Việt Nam" data-en="Vietnam AI market map">Bản đồ thị trường AI Việt Nam</h1>
 <p class="lead" data-vi="{n_ai} startup, doanh nghiệp AI xếp theo tầng công nghệ và ngành ứng dụng, cùng {len(sup)} quỹ, trung tâm, cộng đồng hỗ trợ; đặt cạnh xu hướng từ {len(MMI)} bản đồ thị trường AI toàn cầu." data-en="{n_ai} AI startups and companies by technology layer and application, plus {len(sup)} supporting funds, centres and communities, set against trends from {len(MMI)} global AI market maps.">{n_ai} startup, doanh nghiệp AI xếp theo tầng công nghệ và ngành ứng dụng, cùng {len(sup)} quỹ, trung tâm, cộng đồng hỗ trợ; đặt cạnh xu hướng từ {len(MMI)} bản đồ thị trường AI toàn cầu.</p></div>
 <div class="wrap" style="padding-bottom:72px">
-<nav class="onpage small"><a href="#viet-nam" data-vi="Bản đồ Việt Nam" data-en="Vietnam map">Bản đồ Việt Nam</a><a href="#xu-huong" data-vi="Xu hướng toàn cầu" data-en="Global trends">Xu hướng toàn cầu</a><a href="#state-of-ai-2026" data-vi="State of AI 2026" data-en="State of AI 2026">State of AI 2026</a><a href="#thu-vien" data-vi="Thư viện bản đồ AI" data-en="Market map library">Thư viện bản đồ AI</a></nav>
+<nav class="onpage small"><a href="#viet-nam" data-vi="Bản đồ Việt Nam" data-en="Vietnam map">Bản đồ Việt Nam</a><a href="#xu-huong" data-vi="Xu hướng toàn cầu" data-en="Global trends">Xu hướng toàn cầu</a><a href="#state-of-ai-2026" data-vi="State of AI 2026" data-en="State of AI 2026">State of AI 2026</a><a href="#dau-tu-ai" data-vi="Đầu tư AI 2026" data-en="AI investment 2026">Đầu tư AI 2026</a><a href="#thu-vien" data-vi="Thư viện bản đồ AI" data-en="Market map library">Thư viện bản đồ AI</a></nav>
 <section id="viet-nam" class="sec"><h2 data-vi="Bản đồ Việt Nam" data-en="Vietnam map">Bản đồ Việt Nam</h2>
 <div class="chiprow mm-reg">{mm_chips}</div>
 <div class="mm">{mm_boxes}</div>
@@ -1985,6 +2096,7 @@ aimap_body = f"""
 <h3 style="margin-top:24px" data-vi="Theo quý: năm chủ đề lớn" data-en="By quarter: five major topics">Theo quý: năm chủ đề lớn</h3>{trend_chart(series, qs)}
 <p class="small muted">Nguồn: <a href="{AIMM["repo"]}" rel="noopener">Awesome AI Market Maps</a> (Joy Larkin, giấy phép MIT), truy cập {AIMM["accessed"]}. Nhóm chủ đề do bản đồ này gộp lại từ {len({i["cat"] for i in MMI})} nhãn gốc.</p></section>
 {soai_html}
+{dr_html}
 <section id="thu-vien" class="sec"><h2 data-vi="Thư viện bản đồ AI toàn cầu" data-en="Global AI market map library">Thư viện bản đồ AI toàn cầu</h2>
 {cledara_html}
 <h3 style="margin-top:28px" data-vi="Tra cứu bản đồ thị trường AI" data-en="Search AI market maps">Tra cứu bản đồ thị trường AI</h3>
@@ -2104,6 +2216,7 @@ if os.path.exists(_vcp):
 <div class="wrap page-head"><h1 data-vi="Đầu tư mạo hiểm 2026" data-en="Venture capital 2026">Đầu tư mạo hiểm 2026</h1>
 <p class="lead" data-vi="Tổng hợp bốn báo cáo về vốn đầu tư mạo hiểm Việt Nam và Đông Nam Á, kèm con đường hình thành unicorn." data-en="A synthesis of four venture capital reports on Vietnam and Southeast Asia, plus the pathway to unicorns.">Tổng hợp bốn báo cáo về vốn đầu tư mạo hiểm Việt Nam và Đông Nam Á, kèm con đường hình thành unicorn.</p></div>
 <div class="wrap" style="padding-bottom:72px">
+<a class="mm-promo" style="margin-bottom:18px" href="{SITE_ROOT}ban-do-ai/#dau-tu-ai"><b>Bức tranh đầu tư AI toàn cầu 2026</b><span>519 tỷ USD vốn mạo hiểm vào AI, 76% vào Mỹ: định giá, doanh thu các phòng thí nghiệm, mua bán sáp nhập (Dealroom × Air Street) →</span></a>
 <nav class="onpage small"><a href="#viet-nam">Việt Nam</a><a href="#bd-vn-vc">Biểu đồ</a><a href="#khu-vuc">Đông Nam Á</a><a href="#nhan-dinh">Nhận định</a><a href="#unicorn">Con đường unicorn</a><a href="#nguon">Nguồn</a></nav>
 <section id="viet-nam" class="sec"><h2>Việt Nam 2025</h2>{_grid(VC["vietnam"])}<h3 style="margin-top:26px">Chuỗi vốn VC → PE → IPO</h3>{pipe_html}{charts_for("viet-nam")}</section>
 <section id="khu-vuc" class="sec"><h2>Đông Nam Á 2025</h2>{_grid(VC["region"])}{charts_for("khu-vuc")}</section>
