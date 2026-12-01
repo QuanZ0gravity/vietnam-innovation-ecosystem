@@ -1,14 +1,91 @@
 id: government-nssc
 name:
   vi: Trung tâm Hỗ trợ khởi nghiệp sáng tạo quốc gia (NSSC)
+  en: National Startup Support Center (NSSC)
 alt_names:
 - National Startup Support Center (NSSC)
+- NSSC
+- Trung tâm Hỗ trợ Khởi nghiệp Sáng tạo Quốc gia
 type: government
+categories:
+- Đầu mối quốc gia về hệ sinh thái khởi nghiệp
+- Tổ chức TECHFEST
+- Dịch vụ hỗ trợ khởi nghiệp
+status: active
+website: https://nssc.gov.vn/
 description:
-  vi: 'Đầu mối quốc gia về hệ sinh thái khởi nghiệp thuộc Bộ KH&CN: triển khai Đề án 844, công bố báo cáo hệ sinh thái hằng năm, tổ chức Techfest.'
-  en: 'National focal point for the startup ecosystem under the Ministry of Science and Technology: implements Project 844, publishes an annual ecosystem report and organises Techfest.'
+  vi: 'Đầu mối phát triển hệ sinh thái khởi nghiệp sáng tạo Việt Nam, trực thuộc Cục Khởi nghiệp và Doanh nghiệp Công nghệ (Bộ KH&CN): khởi xướng TECHFEST, hỗ trợ chính sách, kết nối đầu tư, thị trường và quốc tế; 5 nhóm dịch vụ cho startup, tổ chức hỗ trợ, nhà đầu tư.'
+  en: 'Focal point for Viet Nam''s startup ecosystem under the Agency for Startups and Technology Enterprises (MOST): initiated TECHFEST; supports policy, investment, market and international connections; five service lines for startups, support organisations and investors.'
+case_studies:
+- title: Tác động qua các kỳ TECHFEST quốc gia
+  url: https://nssc.gov.vn/
+  publisher: NSSC
+  summary: Số liệu NSSC công bố về kết quả các hoạt động trong khuôn khổ TECHFEST.
+  metrics:
+  - label: Hoạt động trong các TECHFEST
+    value: 350+
+  - label: Doanh nghiệp khởi nghiệp được hỗ trợ
+    value: 3.000+
+  - label: Doanh nghiệp gọi vốn thành công
+    value: 160+
+  - label: Quan tâm đầu tư thu hút
+    value: 100 triệu USD+
+  - label: Thỏa thuận hợp tác ĐMST được xúc tiến
+    value: 220+
+  - label: Quỹ đầu tư toàn cầu hợp tác (Mỹ, Hàn Quốc, Singapore, Úc, Đức…)
+    value: 350+
+- title: 5 nhóm dịch vụ hỗ trợ khởi nghiệp sáng tạo
+  url: https://nssc.gov.vn/dich-vu
+  publisher: NSSC
+  summary: Dành cho startup trong nước và quốc tế, tổ chức hỗ trợ khởi nghiệp trong nước và quốc tế, nhà đầu tư và doanh nghiệp.
+  points:
+  - 'Venture Link: kiến tạo cầu nối cho đổi mới sáng tạo, kết nối đầu tư'
+  - 'TechEdge: thúc đẩy tăng trưởng trong kỷ nguyên công nghệ'
+  - 'Shield+: tăng cường năng lực pháp lý, hệ sinh thái bảo trợ'
+  - 'Market Booster: tăng tốc thị trường, xúc tiến thương mại'
+  - 'Meetups: chia sẻ góc nhìn, kết nối cộng đồng'
+- title: Báo cáo Hệ sinh thái Khởi nghiệp Việt Nam 2024
+  url: https://nssc.gov.vn/startup-stories/bao-cao/bao-cao-he-sinh-thai-khoi-nghiep-viet-nam-2024
+  publisher: NSSC
+  date: '2025-03-15'
+- title: Báo cáo Chính sách Đầu tư Khởi nghiệp Việt Nam 2024
+  url: https://nssc.gov.vn/startup-stories/bao-cao/bao-cao-chinh-sach-dau-tu-khoi-nghiep-viet-nam-2024
+  publisher: NSSC
+  date: '2025-03-15'
+- title: Báo cáo Hệ sinh thái đổi mới sáng tạo mở 2023
+  url: https://nssc.gov.vn/startup-stories/bao-cao/bao-cao-he-sinh-thai-doi-moi-sang-tao-mo-2023
+  publisher: NSSC
+  date: '2025-03-15'
+- title: Báo cáo Hệ sinh thái đổi mới sáng tạo mở Việt Nam 2022
+  url: https://nssc.gov.vn/startup-stories/bao-cao/bao-cao-he-sinh-thai-doi-moi-sang-tao-mo-viet-nam-2022
+  publisher: NSSC
+  date: '2025-03-15'
+- title: Báo cáo Hệ sinh thái đổi mới sáng tạo mở Việt Nam 2021
+  url: https://nssc.gov.vn/startup-stories/bao-cao/bao-cao-he-sinh-thai-doi-moi-sang-tao-mo-viet-nam-2021
+  publisher: NSSC
+  date: '2025-03-15'
+- title: Phân tích chuyên sâu về hệ sinh thái khởi nghiệp (30 bài)
+  url: https://nssc.gov.vn/startup-stories/phan-tich-chuyen-sau
+  publisher: NSSC
+  summary: Xu hướng, chính sách và vai trò các bên trong hệ sinh thái.
+  points:
+  - TP.HCM dẫn đầu hệ sinh thái khởi nghiệp tại Việt Nam (5/2025)
+  - 'Chương trình Khởi nghiệp Quốc gia của VCCI: hai thập kỷ trao quyền cho doanh nhân trẻ'
+  - Vai trò của NIC trong thúc đẩy hệ sinh thái khởi nghiệp sáng tạo
+  - 'Ngân hàng Nhà nước: môi trường tài chính thuận lợi cho startup'
+  - Phụ nữ khởi nghiệp; thanh niên khởi nghiệp
+- title: Câu chuyện startup tiêu biểu trong mạng lưới NSSC (105 câu chuyện)
+  url: https://nssc.gov.vn/startup-stories/startup-tieu-bieu
+  publisher: NSSC
+  summary: Startup trong và ngoài nước theo lĩnh vực công nghệ và thị trường, nhiều nhất là công nghệ xanh, năng lượng, kinh tế tuần hoàn.
+  points:
+  - 'Việt Nam: VietRAP, VinaStraws, Recybot, Nasaki, HKG Energy, Viot, EBOOST, EESCO, BIKI, Vietfiber, BINKS, CAS Energy…'
+  - 'Quốc tế: Shamba Pride, BasiGo, Alternō, Zimi Charge, BATx…'
 region: ha-noi
 verification:
   level: source_checked
 sources:
+- Website NSSC (nssc.gov.vn, 12/2026)
+- TECHFEST (techfest.vn)
 - StartupBlink – Global Startup Ecosystem Index 2026 (báo cáo PDF)
+source_url: https://nssc.gov.vn/

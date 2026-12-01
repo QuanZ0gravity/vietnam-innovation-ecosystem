@@ -17,3 +17,7 @@ alt_names:
 description:
   vi: 'VEEP: quản lý năng lượng tòa nhà bằng AIoT trên đám mây.'
   en: 'VEEP: cloud-based AIoT building energy management.'
+history:
+- date: 2025-04
+  text: Được NSSC giới thiệu trong mục "Startup tiêu biểu" của mạng lưới NSSC.
+  source: https://nssc.gov.vn/startup-stories/startup-tieu-bieu

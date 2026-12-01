@@ -510,6 +510,17 @@ def mini_cards(xs):
         f'<a class="fs" href="{SITE_ROOT}{apath(x["id"])}">{logo_img(x, 44)}<span class="nm">{e(x["name"]["vi"])}</span>'
         f'<span class="muted small" data-i18n="t_{x["type"]}">{x["type"]}</span></a>' for x in xs) + "</div>"
 
+# Sự kiện mà mỗi tổ chức tổ chức, tham gia hoặc có diễn giả, giám khảo (để trang hồ sơ liên kết sang trang sự kiện)
+events_by_org = collections.defaultdict(list)
+for _f in sorted(glob.glob(os.path.join(ROOT, "data", "*", "events.yaml"))):
+    for _ev in yaml.safe_load(open(_f, encoding="utf-8")) or []:
+        _ids = set(_ev.get("organizer_ids") or []) | set(_ev.get("participant_ids") or []) | set(_ev.get("winner_ids") or []) \
+            | {sp.get("org_id") for sp in (_ev.get("speakers") or []) if sp.get("org_id")}
+        _role = {}
+        for _x in _ids:
+            _role[_x] = "org" if _x in (_ev.get("organizer_ids") or []) else ("win" if _x in (_ev.get("winner_ids") or []) else ("join" if _x in (_ev.get("participant_ids") or []) else "spk"))
+        for _x in _ids:
+            events_by_org[_x].append((_ev, _role[_x]))
 issue_base = f"https://github.com/{REPO}/issues/new?"
 for a in actors:
     aid, name = a["id"], a["name"]["vi"]
@@ -555,6 +566,24 @@ for a in actors:
             + (f'<a href="{e(r["url"])}" rel="noopener">{e(r["title"])}</a>' if r.get("url") else e(r["title"]))
             + f' <span class="muted small">{e(r.get("source"))}</span></li>' for r in men)
         men_html = f'<div class="section"><h2 data-vi="Được nhắc tới trong" data-en="Mentioned in">Được nhắc tới trong</h2><ul class="list-plain">{items}</ul></div>'
+    ev_html = ""
+    _evs = events_by_org.get(aid, [])
+    if _evs:
+        _today = TODAY
+        _up = sorted([x for x in _evs if str(x[0].get("end") or x[0]["start"]) >= _today], key=lambda x: str(x[0]["start"]))
+        _past = sorted([x for x in _evs if str(x[0].get("end") or x[0]["start"]) < _today], key=lambda x: str(x[0]["start"]), reverse=True)
+        _rl = {"org": ("Tổ chức", "Organiser"), "join": ("Tham gia", "Participant"), "win": ("Đoạt giải", "Winner"), "spk": ("Diễn giả, giám khảo", "Speaker, judge")}
+        def _evli(x):
+            ev, role = x
+            d1, d2 = str(ev["start"]), str(ev.get("end") or ev["start"])
+            when = fmt_date(d1) + ("" if d2 == d1 else " – " + fmt_date(d2))
+            return (f'<li><span class="date">{e(when)}</span> <a href="{SITE_ROOT}su-kien/{e(ev["id"])}/">{e(ev["title"])}</a> '
+                    f'<span class="tag" data-vi="{_rl[role][0]}" data-en="{_rl[role][1]}">{_rl[role][0]}</span>'
+                    + (f' <span class="muted small">{e(ev.get("venue") or "")}</span>' if ev.get("venue") else "") + '</li>')
+        ev_html = ('<div class="section" id="su-kien"><h2 data-vi="Sự kiện" data-en="Events">Sự kiện</h2>'
+                   + (('<h3 style="margin:8px 0" data-vi="Sắp diễn ra" data-en="Upcoming">Sắp diễn ra</h3><ul class="list-plain">' + "".join(_evli(x) for x in _up) + '</ul>') if _up else "")
+                   + (('<h3 style="margin:14px 0 8px" data-vi="Đã diễn ra" data-en="Past">Đã diễn ra</h3><ul class="list-plain">' + "".join(_evli(x) for x in _past[:20]) + '</ul>') if _past else "")
+                   + '</div>')
     org_opps = opps_by_org.get(aid, [])
     opp_html = ""
     if org_opps:
@@ -605,14 +634,23 @@ for a in actors:
                      + "</ol></div>")
     # case study, vòng vốn, nhà đầu tư, danh mục đầu tư
     cs_html = ""
-    for cs in a.get("case_studies") or []:
+    _cs_full = [cs for cs in a.get("case_studies") or [] if cs.get("summary") or cs.get("metrics") or cs.get("points")]
+    _cs_docs = [cs for cs in a.get("case_studies") or [] if cs not in _cs_full]
+    _cards = ""
+    for cs in _cs_full:
         mets = "".join(f'<div class="kpi"><p class="kv">{e(m["value"])}</p><p class="kl">{e(m["label"])}</p>' + (f'<p class="kn small muted">{e(m["note"])}</p>' if m.get("note") else "") + "</div>" for m in cs.get("metrics") or [])
         pts = "".join(f"<li>{e(x)}</li>" for x in cs.get("points") or [])
-        cs_html += (f'<div class="section casestudy"><h2 data-vi="Phân tích, case study" data-en="Case study">Phân tích, case study</h2>'
-                    f'<div class="cs-card"><p class="small muted">{e(cs["publisher"])}{" · " + e(cs["date"]) if cs.get("date") else ""}</p>'
-                    f'<h3>{e(cs["title"])}</h3><p>{e(cs.get("summary",""))}</p>'
-                    + (f'<div class="kpis cs-kpis">{mets}</div>' if mets else "") + (f'<ul class="cs-points">{pts}</ul>' if pts else "")
-                    + f'<p><a class="btn primary" href="{e(cs["url"])}" rel="noopener" data-vi="Đọc toàn bộ phân tích" data-en="Read the full case study">Đọc toàn bộ phân tích</a></p></div></div>')
+        _cards += (f'<div class="cs-card" style="margin-bottom:14px"><p class="small muted">{e(cs["publisher"])}{" · " + e(cs["date"]) if cs.get("date") else ""}</p>'
+                   f'<h3>{e(cs["title"])}</h3><p>{e(cs.get("summary",""))}</p>'
+                   + (f'<div class="kpis cs-kpis">{mets}</div>' if mets else "") + (f'<ul class="cs-points">{pts}</ul>' if pts else "")
+                   + f'<p><a class="btn ghost" href="{e(cs["url"])}" rel="noopener" data-vi="Xem nguồn" data-en="View source">Xem nguồn</a></p></div>')
+    if _cards:
+        cs_html += f'<div class="section casestudy"><h2 data-vi="Phân tích, case study" data-en="Case studies">Phân tích, case study</h2>{_cards}</div>'
+    if _cs_docs:
+        cs_html += ('<div class="section"><h2 data-vi="Báo cáo, tài liệu" data-en="Reports and documents">Báo cáo, tài liệu</h2><ul class="list-plain">'
+                    + "".join(f'<li>{(chr(32).join([e(fmt_date(cs["date"])) if cs.get("date") else ""]))} <a href="{e(cs["url"])}" rel="noopener">{e(cs["title"])}</a> <span class="muted small">{e(cs["publisher"])}</span></li>'
+                              for cs in sorted(_cs_docs, key=lambda c: c["title"]))
+                    + '</ul></div>')
     fr_html = ""
     if a.get("funding_rounds"):
         def _who(ids):
@@ -684,7 +722,7 @@ for a in actors:
 {f'<p class="muted" style="margin-top:6px">{e(a["name"]["en"])}</p>' if a["name"].get("en") else ""}
 {desc_html}{mail_button(aid) if a["type"] == "expert" else ""}{src_html}
 <dl class="facts">{facts_html}</dl>
-{mg_html}{lead_html}{hist_html}{cs_html}{fr_html}{pf_html}{pf_html_p}{rel_html}{opp_html}{sim_html}{men_html}
+{mg_html}{lead_html}{ev_html}{opp_html}{hist_html}{cs_html}{fr_html}{pf_html}{pf_html_p}{rel_html}{sim_html}{men_html}
 </article>
 <aside class="side">
 <div class="box"><h2 data-vi="Độ tin cậy" data-en="Reliability">Độ tin cậy</h2>

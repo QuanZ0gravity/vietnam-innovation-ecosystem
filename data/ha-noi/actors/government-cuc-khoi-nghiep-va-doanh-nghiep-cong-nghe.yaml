@@ -1,0 +1,14 @@
+id: government-cuc-khoi-nghiep-va-doanh-nghiep-cong-nghe
+name:
+  vi: Cục Khởi nghiệp và Doanh nghiệp Công nghệ (Bộ KH&CN)
+  en: Agency for Startups and Technology Enterprises (MOST)
+type: government
+description:
+  vi: Cơ quan của Bộ Khoa học và Công nghệ quản lý về khởi nghiệp sáng tạo và doanh nghiệp công nghệ; đơn vị chủ quản của NSSC.
+  en: Ministry of Science and Technology agency for innovative startups and technology enterprises; parent body of NSSC.
+region: ha-noi
+verification:
+  level: source_checked
+sources:
+- Website NSSC (nssc.gov.vn, 12/2026)
+source_url: https://nssc.gov.vn/

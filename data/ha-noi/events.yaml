@@ -38,7 +38,7 @@
   url: https://techfest.vn/
   recurrence: annual
   month: 12
-  summary: 'Sự kiện khởi nghiệp đổi mới sáng tạo quốc gia thường niên: cuộc thi tìm kiếm tài năng khởi nghiệp, diễn đàn chính sách và hợp tác quốc tế về đầu tư khởi nghiệp, triển lãm công nghệ, các giải thưởng và hội thảo bên lề. Lịch khai mạc, bế mạc trên trang TechFest hiện vẫn ghi là bản ghi minh họa, chưa công bố chính thức.'
+  summary: 'Sự kiện khởi nghiệp đổi mới sáng tạo quốc gia thường niên: cuộc thi tìm kiếm tài năng khởi nghiệp, diễn đàn chính sách và hợp tác quốc tế về đầu tư khởi nghiệp, triển lãm công nghệ, các giải thưởng và hội thảo bên lề. Lịch dự kiến trên techfest.vn: diễn đàn chính sách quốc gia và hợp tác quốc tế về đầu tư khởi nghiệp, triển lãm công nghệ, cuộc thi (11/12); lễ khai mạc (12/12); lễ bế mạc (13/12), khu vực phố đi bộ Hồ Hoàn Kiếm. NSSC là đơn vị khởi xướng TECHFEST.'
   source: https://techfest.vn/events
 - id: techfest-2026-cuoc-thi-khoi-nghiep
   title: Cuộc thi Tìm kiếm Tài năng Khởi nghiệp sáng tạo Quốc gia TECHFEST 2026
@@ -49,6 +49,7 @@
   organizer: Bộ Khoa học và Công nghệ
   organizer_ids:
   - government-ministry-of-science-and-technology
+  - government-nssc
   url: https://techfest.vn/events/techfest-vietnam-2026-startup-competition-mu31yy6m
   recurrence: annual
   month: 12
