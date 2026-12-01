@@ -1,0 +1,19 @@
+id: company-tekjoy
+name:
+  vi: Tekjoy
+alt_names:
+- TEKJOY
+type: company
+sectors:
+- climate
+website: https://tekjoy.vn
+description:
+  vi: 'Đối tác năng lượng xanh: tư vấn, phát triển dự án, tổng thầu EPC và vận hành.'
+  en: 'Green energy partner: consulting, project development, EPC contracting and operation.'
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026

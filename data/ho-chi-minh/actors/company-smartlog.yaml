@@ -1,0 +1,19 @@
+id: company-smartlog
+name:
+  vi: Smartlog
+type: company
+sectors:
+- ai
+- mobility
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- Công ty Cổ Phần Giải Pháp Chuỗi Cung Ứng Smartlog
+- CÔNG TY CỔ PHẦN GIẢI PHÁP CHUỖI CUNG ỨNG SMARTLOG SMARTLOG
+description:
+  vi: Giải pháp logistics ứng dụng AI cho vận tải, kho bãi, đơn hàng và container.
+  en: AI-powered logistics solutions for transport, warehousing, orders and containers.

@@ -1,0 +1,20 @@
+id: company-ecotruck
+name:
+  vi: Ecotruck
+alt_names:
+- Công ty Cổ Phần Công Nghệ Ecotruck
+- CÔNG TY CỔ PHẦN CÔNG NGHỆ ECOTRUCK
+type: company
+sectors:
+- mobility
+website: https://ecotruck.vn
+description:
+  vi: Vận tải ứng dụng công nghệ trong vận hành, thành lập năm 2017.
+  en: Transport company applying technology in its operations, founded in 2017.
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026

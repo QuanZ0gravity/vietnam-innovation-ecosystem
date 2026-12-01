@@ -1,0 +1,17 @@
+id: company-alterno
+name:
+  vi: Alternō
+alt_names:
+- ALTERNŌ
+type: company
+website: https://alterno.energy/
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- Website chính thức
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+description:
+  vi: 'Pin cát: lưu trữ năng lượng nhiệt cho nhiệt công nghiệp và sấy nông sản.'
+  en: 'Sand battery: thermal energy storage for industrial heat and agricultural drying.'

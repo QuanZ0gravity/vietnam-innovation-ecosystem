@@ -1,0 +1,21 @@
+id: company-cnv-holdings
+name:
+  vi: Cnv Holdings
+alt_names:
+- Công ty TNHH Cnv Holdings
+- CÔNG TY TNHH CNV HOLDINGS
+type: company
+sectors:
+- ai
+- marketing
+founded: 2020
+description:
+  vi: 'CNV CDP: nền tảng dữ liệu khách hàng, tự động hóa marketing và Zalo Mini App.'
+  en: 'CNV CDP: customer data platform, marketing automation and Zalo Mini App.'
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+- HOIP – Nền tảng kết nối ĐMST TP.HCM (SIHUB), 11/2026
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026

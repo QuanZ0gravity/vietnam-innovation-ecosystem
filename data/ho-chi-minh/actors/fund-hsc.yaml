@@ -1,0 +1,14 @@
+id: fund-hsc
+name:
+  vi: HSC
+type: company
+website: https://www.hsc.com.vn/
+description:
+  vi: Công ty Cổ phần Chứng khoán TP.HCM (HSC), cung cấp dịch vụ môi giới chứng khoán, ngân hàng đầu tư, nghiên cứu và tư vấn tài chính cho nhà đầu tư cá nhân và tổ chức.
+  en: Ho Chi Minh City Securities Corporation (HSC), providing securities brokerage, investment banking, research and financial advisory services to individual and institutional investors.
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/conviction-2026

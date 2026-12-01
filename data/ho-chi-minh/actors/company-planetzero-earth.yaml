@@ -1,0 +1,17 @@
+id: company-planetzero-earth
+name:
+  vi: Planetzero.earth
+type: company
+sectors:
+- climate
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- PLANETZERO.EARTH CO. LTD
+description:
+  vi: Tư vấn kỹ thuật giảm phát thải carbon bằng năng lượng tái tạo và xử lý chất thải hữu cơ.
+  en: Technical consulting on carbon emission reduction through renewable energy and organic waste treatment.

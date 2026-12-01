@@ -1,0 +1,16 @@
+id: company-wogi
+name:
+  vi: WOGI
+type: company
+region: ho-chi-minh
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- Công ty TNHH Wogi Việt Nam
+- CÔNG TY TNHH WOGI VIỆT NAM WOGI VIETNAM
+description:
+  vi: Nền tảng quản lý và trả thưởng, quà tặng cho doanh nghiệp.
+  en: Platform for managing and distributing rewards and gifts for businesses.

@@ -1,0 +1,19 @@
+id: company-wit-global
+name:
+  vi: Wit Global
+type: company
+sectors:
+- ai
+- tourism
+- marketing
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- WIT GLOBAL
+description:
+  vi: Nền tảng truyền thông trải nghiệm kết hợp AI và văn hóa Hàn cho du lịch thông minh.
+  en: Experiential media platform combining AI and Korean culture for smart tourism.
