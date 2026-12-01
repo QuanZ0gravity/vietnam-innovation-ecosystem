@@ -1,0 +1,18 @@
+id: company-proxi-healthcare
+name:
+  vi: Proxi Healthcare
+type: company
+sectors:
+- health
+- deeptech
+region: quoc-te
+verification:
+  level: unverified
+sources:
+- indanang.vn
+source_url: https://indanang.vn/ecosystem-activities/innoex-2026
+alt_names:
+- PROXI HEALTHCARE
+description:
+  vi: 'TROMATZ: thiết bị chăm sóc răng miệng bằng dòng điện sinh học và rung âm.'
+  en: 'TROMATZ: oral care device using bioelectric current and sonic vibration.'
