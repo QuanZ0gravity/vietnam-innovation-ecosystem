@@ -10,8 +10,13 @@ description:
   vi: 'Thành phố tài chính và công nghệ quốc tế Gujarat (Ấn Độ), nơi đặt trung tâm dịch vụ tài chính quốc tế (IFSC) đầu tiên của Ấn Độ; ký hợp tác với Trung tâm Tài chính quốc tế Đà Nẵng năm 2026.'
   en: 'Gujarat International Finance Tec-City in India, home to the country''s first International Financial Services Centre (IFSC); it signed a cooperation agreement with the Da Nang international financial centre in 2026.'
 region: da-nang
+history:
+- date: '2026-06-30'
+  text: Ký biên bản ghi nhớ hợp tác với VIFC-DN tại Ấn Độ; tiếp đoàn là Sanjay Kaul, Group CEO và Tổng Giám đốc GIFT City.
+  source: https://vifcdanang.vn/vifc-dn-and-gift-city-india-sign-strategic-cooperation-agreement-expanding-connectivity-with-one-of-the-world-039-s-fastest-growing-international-financial-centers-bv.htm
 verification:
-  level: unverified
+  level: source_checked
 sources:
 - Bản đồ hệ sinh thái
+- Website VIFC-DN (12/2026)
 legacy_id: d111

@@ -4,12 +4,15 @@ name:
 type: international
 categories:
 - Pháp
+website: https://www.paris-europlace.com/
 description:
-  vi: Làm việc với VIFC-DN (7/2026).
-  en: Worked with VIFC-DN (July 2026).
+  vi: 'Paris EUROPLACE (tổ chức phát triển trung tâm tài chính Paris) và Mirova (quản lý đầu tư bền vững): làm việc với VIFC-DN ngày 2/7/2026 về tài chính xanh, fintech, đào tạo nhân lực.'
+  en: 'Paris EUROPLACE (promoter of the Paris financial centre) and Mirova (sustainable investment manager) met VIFC-DN on 2 July 2026 on green finance, fintech and talent development.'
 region: da-nang
 verification:
-  level: unverified
+  level: source_checked
 sources:
 - Bản đồ hệ sinh thái
+- Website VIFC-DN (12/2026)
+source_url: https://vifcdanang.vn/vifc-dn-advances-cooperation-with-paris-europlace-and-mirova-bv.htm
 legacy_id: d112

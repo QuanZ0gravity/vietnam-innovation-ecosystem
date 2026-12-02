@@ -1,17 +1,148 @@
 id: government-vifc-dn
 name:
-  vi: VIFC-DN
+  vi: Trung tâm Tài chính quốc tế Việt Nam tại TP Đà Nẵng (VIFC-DN)
+  en: Viet Nam International Financial Centre in Da Nang City (VIFC-DN)
+alt_names:
+- VIFC-DN
+- VIFC Da Nang
+- VIFC Đà Nẵng
+- IFC Đà Nẵng
+- Trung tâm Tài chính quốc tế Đà Nẵng
+- Cơ quan điều hành Trung tâm Tài chính quốc tế tại TP Đà Nẵng
 type: government
 categories:
 - Trung tâm tài chính quốc tế
+- Cơ chế thử nghiệm có kiểm soát (sandbox)
+- Cấp phép, đăng ký thành viên
+sectors:
+- fintech
+- web3
+- climate
+founded: 2025
+status: active
 website: https://vifcdanang.vn/
+linkedin: https://www.linkedin.com/company/viet-nam-international-financial-centre-in-da-nang-city-vifc-dn/
+contact_email: ifc@danang.gov.vn
+contact_phone: 0236 3667 766
+address: Tòa nhà ICT1, Công viên phần mềm số 2, TP Đà Nẵng
 description:
-  vi: Theo NQ 222/2025/QH15; GFCI 40 hạng 71/117; đang tiếp nhận đăng ký thành viên. Cơ quan điều hành được mời dự hội thảo 17/11/2026 về công nghiệp công nghệ số, tài sản số.
-  en: Under Resolution 222/2025/QH15; ranked 71/117 in GFCI 40; currently accepting member registrations. The executive body was invited to the workshop on 17 November 2026 on the digital technology industry and digital assets.
+  vi: 'Trung tâm tài chính quốc tế theo NQ 222/2025/QH15, khai trương 9/1/2026: cấp phép thành viên, sandbox fintech, tài sản số, tài chính xanh, sàn giao dịch hàng hóa. GFCI 40 hạng 71/117.'
+  en: 'International financial centre under Resolution 222/2025/QH15, opened 9 Jan 2026: member licensing, a sandbox for fintech and digital assets, green finance and a commodity exchange. GFCI 40: 71/117.'
+leadership:
+- role: Chủ tịch Cơ quan điều hành (Phó Chủ tịch Thường trực UBND TP)
+  name: Hồ Kỳ Minh
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Phó Chủ tịch Thường trực Cơ quan điều hành
+  name: Đặng Đình Đức
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Phó Chủ tịch Cơ quan điều hành
+  name: Lê Sơn Phong
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Chánh Văn phòng
+  name: Huỳnh Liên Phương
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Giám đốc Ban Chiến lược và Kết nối
+  name: Kevin Iwanaga
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Phó Giám đốc Ban Chiến lược và Kết nối
+  name: Đặng Tùng Lâm
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Giám đốc Ban Pháp chế
+  name: Andy Gelinas
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Giám đốc Ban Thành viên
+  name: Oscar Njuguna
+  source: https://vifcdanang.vn/executive-agency.htm
+- role: Phó Giám đốc Ban Thành viên
+  name: Nguyễn Thị Hải Bình
+  source: https://vifcdanang.vn/executive-agency.htm
+history:
+- date: '2025-06-27'
+  text: Quốc hội ban hành Nghị quyết 222/2025/QH15 về Trung tâm Tài chính quốc tế tại Việt Nam (TP.HCM và Đà Nẵng).
+  source: https://vifcdanang.vn/about-us.htm
+- date: '2025-08-01'
+  text: Ban Chỉ đạo xây dựng Trung tâm Tài chính quốc tế ban hành Kế hoạch hành động (Quyết định 114/QĐ-BCĐTTTC); sau đó Chính phủ ban hành 8 nghị định về cơ chế tài chính, lao động, ngân hàng, xuất nhập cảnh, đất đai, trọng tài quốc tế, sàn giao dịch hàng hóa.
+  source: https://vifcdanang.vn/about-us.htm
+- date: '2025-12-18'
+  text: Nghị định 323/NĐ-CP thành lập Trung tâm Tài chính quốc tế tại TP Đà Nẵng.
+  source: https://vifcdanang.vn/vietnam-launches-international-financial-centre-in-da-nang-bv.htm
+- date: '2026-01-09'
+  text: Khai trương VIFC-DN và ra mắt website chính thức, với sự tham dự của Phó Thủ tướng Thường trực Nguyễn Hòa Bình; trụ sở Cơ quan điều hành tại Công viên phần mềm số 2.
+  source: https://vifcdanang.vn/vietnam-launches-international-financial-centre-in-da-nang-bv.htm
+- date: '2026-01-12'
+  text: Trao giấy chứng nhận thành viên cho 16 tổ chức, tài chính; thư quan tâm cho 3 ngân hàng thương mại và một tập đoàn quốc tế; chấp thuận chủ trương đầu tư 37.757 tỷ đồng (1,5 tỷ USD).
+  source: https://vifcdanang.vn/central-hub-set-to-attract-1-5-billion-investment-bv.htm
+- date: '2026-01-20'
+  text: 'Tổ chức hội nghị xúc tiến đầu tư "Đà Nẵng: Điểm hội tụ mới của vốn xanh và tài chính số" bên lề Tuần lễ Diễn đàn Kinh tế Thế giới tại Davos (Thụy Sĩ).'
+  source: https://vifcdanang.vn/da-nang-hosts-investment-promotion-conference-da-nang-a-new-convergence-point-for-green-capital-and-digital-finance-on-the-sidelines-of-the-world-economic-forum-week-in-switzerland-bv.htm
+- date: '2026-02-26'
+  text: Làm việc với Frankfurt Main Finance (Đức) về kinh nghiệm phát triển trung tâm tài chính.
+  source: https://vifcdanang.vn/vifc-da-nang-and-frankfurt-main-finance-strengthen-cooperation-toward-developing-an-international-financial-center-bv.htm
+- date: '2026-03-23'
+  text: Xúc tiến tại New York và San Francisco (Mỹ) cùng Phó Thủ tướng Thường trực; làm việc với Warburg Pincus, KraneShares, Stellar Development Foundation, TPG, Kraken.
+  source: https://vifcdanang.vn/strengthening-vietnam-u-s-financial-connectivity-expanding-opportunities-for-vifc-da-nang-bv.htm
+- date: '2026-06-14'
+  text: Làm việc với Trung tâm Trọng tài Quốc tế Việt Nam (VIAC), Hội Luật gia Việt Nam và VCCI Miền Trung – Tây Nguyên về hệ sinh thái pháp lý cho trung tâm.
+  source: https://vifcdanang.vn/viac-delegation-meets-and-works-with-viet-nam-international-financial-center-in-da-nang-city-vifc-dn-bv.htm
+- date: '2026-06-30'
+  text: Ký biên bản ghi nhớ hợp tác với GIFT City (Ấn Độ).
+  source: https://vifcdanang.vn/vifc-dn-and-gift-city-india-sign-strategic-cooperation-agreement-expanding-connectivity-with-one-of-the-world-039-s-fastest-growing-international-financial-centers-bv.htm
+- date: '2026-07-02'
+  text: Làm việc với Paris EUROPLACE và Mirova (Pháp) về tài chính bền vững, fintech và đào tạo nhân lực.
+  source: https://vifcdanang.vn/vifc-dn-advances-cooperation-with-paris-europlace-and-mirova-bv.htm
+- date: '2026-07-06'
+  text: Đoàn công tác Vương quốc Anh (4–8/7) làm việc với cơ quan quản lý, định chế tài chính, đại học và doanh nghiệp fintech; tìm hiểu mô hình tòa án chuyên biệt theo thông luật.
+  source: https://vifcdanang.vn/vifc-dn-expands-cooperation-with-leading-uk-financial-institutions-advancing-connectivity-for-the-development-of-viet-nam-international-financial-centre-bv.htm
+- date: '2026-09-07'
+  text: Phối hợp IFC (Nhóm Ngân hàng Thế giới) tổ chức hội nghị 5 ngày đối thoại chính sách, phát triển công cụ tài chính hiện đại.
+  source: https://vifcdanang.vn/media.htm
+- date: '2026-10-01'
+  text: Lần đầu có tên trong Chỉ số Trung tâm Tài chính Toàn cầu (GFCI 40), hạng 71/117 (VIFC-HCMC hạng 67).
+  source: https://vifcdanang.vn/viet-nam-international-financial-center-in-da-nang-city-makes-its-first-appearance-in-the-global-financial-centres-index-bv.htm
+- date: '2026-11-17'
+  text: Cơ quan điều hành được mời dự hội thảo phổ biến pháp luật về công nghiệp công nghệ số, tài sản số.
+case_studies:
+- title: Lĩnh vực ưu tiên và dịch vụ cho nhà đầu tư tại VIFC-DN
+  url: https://vifcdanang.vn/services.htm
+  publisher: VIFC-DN
+  summary: Ba nhóm lĩnh vực kinh doanh (tài chính ngân hàng; dịch vụ chuyên môn hỗ trợ như luật, kế toán, kiểm toán, tư vấn; ngành nghề không điều kiện) và các dịch vụ hỗ trợ đi kèm.
+  points:
+  - 'Sàn giao dịch và sandbox: thử nghiệm sản phẩm tài chính, tài sản số'
+  - Văn phòng, không gian làm việc chung, hạ tầng số, trung tâm dữ liệu cho fintech, blockchain
+  - Tuân thủ AML/CFT, KYC/KYB, bảo vệ dữ liệu theo chuẩn FATF
+  - Hỗ trợ giấy phép lao động, thị thực, tạm trú cho chuyên gia quốc tế
+  - Tư vấn đầu tư quốc tế, M&A; pháp lý, trọng tài, hòa giải
+  - 'Ưu đãi: cấp phép ngân hàng, chi nhánh ngân hàng nước ngoài trong 60 ngày; sàn giao dịch hàng hóa gồm nông sản, năng lượng, kim loại (trừ vàng), tín chỉ carbon, NFT'
+- title: VIFC-DN lần đầu có tên trong GFCI 40
+  url: https://vifcdanang.vn/viet-nam-international-financial-center-in-da-nang-city-makes-its-first-appearance-in-the-global-financial-centres-index-bv.htm
+  publisher: VIFC-DN
+  date: '2026-10-01'
+  summary: Chỉ số do Z/Yen Partners (London) và Viện Phát triển Trung Quốc (Thâm Quyến) công bố hai lần mỗi năm.
+  metrics:
+  - label: Xếp hạng GFCI 40
+    value: 71/117
+  - label: Trung tâm được đánh giá
+    value: '139'
+  - label: VIFC-HCMC cùng kỳ
+    value: 67/117
+- title: Kết quả công bố ngày 12/01/2026
+  url: https://vifcdanang.vn/central-hub-set-to-attract-1-5-billion-investment-bv.htm
+  publisher: Viet Nam News, VIFC-DN
+  date: '2026-01-12'
+  metrics:
+  - label: Tổ chức nhận giấy chứng nhận thành viên
+    value: '16'
+  - label: Thư quan tâm (3 ngân hàng TM, 1 tập đoàn)
+    value: '4'
+  - label: Chủ trương đầu tư được chấp thuận
+    value: 1,5 tỷ USD
 region: da-nang
 website_status: Hoạt động
 verification:
   level: source_checked
 sources:
+- Website VIFC-DN (vifcdanang.vn, 12/2026)
+- Trang LinkedIn VIFC-DN (12/2026)
 - Bản đồ hệ sinh thái
+source_url: https://vifcdanang.vn/about-us.htm
 legacy_id: d10
