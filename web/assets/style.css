@@ -136,6 +136,11 @@ input[type=search]:focus,select:focus{border-color:var(--sea)}
 @media (max-width:860px){.mapwrap{grid-template-columns:1fr}}
 #map{height:min(70vh,640px);border-radius:var(--radius-l);border:1px solid var(--line);background:var(--surface)}
 .leaflet-popup-content{font:15px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+/* Nhãn bản đồ tự vẽ (nền không chữ) */
+.map-lbl{background:none;border:0;white-space:nowrap;transform:translate(-50%,-50%);pointer-events:none;font:600 12px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:var(--ink-2);text-shadow:0 0 3px var(--surface),0 0 3px var(--surface),0 0 6px var(--surface)}
+.map-lbl.prov{font-size:11px;font-weight:500}
+.map-lbl.sea{font-size:15px;font-style:italic;letter-spacing:.12em;color:var(--sea);opacity:.85}
+.map-lbl.isl{font-size:12px;font-weight:700;color:var(--ink)}
 
 /* Timeline */
 .timeline{list-style:none;margin:0;padding:0}

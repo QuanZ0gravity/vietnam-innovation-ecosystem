@@ -364,7 +364,8 @@ for a in actors:
         coord, prec = place_by_id[a["place"]]["coordinates"], "ward"
     if coord:
         features.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": coord},
-                         "properties": {"id": a["id"], "url": apath(a["id"]), "name": a["name"]["vi"], "type": a["type"],
+                         "properties": {"id": a["id"], "url": apath(a["id"]), "name": a["name"]["vi"],
+                                        **({"name_en": a["name"]["en"]} if a["name"].get("en") else {}), "type": a["type"],
                                         "verification": a["verification"]["level"], "precision": prec}})
 dump("actors.geojson", {"type": "FeatureCollection", "features": features})
 counts = collections.Counter(a["type"] for a in actors)
@@ -1660,7 +1661,7 @@ info_page("gioi-thieu/quyen-rieng-tu/index.html", "Quyền riêng tư và dữ l
 <ul><li>Xem thông tin bản đồ đang có về mình.</li><li>Yêu cầu sửa thông tin sai.</li><li>Yêu cầu ẩn hoặc xoá hồ sơ, phần giới thiệu hay bất kỳ thông tin nào về mình.</li><li>Phản đối việc công bố thông tin về mình.</li></ul>
 <p>Gửi yêu cầu qua <a href="https://github.com/{REPO}/issues/new?template=them-hoac-sua-ho-so.yml">biểu mẫu</a>, ghi rõ hồ sơ và yêu cầu. Thông tin được ẩn khỏi trang ngay khi xác minh yêu cầu; quy trình xử lý ghi trong <a href="https://github.com/{REPO}/blob/main/GOVERNANCE.md">GOVERNANCE.md</a>.</p>
 <h2>Cookie và theo dõi</h2>
-<p>Trang không đặt cookie theo dõi và không dùng công cụ phân tích. Trình duyệt chỉ lưu lựa chọn ngôn ngữ, giao diện sáng tối trên máy bạn. Phông chữ tải từ Google Fonts và nền bản đồ tải từ OpenStreetMap, nên các dịch vụ này nhận địa chỉ IP của trình duyệt theo chính sách của họ.</p>
+<p>Trang không đặt cookie theo dõi và không dùng công cụ phân tích. Trình duyệt chỉ lưu lựa chọn ngôn ngữ, giao diện sáng tối trên máy bạn. Phông chữ tải từ Google Fonts và nền bản đồ tải từ Esri (ArcGIS Online), nên các dịch vụ này nhận địa chỉ IP của trình duyệt theo chính sách của họ.</p>
 """, "Chính sách quyền riêng tư và dữ liệu cá nhân của bản đồ hệ sinh thái khởi nghiệp Việt Nam: dữ liệu nào được công bố, cơ sở xử lý, quyền xem, sửa, xoá.")
 info_page("gioi-thieu/dieu-khoan/index.html", "Điều khoản sử dụng", "Terms of use", f"""
 <h2>Giấy phép</h2>
