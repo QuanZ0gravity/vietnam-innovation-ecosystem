@@ -240,3 +240,31 @@
   - startup-cong-ty-co-phan-5rtech
   - company-htx-po-my
   - startup-vun-art
+- id: vifc-dn-trao-chung-nhan-thanh-vien-2026
+  title: Lễ trao chứng nhận thành viên và công bố sản phẩm của Trung tâm Tài chính quốc tế Việt Nam tại Đà Nẵng
+  start: '2026-11-28'
+  end: '2026-11-28'
+  venue: TP Đà Nẵng
+  category: capital
+  format: in_person
+  organizer: Cơ quan điều hành Trung tâm Tài chính quốc tế Việt Nam tại TP Đà Nẵng (VIFC-DN)
+  organizer_ids:
+  - government-vifc-dn
+  summary: 'Trao giấy chứng nhận đăng ký thành viên và đăng ký kinh doanh cho 11 doanh nghiệp đầu tiên của VIFC-DN (vốn điều lệ gần 34 triệu USD; nhà đầu tư từ Hà Lan, Singapore, Hồng Kông). Công bố 5 sản phẩm tài chính: thu xếp vốn 9,8 tỷ USD cho cảng hàng không quốc tế Gia Bình, điện mặt trời Hòa Vang và pin lưu trữ (WPG IFC), nhà máy nước Phú Bình, cam kết tối đa 50 triệu USD của Climate Fund Managers cho nước và thích ứng khí hậu tại Đà Nẵng, giải pháp tài trợ chuỗi cung ứng.'
+  source: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322
+  participant_ids:
+  - company-climate-investor-vietnam-water
+  - company-tai-chinh-quoc-te-sao-vang
+  - company-revo-ai-holding
+  - company-so-giao-dich-hang-hoa-da-nang
+  - company-thanh-dat-holding
+  - company-vinateam-dich-vu-tai-chinh-cong-nghe-so
+  - company-dowsure-viet-nam
+  - company-wpg-ifc
+  - company-cong-nghe-mang-luoi-tai-chinh-hang-hoa
+  - company-weangles-holding
+  - company-x-border-investment
+  - international-climate-fund-managers
+  links:
+  - label: Bài tường thuật – Tạp chí Năng lượng sạch Việt Nam
+    url: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322

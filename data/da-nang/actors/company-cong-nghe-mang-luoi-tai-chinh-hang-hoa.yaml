@@ -1,0 +1,25 @@
+id: company-cong-nghe-mang-luoi-tai-chinh-hang-hoa
+name:
+  vi: Công ty TNHH Công nghệ mạng lưới tài chính hàng hóa
+  en: Commodity Finance Network Technology Co., Ltd.
+type: company
+categories:
+- Tài chính hàng hóa
+- Công nghệ tài chính
+- Thành viên VIFC-DN
+sectors:
+- fintech
+status: active
+description:
+  vi: Thành viên VIFC-DN (11/2026), công nghệ mạng lưới tài chính hàng hóa.
+  en: VIFC-DN member (Nov 2026) building commodity finance network technology.
+history:
+- date: '2026-11-28'
+  text: Nhận giấy chứng nhận đăng ký thành viên Trung tâm Tài chính quốc tế Việt Nam tại Đà Nẵng (VIFC-DN), một trong 11 thành viên đầu tiên.
+  source: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322
+region: da-nang
+verification:
+  level: source_checked
+sources:
+- Lễ trao chứng nhận thành viên VIFC-DN 28/11/2026 (Tạp chí Năng lượng sạch Việt Nam)
+source_url: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322

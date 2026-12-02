@@ -1,0 +1,27 @@
+id: international-climate-fund-managers
+name:
+  vi: Climate Fund Managers
+  en: Climate Fund Managers
+alt_names:
+- CFM
+type: international
+categories:
+- Hà Lan
+- Quỹ đầu tư khí hậu
+sectors:
+- climate
+status: active
+website: https://climatefundmanagers.com/
+description:
+  vi: Đơn vị quản lý quỹ khí hậu (Hà Lan); tại lễ VIFC-DN 28/11/2026 cam kết tài trợ tối đa 50 triệu USD cho cấp nước, xử lý nước thải, thích ứng biến đổi khí hậu ở Đà Nẵng.
+  en: Dutch climate fund manager; at the VIFC-DN ceremony on 28 Nov 2026 it pledged up to USD 50 million for water supply, wastewater and climate adaptation in Da Nang.
+history:
+- date: '2026-11-28'
+  text: Cam kết tài trợ tối đa 50 triệu USD cho dự án nước, thích ứng khí hậu tại Đà Nẵng; công bố nguyên tắc thu xếp vốn cho dự án cấp nước xã Thu Bồn.
+  source: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322
+region: quoc-te
+verification:
+  level: source_checked
+sources:
+- Tạp chí Năng lượng sạch Việt Nam (11/2026)
+source_url: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322

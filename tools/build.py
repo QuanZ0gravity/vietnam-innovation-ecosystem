@@ -67,7 +67,7 @@ by_id = {a["id"]: a for a in actors}
 place_by_id = {p["id"]: p for p in places}
 related = collections.defaultdict(set)
 for r in relations:
-    if r["from"] in by_id and r["to"] in by_id and r.get("type") not in ("part_of", "incubated_by", "invested_in", "merged_into", "partner"):
+    if r["from"] in by_id and r["to"] in by_id and r.get("type") not in ("part_of", "incubated_by", "invested_in", "merged_into", "partner", "member_of"):
         related[r["from"]].add(r["to"]); related[r["to"]].add(r["from"])
 mentioned = collections.defaultdict(list)
 for m in mentions:
@@ -605,6 +605,14 @@ for a in actors:
         items += "".join(f'<li><a href="{SITE_ROOT}{apath(x)}">{e(by_id[x]["name"]["vi"])}</a> <span class="muted small" data-vi="(đã ngừng hoạt động)" data-en="(no longer active)">(đã ngừng hoạt động)</span></li>' for x in ina)
         rel_html += (f'<div class="section"><h2 data-vi="Startup đã ươm tạo, hỗ trợ ({len(alumni)})" data-en="Startups supported ({len(alumni)})">Startup đã ươm tạo, hỗ trợ ({len(alumni)})</h2>'
                      f'<ul class="list-plain alumni">{items}</ul></div>')
+    member_of = sorted({r["to"] for r in relations if r["from"] == aid and r.get("type") == "member_of" and r["to"] in by_id}, key=lambda x: by_id[x]["name"]["vi"].lower())
+    members = sorted({r["from"] for r in relations if r["to"] == aid and r.get("type") == "member_of" and r["from"] in by_id}, key=lambda x: by_id[x]["name"]["vi"].lower())
+    if members:
+        items = "".join(f'<li><a href="{SITE_ROOT}{apath(x)}">{e(by_id[x]["name"]["vi"])}</a> {type_tag(by_id[x]["type"])}</li>' for x in members)
+        rel_html = f'<div class="section"><h2 data-vi="Thành viên ({len(members)})" data-en="Members ({len(members)})">Thành viên ({len(members)})</h2><ul class="list-plain alumni">{items}</ul></div>' + rel_html
+    if member_of:
+        items = "".join(f'<li><a href="{SITE_ROOT}{apath(x)}">{e(by_id[x]["name"]["vi"])}</a> {type_tag(by_id[x]["type"])}</li>' for x in member_of)
+        rel_html = f'<div class="section"><h2 data-vi="Thành viên của" data-en="Member of">Thành viên của</h2><ul class="list-plain">{items}</ul></div>' + rel_html
     if parents or children:
         items = "".join(f'<li><span class="muted small" data-vi="Thuộc" data-en="Part of">Thuộc</span> <a href="{SITE_ROOT}{apath(p_)}">{e(by_id[p_]["name"]["vi"])}</a></li>' for p_ in parents)
         items += "".join(f'<li><a href="{SITE_ROOT}{apath(c_)}">{e(by_id[c_]["name"]["vi"])}</a> {type_tag(by_id[c_]["type"])}</li>' for c_ in sorted(children))

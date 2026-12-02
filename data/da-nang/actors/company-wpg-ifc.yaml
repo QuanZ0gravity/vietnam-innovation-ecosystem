@@ -1,0 +1,26 @@
+id: company-wpg-ifc
+name:
+  vi: Công ty TNHH MTV WPG IFC
+  en: WPG IFC Co., Ltd.
+type: company
+categories:
+- Đầu tư năng lượng
+- Thu xếp vốn
+- Thành viên VIFC-DN
+sectors:
+- climate
+- fintech
+status: active
+description:
+  vi: Thành viên VIFC-DN (11/2026); hợp tác Năng lượng tái tạo Đà Nẵng đầu tư điện mặt trời Hòa Vang và pin lưu trữ, dự kiến 150 triệu USD.
+  en: VIFC-DN member (Nov 2026); partnering Da Nang Renewable Energy on the Hoa Vang solar plant and battery storage, about USD 150 million.
+history:
+- date: '2026-11-28'
+  text: Nhận giấy chứng nhận đăng ký thành viên Trung tâm Tài chính quốc tế Việt Nam tại Đà Nẵng (VIFC-DN), một trong 11 thành viên đầu tiên.
+  source: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322
+region: da-nang
+verification:
+  level: source_checked
+sources:
+- Lễ trao chứng nhận thành viên VIFC-DN 28/11/2026 (Tạp chí Năng lượng sạch Việt Nam)
+source_url: https://nangluongsachvietnam.vn/d6/vi-VN/news/Trao-chung-nhan-thanh-vien-va-cong-bo-san-pham-cua-Trung-tam-tai-chinh-quoc-te-Viet-Nam-tai-Da-Nang-6-1954-37322
