@@ -5,7 +5,7 @@ type: startup
 sectors:
 - agrifood
 - climate
-region: viet-nam
+region: quoc-te
 verification:
   level: unverified
 sources:

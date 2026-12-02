@@ -5,7 +5,7 @@ type: startup
 sectors:
 - agrifood
 - marketing
-region: viet-nam
+region: lam-dong
 verification:
   level: unverified
 sources:

@@ -4,7 +4,7 @@ name:
 type: startup
 sectors:
 - climate
-region: viet-nam
+region: quoc-te
 verification:
   level: unverified
 sources:

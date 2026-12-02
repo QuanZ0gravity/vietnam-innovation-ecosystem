@@ -4,7 +4,7 @@ name:
 type: startup
 sectors:
 - health
-region: viet-nam
+region: thanh-hoa
 verification:
   level: unverified
 sources:

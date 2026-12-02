@@ -6,7 +6,7 @@ sectors:
 - ai
 - property
 website: https://buildbob.com/
-region: viet-nam
+region: quoc-te
 verification:
   level: unverified
 sources:
