@@ -6,3 +6,6 @@ __pycache__/
 
 # Dữ liệu liên hệ cá nhân, không đưa lên kho
 private/
+
+# Bản clone lồng nhau trên máy (không đưa vào repo)
+/vietnam-innovation-ecosystem/
