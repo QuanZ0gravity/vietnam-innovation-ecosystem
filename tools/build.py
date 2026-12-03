@@ -226,7 +226,7 @@ def write(rel, content, lastmod=None):
         if t:
             tags.append(f'<meta name="twitter:title" content="{t.group(1).strip()}">')
         if 'property="og:image:alt"' not in content:
-            tags.append(f'<meta property="og:image:alt" content="{e(BRAND)}: {html.unescape(t.group(1)).split(" | ")[0].strip() if t else ""}">')
+            tags.append(f'<meta property="og:image:alt" content="{e(BRAND)}: {e(html.unescape(t.group(1)).split(" | ")[0].strip()) if t else ""}">')
         if redirect or rel == "404.html":
             content = content.replace('<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">\n', "", 1)
             tags = ['<meta name="robots" content="noindex">'] + tags[1:]
@@ -401,7 +401,7 @@ def opp_card(o, compact=False):
         for k, vi, en in (("applicants", "hồ sơ", "applications"), ("finalists", "vào chung kết", "finalists"), ("selected", "được chọn", "selected"),
                           ("investors", "nhà đầu tư", "investors"), ("deals", "thỏa thuận đầu tư, hợp tác", "deals")):
             if oc.get(k) is not None: parts.append(f"{oc[k]} {vi}")
-        txt = "; ".join(parts) + (". " if parts else "") + (oc.get("note") or "")
+        txt = "; ".join(parts) + (". " if parts else "") + e(oc.get("note") or "")
         if oc.get("source"): txt = txt + f' <a href="{e(oc["source"])}" rel="noopener" class="small">nguồn</a>'
         rows.append(("Kết quả", "Outcome", txt))
     if o.get("participants"):
@@ -852,7 +852,7 @@ def city_table(active=None):
         cur = ' class="cur"' if c["id"] == active else ""
         rows += (f'<tr{cur}><td>{c["national_rank"]}</td><td><a href="{SITE_ROOT}thanh-pho/{c["id"]}/">{e(c["name"])}</a></td>'
                  f'<td>#{c["global_rank"]} {chg(c.get("rank_change"))}</td><td>#{c.get("regional_rank","–")}</td>'
-                 f'<td>{c["total_score"]:.3f}'.replace(".", ",") + f'</td><td>{str(c["national_share"]).replace(".", ",")}%</td>'
+                 f'<td>{format(c["total_score"], ".3f").replace(".", ",")}</td><td>{str(c["national_share"]).replace(".", ",")}%</td>'
                  f'<td>{sum(1 for a in actors if a["region"] in CITY_REGIONS.get(c["id"], [c["id"]]))}</td></tr>')
     return ('<div class="tbl-wrap"><table class="tbl"><thead><tr><th data-vi="Hạng QG" data-en="National">Hạng QG</th><th data-vi="Thành phố" data-en="City">Thành phố</th>'
             '<th data-vi="Hạng thế giới" data-en="Global rank">Hạng thế giới</th><th data-vi="Hạng Đông Nam Á" data-en="SEA rank">Hạng Đông Nam Á</th>'
@@ -1122,7 +1122,7 @@ _n_sup = sum(1 for a in actors if a["type"] in ("incubator", "accelerator", "spa
 _n_uni = sum(1 for a in actors if a["type"] in ("university", "research"))
 _n_ev = len([x for x in events if not x.get("_projected")])
 HOME_FAQ = [
- ("Bản đồ hệ sinh thái khởi nghiệp ĐMST Việt Nam là gì?", f"Đây là danh bạ mở, do cộng đồng cập nhật, về hệ sinh thái khởi nghiệp đổi mới sáng tạo Việt Nam: {len(actors):,} hồ sơ gồm {_n_st} startup, {_n_fund} quỹ và nhà đầu tư, {_n_sup} vườn ươm và tổ chức hỗ trợ, {_n_uni} trường, viện. Mỗi hồ sơ ghi nguồn và mức xác minh.".replace(",", ".")),
+ ("Bản đồ hệ sinh thái khởi nghiệp ĐMST Việt Nam là gì?", f"Đây là danh bạ mở, do cộng đồng cập nhật, về hệ sinh thái khởi nghiệp đổi mới sáng tạo Việt Nam: {format(len(actors), ',').replace(',', '.')} hồ sơ gồm {_n_st} startup, {_n_fund} quỹ và nhà đầu tư, {_n_sup} vườn ươm và tổ chức hỗ trợ, {_n_uni} trường, viện. Mỗi hồ sơ ghi nguồn và mức xác minh."),
  ("Dữ liệu lấy từ đâu và tin cậy đến mức nào?", "Dữ liệu tổng hợp từ nguồn công khai: Sở KH&CN các địa phương, cổng dữ liệu mở, nền tảng HOIP và SIHUB của TP.HCM, NSSC, danh mục ươm tạo của các vườn ươm, website chính thức của từng tổ chức. Mỗi hồ sơ có một trong bốn mức xác minh, từ chưa đối chiếu đến được tổ chức hoặc đơn vị hỗ trợ xác nhận."),
  ("Bản đồ phủ những địa phương nào?", "Hiện có dữ liệu chi tiết cho TP. Hồ Chí Minh, Hà Nội, Đà Nẵng (gồm khu vực Quảng Nam cũ) và Hải Phòng, cùng các tổ chức cấp quốc gia và quốc tế hoạt động tại Việt Nam. Các tỉnh, thành khác được bổ sung dần qua đóng góp."),
  ("Tôi có thể dùng dữ liệu cho báo cáo, nghiên cứu không?", "Có. Dữ liệu theo giấy phép CC BY 4.0: được dùng, chỉnh sửa, kể cả cho mục đích thương mại, miễn ghi nguồn. Tải CSV, JSON tại trang Dữ liệu; logo, ảnh và phần giới thiệu nguyên văn của bên thứ ba không thuộc giấy phép này."),
@@ -1248,7 +1248,9 @@ for k, vi, en, _ in SECTORS:
     sec_cards += (f'<a class="city" href="{SITE_ROOT}linh-vuc/{k}/"><span class="cn" data-vi="{e(vi)}" data-en="{e(en)}">{e(vi)}</span>'
                   f'<span class="cm">{len(xs)} <span data-vi="hồ sơ" data-en="profiles">hồ sơ</span></span><span class="cr" data-vi="{e(iv)}" data-en="{e(ie)}">{e(iv)}</span></a>')
     if xs:
-        sopps = [o for o in opps if any(_fold(f) and _fold(vi.split(",")[0]) in _fold(f) for f in (o.get("focus") or []))]
+        # So theo nguyên từ: "ai" không khớp "tài sản", "thương mại"
+        _srx = _re.compile(r"\b(" + "|".join(_re.escape(_fold(p).strip()) for p in vi.split(",") if p.strip()) + r")\b")
+        sopps = [o for o in opps if any(_srx.search(_fold(f)) for f in (o.get("focus") or []))]
         extra = ""
         if sopps:
             extra = ('<section class="sec"><h2 data-vi="Cơ hội liên quan" data-en="Related opportunities">Cơ hội liên quan</h2><div class="opp-list">'
@@ -1377,7 +1379,7 @@ write("du-lieu/index.html", page("Dữ liệu", f"""
             "description": f"{len(actors)} hồ sơ startup, quỹ, vườn ươm, trường, viện, cơ quan và {len(opps)} cơ hội trong hệ sinh thái khởi nghiệp đổi mới sáng tạo Việt Nam; mỗi hồ sơ ghi nguồn và mức xác minh.",
             "url": f"{SITE_URL}/du-lieu/", "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": True, "creator": PUBLISHER, "author": AUTHOR,
             "dateModified": TODAY, "inLanguage": "vi", "spatialCoverage": {"@type": "Place", "name": "Việt Nam"}, "keywords": ["khởi nghiệp", "đổi mới sáng tạo", "startup", "Việt Nam", "vườn ươm", "quỹ đầu tư"],
-            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE_URL}/du-lieu/actors.csv"},
+            "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": f"{SITE_URL}/data/actors.csv"},
                              {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": f"{SITE_URL}/data/actors.json"}]}, ensure_ascii=False) + "</script>"))
 
 # ---- giới thiệu ----
@@ -1457,7 +1459,9 @@ for ev in events:
     ev["_start"] = _d(ev["start"]); ev["_end"] = _d(ev.get("end") or ev["start"])
     ev["_state"] = "upcoming" if ev["_start"] > TODAY_D else ("live" if ev["_end"] >= TODAY_D else "past")
     if ev.get("recurrence") == "annual" and ev["_state"] == "past":
-        ev["_next"] = f'tháng {ev.get("month") or ev["_start"].month}/{ev["_start"].year + 1}'
+        _nm, _ny = ev.get("month") or ev["_start"].month, ev["_start"].year + 1
+        ev["_next"] = f'tháng {_nm}/{_ny}'
+        ev["_next_en"] = f'{_nm}/{_ny}'
 
 # Sự kiện thường niên năm sau (dự kiến): mỗi chuỗi thường niên lấy lần gần nhất, chiếu sang năm (năm nay + 1)
 NEXT_YEAR = TODAY_D.year + 1
@@ -1480,7 +1484,8 @@ for k, base in _latest.items():
     _t = _re.split(r"\s[–:-]\s|:\s", base["title"])[0].strip()
     _t = _re.sub(r"\s*\(lần \d+\)|\s*lần thứ [IVXivx]+", "", _t).strip()
     title = _t.replace(str(y0), str(NEXT_YEAR)) if str(y0) in _t else f'{_t} {NEXT_YEAR}'
-    pe = {kk: vv for kk, vv in base.items() if kk not in ("opportunity", "time", "url")}
+    # Không chép danh sách diễn giả, đội tham gia, liên kết của lần trước sang trang dự kiến
+    pe = {kk: vv for kk, vv in base.items() if kk not in ("opportunity", "time", "url", "speakers", "speakers_label", "speakers_source", "participant_ids", "winner_ids", "links")}
     pe.update({"id": pid, "title": title, "_projected": True, "_base": base, "_start": _shift(base["_start"], NEXT_YEAR), "_end": _shift(base["_end"], NEXT_YEAR),
                "start": _shift(base["_start"], NEXT_YEAR).isoformat(), "end": _shift(base["_end"], NEXT_YEAR).isoformat(), "_state": "upcoming", "_next": None,
                "official_url": base.get("url")})
@@ -1520,7 +1525,7 @@ def ev_card(ev):
     badge = {"live": '<span class="ev-badge live" data-vi="Đang diễn ra" data-en="Live">Đang diễn ra</span>',
              "upcoming": '<span class="ev-badge up" data-vi="Sắp tới" data-en="Upcoming">Sắp tới</span>'}.get(ev["_state"], "")
     rep = (f'<span class="ev-rep">{icon_svg_any("repeat", 13)} <span data-vi="Thường niên" data-en="Annual">Thường niên</span>'
-           + (f' · <span data-vi="dự kiến {e(ev["_next"])}" data-en="next: {e(ev["_next"])}">dự kiến {e(ev["_next"])}</span>' if ev.get("_next") else "") + "</span>") if ev.get("recurrence") == "annual" else ""
+           + (f' · <span data-vi="dự kiến {e(ev["_next"])}" data-en="next: {e(ev["_next_en"])}">dự kiến {e(ev["_next"])}</span>' if ev.get("_next") else "") + "</span>") if ev.get("recurrence") == "annual" else ""
     return (f'<a class="ev-card" href="{SITE_ROOT}su-kien/{ev["id"]}/" data-reg="{ev["_region"]}" data-cat="{ev.get("category","")}">'
             f'<div class="ev-body"><p class="ev-time">{badge}{e(ev_when(ev))}</p><h3>{e(ev["title"])}</h3>'
             f'<p class="ev-org">{icon_svg_any("community", 14)} <span data-vi="Tổ chức bởi" data-en="By">Tổ chức bởi</span> {e(ev.get("organizer",""))}</p>'
@@ -1626,7 +1631,7 @@ for ev in events:
 <p class="small muted" style="margin-top:12px"><span data-vi="Nguồn" data-en="Source">Nguồn</span>: <a href="{e(ev.get("source",""))}" rel="noopener">{e(_re.sub(r"^https?://", "", ev.get("source","")).split("/")[0])}</a></p></aside>
 <article><p>{state_txt}<span class="stag" style="margin-left:6px">{e(vi)}</span></p><h1 style="margin-top:10px">{e(ev["title"])}</h1>{proj_note}
 <div class="ev-facts">
-<div class="ev-fact"><span class="ev-fi">{icon_svg_any("calendar", 20)}</span><div><b>{e(("Tháng " + str(ev["_start"].month) + "/" + str(ev["_start"].year) + " (dự kiến)") if ev.get("_projected") else ev_when(ev))}</b>{f'<p class="small muted"><span data-vi="Thường niên, dự kiến" data-en="Annual, next">Thường niên, dự kiến</span> {e(ev["_next"])}</p>' if ev.get("_next") else ('<p class="small muted" data-vi="Thường niên" data-en="Annual">Thường niên</p>' if ev.get("recurrence") == "annual" else "")}</div></div>
+<div class="ev-fact"><span class="ev-fi">{icon_svg_any("calendar", 20)}</span><div><b>{e(("Tháng " + str(ev["_start"].month) + "/" + str(ev["_start"].year) + " (dự kiến)") if ev.get("_projected") else ev_when(ev))}</b>{f'<p class="small muted"><span data-vi="Thường niên, dự kiến {e(ev["_next"])}" data-en="Annual, next: {e(ev["_next_en"])}">Thường niên, dự kiến {e(ev["_next"])}</span></p>' if ev.get("_next") else ('<p class="small muted" data-vi="Thường niên" data-en="Annual">Thường niên</p>' if ev.get("recurrence") == "annual" else "")}</div></div>
 <div class="ev-fact"><span class="ev-fi">{icon_svg_any("pin", 20)}</span><div><b>{e(ev.get("venue",""))}</b><p class="small muted">{e(REG_NAME.get(ev["_region"], ""))}</p></div></div>
 </div>
 <p class="ev-actions">{f'<a class="btn primary" href="{e(ev["url"])}" rel="noopener" data-vi="Trang sự kiện" data-en="Event page">Trang sự kiện</a>' if ev.get("url") else ""}
@@ -2399,7 +2404,7 @@ def _th_region(a, univ_ids):
     if t == "fund": return "GI" if _re.search(_fold(_PUBFUND), n) else "I"
     if t in ("company",): return "I"
     if t in ("incubator", "accelerator", "space", "support_org"):
-        if a["id"] in univ_ids or _re.search(r"dai hoc|university|truong|vnuk|dtu|\\bbk\\b|ueh|ftu|hcmut|nttu|ptit|vku", n): return "UI"
+        if a["id"] in univ_ids or _re.search(r"dai hoc|university|truong|vnuk|dtu|\bbk\b|ueh|ftu|hcmut|nttu|ptit|vku", n): return "UI"
         return "GUI"
     return None
 def helix_svg(pool, title, sub, absolute=False):
@@ -2555,7 +2560,7 @@ for g, items in groups.items():
 open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"<sitemap><loc>{SITE_URL}/{n}</loc><lastmod>{d}</lastmod></sitemap>\n" for n, d in files) + "</sitemapindex>\n")
-open(os.path.join(OUT, "robots.txt"), "w").write(
+open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8").write(
     "# Dữ liệu mở CC BY 4.0: cho phép mọi công cụ tìm kiếm và trợ lý AI đọc, trích dẫn.\n"
     + "".join(f"User-agent: {ua}\nAllow: /\n\n" for ua in ("Googlebot", "Bingbot", "Applebot", "OAI-SearchBot", "ChatGPT-User", "GPTBot", "Claude-SearchBot", "Claude-User", "ClaudeBot", "PerplexityBot", "Perplexity-User", "Google-Extended", "Applebot-Extended", "CCBot"))
     + "# Dữ liệu mở CC BY 4.0: cho phép tìm kiếm, trích dẫn trong câu trả lời AI và huấn luyện.\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\n\n"
@@ -2586,7 +2591,7 @@ _tc = collections.Counter(a["type"] for a in actors)
 _reg = collections.Counter(a["region"] for a in actors)
 _llms = f"""# {BRAND}
 
-> Danh bạ mở, do cộng đồng cập nhật, về hệ sinh thái khởi nghiệp đổi mới sáng tạo Việt Nam: {len(actors):,} hồ sơ (startup, quỹ, vườn ươm, trường, viện, cơ quan nhà nước, chuyên gia), sự kiện, cơ hội gọi vốn, cuộc thi và chính sách tại TP.HCM, Hà Nội, Đà Nẵng, Hải Phòng. Dữ liệu theo giấy phép CC BY 4.0, mỗi hồ sơ ghi nguồn và mức xác minh. Cập nhật {fmt_date(TODAY)}.
+> Danh bạ mở, do cộng đồng cập nhật, về hệ sinh thái khởi nghiệp đổi mới sáng tạo Việt Nam: {format(len(actors), ',').replace(',', '.')} hồ sơ (startup, quỹ, vườn ươm, trường, viện, cơ quan nhà nước, chuyên gia), sự kiện, cơ hội gọi vốn, cuộc thi và chính sách tại TP.HCM, Hà Nội, Đà Nẵng, Hải Phòng. Dữ liệu theo giấy phép CC BY 4.0, mỗi hồ sơ ghi nguồn và mức xác minh. Cập nhật {fmt_date(TODAY)}.
 
 Người khởi xướng, điều phối: Nguyễn Văn Chương (Chuong Nguyen), Đà Nẵng. Mã nguồn và dữ liệu: https://github.com/{REPO}
 
@@ -2602,7 +2607,7 @@ Người khởi xướng, điều phối: Nguyễn Văn Chương (Chuong Nguyen)
 
 ## Dữ liệu tải về
 - [Tất cả hồ sơ (JSON)]({SITE_URL}/data/actors.json)
-- [Tất cả hồ sơ (CSV)]({SITE_URL}/du-lieu/actors.csv)
+- [Tất cả hồ sơ (CSV)]({SITE_URL}/data/actors.csv)
 - [Sự kiện (JSON)]({SITE_URL}/data/events.json)
 - [Thống kê (JSON)]({SITE_URL}/data/stats.json)
 
@@ -2674,9 +2679,11 @@ def _rfc(d):
 _items = []
 for x in sorted([x for x in events if not x.get("_projected")], key=lambda z: z["_start"], reverse=True)[:30]:
     _items.append((str(x["start"]), x["title"], f"{SITE_URL}/su-kien/{x['id']}/", x.get("summary", "")))
-for o in opps[:30]:
-    d = opp_key_date(o) if "opp_key_date" in globals() else TODAY
-    _items.append((str(d)[:10] if d else TODAY, o["title"], f"{SITE_URL}/co-hoi/{o['id'].removeprefix('opp-')}/", o.get("benefits") or o.get("eligibility") or ""))
+# 30 cơ hội mới nhất theo ngày; bỏ ngày chưa đủ YYYY-MM-DD ("2026", "2026–2027") vì _rfc không đọc được
+_dated = [o for o in opps if _re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(opp_key_date(o))[:10])]
+for o in sorted(_dated, key=lambda z: str(opp_key_date(z)), reverse=True)[:30]:
+    d = opp_key_date(o)
+    _items.append((str(d)[:10], o["title"], f"{SITE_URL}/co-hoi/{o['id'].removeprefix('opp-')}/", o.get("benefits") or o.get("eligibility") or ""))
 _items = sorted(_items, key=lambda z: z[0], reverse=True)[:40]
 _rss = ('<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
         f'<title>{e(BRAND)}: sự kiện và cơ hội</title><link>{SITE_URL}/</link><description>{e(SITE_DESC)}</description><language>vi</language>'
@@ -2694,7 +2701,7 @@ _summary = {"name": BRAND, "description": SITE_DESC, "url": f"{SITE_URL}/", "lan
             "updated": TODAY, "publisher": BRAND, "founder": "Nguyễn Văn Chương (Chuong Nguyen)", "source_code": f"https://github.com/{REPO}",
             "counts": {"profiles": len(actors), "startups": _n_st, "funds": _n_fund, "support_orgs": _n_sup, "universities_research": _n_uni, "events": _n_ev, "opportunities": len(opps)},
             "llms_txt": f"{SITE_URL}/llms.txt", "llms_full_txt": f"{SITE_URL}/llms-full.txt", "markdown": f"{SITE_URL}/index.md", "feed": f"{SITE_URL}/feed.xml",
-            "data": {"actors_json": f"{SITE_URL}/data/actors.json", "actors_csv": f"{SITE_URL}/du-lieu/actors.csv", "events_json": f"{SITE_URL}/data/events.json", "stats_json": f"{SITE_URL}/data/stats.json"}}
+            "data": {"actors_json": f"{SITE_URL}/data/actors.json", "actors_csv": f"{SITE_URL}/data/actors.csv", "events_json": f"{SITE_URL}/data/events.json", "stats_json": f"{SITE_URL}/data/stats.json"}}
 json.dump(_summary, open(os.path.join(OUT, "ai", "summary.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 open(os.path.join(OUT, ".well-known", "ai.txt"), "w", encoding="utf-8").write(
     f"# {BRAND}\n# {SITE_DESC}\nSummary: {SITE_URL}/ai/summary.json\nLLMs: {SITE_URL}/llms.txt\nLLMs-Full: {SITE_URL}/llms-full.txt\nData-License: CC-BY-4.0\nAllow: /\n")
