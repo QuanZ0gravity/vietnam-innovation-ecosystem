@@ -4,7 +4,7 @@ Biến môi trường:
   SITE_ROOT  đường dẫn gốc của trang (mặc định "/")
   SITE_URL   địa chỉ đầy đủ để tạo sitemap (mặc định https://innovation.invietnam.vn)
 """
-import collections, csv, datetime, glob, html, json, os, re as _re, shutil, urllib.parse
+import collections, csv, datetime, glob, hashlib, html, json, os, re as _re, shutil, urllib.parse
 import yaml
 import html
 import sys as _sys
@@ -127,11 +127,20 @@ PUBLISHER = {"@type": "Organization", "@id": "https://innovation.invietnam.vn/#o
                               **({"email": SITE_CFG["contact_email"]} if SITE_CFG.get("contact_email") else {}), "availableLanguage": ["vi", "en"]},
              "founder": {"@id": "https://innovation.invietnam.vn/#founder"}}
 
+_ASSET_V = {}
+def asset(name):
+    """URL tệp trong web/assets kèm ?v=<mã băm nội dung>: /assets/* được lưu đệm tới 8 ngày,
+    nên khi tệp đổi thì URL đổi theo và trình duyệt tải bản mới ngay."""
+    if name not in _ASSET_V:
+        with open(os.path.join(WEB, "assets", name), "rb") as f:
+            _ASSET_V[name] = hashlib.sha256(f.read()).hexdigest()[:10]
+    return f"{SITE_ROOT}assets/{name}?v={_ASSET_V[name]}"
+
 def page(title, body, active="", desc="", scripts=(), head=""):
     nav = "".join(
         f'<a href="{SITE_ROOT}{href}" data-i18n="{key}"{CUR if k == active else ""}>{key}</a>'
         for k, href, key in NAV)
-    sc = "".join(f'<script src="{SITE_ROOT}assets/{s}" defer></script>' for s in scripts)
+    sc = "".join(f'<script src="{asset(s)}" defer></script>' for s in scripts)
     full_title = f"{title} | {BRAND}" if title else BRAND
     return f"""<!doctype html>
 <html lang="vi" data-root="{SITE_ROOT}">
@@ -144,7 +153,7 @@ def page(title, body, active="", desc="", scripts=(), head=""):
 <meta name="author" content="Nguyễn Văn Chương (Chuong Nguyen) và cộng đồng đóng góp">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700;800&display=swap">
-<link rel="stylesheet" href="{SITE_ROOT}assets/style.css">
+<link rel="stylesheet" href="{asset('style.css')}">
 <link rel="icon" href="{SITE_ROOT}assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{SITE_ROOT}assets/apple-touch-icon.png">
 <link rel="manifest" href="{SITE_ROOT}manifest.json">
@@ -152,7 +161,7 @@ def page(title, body, active="", desc="", scripts=(), head=""):
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="alternate" type="application/rss+xml" title="Cập nhật – {BRAND}" href="{SITE_ROOT}feed.xml">
 {head}
-<script src="{SITE_ROOT}assets/icons.js" defer></script><script src="{SITE_ROOT}assets/app.js" defer></script>{sc}
+<script src="{asset('icons.js')}" defer></script><script src="{asset('app.js')}" defer></script>{sc}
 </head>
 <body>
 <a class="sr" href="#main">Bỏ qua thanh điều hướng</a>
