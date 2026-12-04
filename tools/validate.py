@@ -1,11 +1,12 @@
 """Kiểm tra dữ liệu: schema, trùng lặp, tham chiếu. Chạy: python tools/validate.py"""
 import csv, difflib, glob, json, os, re, sys, unicodedata
 import yaml
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 schema = json.load(open(os.path.join(ROOT, "schema", "actor.schema.json"), encoding="utf-8"))
-validator = Draft202012Validator(schema)
+# FormatChecker bật kiểm tra "format": "date" (YYYY-MM-DD) trong schema
+validator = Draft202012Validator(schema, format_checker=FormatChecker())
 errors = []
 
 def norm(s):
@@ -114,7 +115,7 @@ for _f in sorted(glob.glob(os.path.join(ROOT, "data", "*", "events.yaml"))):
         for _o in _ev.get("organizer_ids") or []:
             if _o not in ids: errors.append(f"{_rel}#{_k}: organizer_ids '{_o}' không tồn tại")
 
-opp_schema = Draft202012Validator(json.load(open(os.path.join(ROOT, "schema", "opportunity.schema.json"), encoding="utf-8")))
+opp_schema = Draft202012Validator(json.load(open(os.path.join(ROOT, "schema", "opportunity.schema.json"), encoding="utf-8")), format_checker=FormatChecker())
 AGGREGATORS = ("startupdanang.vn",)
 for region_dir in sorted(glob.glob(os.path.join(ROOT, "data", "*"))):
     ofile = os.path.join(region_dir, "opportunities.yaml")
@@ -126,6 +127,10 @@ for region_dir in sorted(glob.glob(os.path.join(ROOT, "data", "*"))):
         oid = item.get("id")
         for e in opp_schema.iter_errors(item):
             errors.append(f"{rel} [{oid}]: {'/'.join(map(str, e.path)) or '(gốc)'}: {e.message}")
+        _ed = str(item.get("event_date") or "")
+        if len(_ed) == 10:
+            try: _dt.date.fromisoformat(_ed)
+            except ValueError: errors.append(f"{rel} [{oid}]: event_date '{_ed}' không phải ngày hợp lệ")
         if oid in seen:
             errors.append(f"{rel}: id '{oid}' bị trùng")
         seen.add(oid)

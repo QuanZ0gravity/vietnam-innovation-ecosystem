@@ -362,13 +362,7 @@ dump("relations.json", relations)
 dump("opportunities.json", [{k: v for k, v in o.items() if not k.startswith("_")} | {"status": opp_status(o)} for o in opps])
 dump("policies.json", policies)
 dump("places.json", places)
-with open(os.path.join(OUT, "data", "actors.csv"), "w", newline="", encoding="utf-8") as f:
-    w = csv.writer(f)
-    w.writerow(["id", "name_vi", "name_en", "type", "categories", "region", "website", "longitude", "latitude", "verification", "sources"])
-    for a in actors:
-        c = a.get("coordinates") or ["", ""]
-        w.writerow([a["id"], a["name"].get("vi", ""), a["name"].get("en", ""), a["type"], "; ".join(a.get("categories", [])),
-                    a["region"], a.get("website", ""), c[0], c[1], a["verification"]["level"], "; ".join(a["sources"])])
+# actors.csv được ghi một lần ở mục "dữ liệu" bên dưới
 features = []
 for a in actors:
     coord, prec = a.get("coordinates"), "address"
@@ -1253,6 +1247,15 @@ SECT_INTRO = {
     "marketing": ("Truyền thông, quảng cáo, nội dung, giải trí, game.", "Media, advertising, content, entertainment, games."),
     "property": ("Bất động sản, xây dựng, kiến trúc, nội thất.", "Property, construction, architecture, interiors."),
 }
+# Từ trong `focus` của cơ hội ứng với lĩnh vực, ngoài chính tên lĩnh vực (vd. "thanh toán" → Tài chính số)
+FOCUS_ALIAS = {
+    "fintech": ["tài chính", "thanh toán", "ngân hàng", "bảo hiểm"],
+    "web3": ["DeFi", "tài sản mã hóa", "crypto"],
+    "health": ["y tế", "sức khỏe", "sinh học"],
+    "edu": ["giáo dục", "edtech", "đào tạo"],
+    "climate": ["khí hậu", "công nghệ xanh", "kinh tế tuần hoàn", "năng lượng", "môi trường"],
+    "deeptech": ["IoT", "bán dẫn", "robot", "phần cứng"],
+}
 sec_cards = ""
 for k, vi, en, _ in SECTORS:
     xs = by_sector.get(k, [])
@@ -1261,7 +1264,8 @@ for k, vi, en, _ in SECTORS:
                   f'<span class="cm">{len(xs)} <span data-vi="hồ sơ" data-en="profiles">hồ sơ</span></span><span class="cr" data-vi="{e(iv)}" data-en="{e(ie)}">{e(iv)}</span></a>')
     if xs:
         # So theo nguyên từ: "ai" không khớp "tài sản", "thương mại"
-        _srx = _re.compile(r"\b(" + "|".join(_re.escape(_fold(p).strip()) for p in vi.split(",") if p.strip()) + r")\b")
+        _terms = [p for p in vi.split(",") if p.strip()] + FOCUS_ALIAS.get(k, [])
+        _srx = _re.compile(r"\b(" + "|".join(_re.escape(_fold(p).strip()) for p in _terms) + r")\b")
         sopps = [o for o in opps if any(_srx.search(_fold(f)) for f in (o.get("focus") or []))]
         extra = ""
         if sopps:
@@ -1346,13 +1350,17 @@ for x in policies:
           head='<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"), lastmod=GIT_DATES.get("data/da-nang/policies.yaml", TODAY))
 
 # ---- dữ liệu ----
-csv_cols = ["id", "name", "type", "sectors", "region", "status", "founded", "website", "linkedin", "description", "verification", "sources"]
+# Cột mới (name_en, longitude, latitude) thêm ở cuối để không đổi vị trí các cột cũ
+csv_cols = ["id", "name", "type", "sectors", "region", "status", "founded", "website", "linkedin", "description", "verification", "sources",
+            "name_en", "longitude", "latitude"]
 import io
 buf = io.StringIO(); w = csv.writer(buf)
 w.writerow(csv_cols)
 for a in actors:
+    c = a.get("coordinates") or ["", ""]
     w.writerow([a["id"], a["name"]["vi"], a["type"], "; ".join(a.get("sectors") or []), a["region"], a.get("status", ""), a.get("founded", ""),
-                a.get("website", ""), a.get("linkedin", ""), (a.get("description") or {}).get("vi", ""), a["verification"]["level"], "; ".join(a["sources"])])
+                a.get("website", ""), a.get("linkedin", ""), (a.get("description") or {}).get("vi", ""), a["verification"]["level"], "; ".join(a["sources"]),
+                a["name"].get("en", ""), c[0], c[1]])
 open(os.path.join(OUT, "data", "actors.csv"), "w", encoding="utf-8-sig", newline="").write(buf.getvalue())
 def pct(n, d): return f"{round(100 * n / d) if d else 0}%"
 q_rows = ""
@@ -2629,7 +2637,6 @@ Dữ liệu: {BRAND} và những người đóng góp, innovation.invietnam.vn, 
 ## Optional
 - [Bản đầy đủ cho mô hình ngôn ngữ]({SITE_URL}/llms-full.txt)
 """
-open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(_llms)
 _full = [_llms, "\n## Số liệu danh bạ\n", "".join(f"- {VIE_TYPE.get(t, t)}: {n}\n" for t, n in _tc.most_common()),
          "".join(f"- Khu vực {k}: {n} hồ sơ\n" for k, n in _reg.most_common())]
 if BENCH:
@@ -2637,7 +2644,7 @@ if BENCH:
     for c in BENCH.get("cities", []):
         _full.append(f"\n## Tình hình {c['name']}\n" + "".join(f"- {x['text']} (Nguồn: {', '.join(x.get('sources') or [x['source']])})\n" for x in c.get("insights", [])))
 _full.append("\n## Sự kiện sắp tới\n" + "".join(f"- {fmt_date(x['start'])}: {x['title']}, {x.get('venue','')} ({SITE_URL}/su-kien/{x['id']}/)\n" for x in sorted([x for x in events if x['_state'] in ('upcoming','live') and not x.get('_projected')], key=lambda z: z['_start'])))
-open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("".join(_full))
+# llms.txt, llms-full.txt được ghi một lần sau khi có _llms_more (mục bên dưới)
 
 # ---------- tài liệu cho trợ lý AI, công cụ, con người ----------
 _desc_pages = [
@@ -2667,7 +2674,7 @@ Mỗi hồ sơ là một tệp YAML gồm: tên, loại (startup, quỹ, vườn
 Hồ sơ tổ chức chỉ dùng kênh liên hệ chung. Hồ sơ chuyên gia chỉ lấy từ nền tảng mà chính người đó đăng ký công khai; email không có trong dữ liệu tải về. Mọi người có quyền yêu cầu xem, sửa, ẩn, xoá thông tin về mình.
 """
 open(os.path.join(OUT, "llms.txt"), "w", encoding="utf-8").write(_llms + _llms_more)
-open(os.path.join(OUT, "llms-full.txt"), "a", encoding="utf-8").write(_llms_more)
+open(os.path.join(OUT, "llms-full.txt"), "w", encoding="utf-8").write("".join(_full) + _llms_more)
 # Markdown version of home
 _md = f"""# {BRAND}
 
