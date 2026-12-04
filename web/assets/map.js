@@ -7,6 +7,19 @@
      để không hiện tên địa phương bằng tiếng nước ngoài và luôn thể hiện chủ quyền với Hoàng Sa, Trường Sa. */
   var TILE = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/{style}/MapServer/tile/{z}/{y}/{x}";
   var ATTR = '&copy; <a href="https://www.esri.com/">Esri</a>, HERE, Garmin, &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>';
+  /* Nền sáng khi nhìn toàn vùng: Ocean Base có màu đất, độ sâu biển và bãi cạn, không chữ.
+     Nền này chỉ có dữ liệu đất liền tới mức phóng 10, nên từ 11 trở lên dùng lại nền xám. */
+  var OCEAN = "https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}";
+  var OCEAN_ATTR = '&copy; <a href="https://www.esri.com/">Esri</a>, Garmin, GEBCO, NOAA NGDC';
+  var OCEAN_MAX_ZOOM = 10;
+  /* Các đảo, đá chính của hai quần đảo, [vĩ độ, kinh độ] gần đúng: nền không vẽ đảo nhỏ ở mức thu nhỏ nên trang tự chấm. */
+  var ISLANDS = [
+    [16.834, 112.339], [16.667, 112.729], [16.983, 112.267], [17.083, 111.500], [16.534, 111.607], [16.513, 111.578],
+    [16.450, 111.508], [16.467, 111.733], [16.050, 111.767], [15.783, 111.200],
+    [11.430, 114.331], [11.453, 114.354], [11.054, 114.284], [10.680, 114.420], [10.377, 114.365], [10.377, 114.479],
+    [10.180, 114.361], [10.060, 113.850], [9.884, 114.329], [9.770, 114.250], [8.960, 113.690], [8.645, 111.918],
+    [7.890, 112.910], [10.810, 115.820], [10.730, 115.800]
+  ];
 
   /* Trung tâm hành chính của 34 tỉnh, thành (Nghị quyết 202/2025/QH15), [vĩ độ, kinh độ] gần đúng. Tên lấy theo VIE.regionLabel. */
   var PROVINCES = {
@@ -22,8 +35,8 @@
   };
   /* Nhãn luôn hiện: chủ quyền biển đảo và Biển Đông. Tên các nước đã có sẵn trên nền ở mức thu nhỏ. */
   var FIXED = [
-    { ll: [16.50, 111.90], cls: "isl", vi: "Quần đảo Hoàng Sa (Việt Nam)", en: "Hoang Sa Archipelago (Vietnam)" },
-    { ll: [9.90, 114.30], cls: "isl", vi: "Quần đảo Trường Sa (Việt Nam)", en: "Truong Sa Archipelago (Vietnam)" },
+    { ll: [17.50, 112.00], cls: "isl", vi: "Quần đảo Hoàng Sa (Việt Nam)", en: "Hoang Sa Archipelago (Vietnam)" },
+    { ll: [12.05, 114.40], cls: "isl", vi: "Quần đảo Trường Sa (Việt Nam)", en: "Truong Sa Archipelago (Vietnam)" },
     { ll: [13.20, 112.60], cls: "sea", vi: "Biển Đông", en: "East Sea" }
   ];
   var PROVINCE_MIN_ZOOM = 7;
@@ -41,8 +54,12 @@
   }
 
   function setup(el) {
-    var map = L.map(el, { scrollWheelZoom: false, minZoom: 4, maxBounds: [[2, 96], [27, 121]], maxBoundsViscosity: 0.8 }).setView([16.0, 108.2], 6);
-    var base = L.tileLayer(TILE.replace("{style}", dark() ? "World_Dark_Gray_Base" : "World_Light_Gray_Base"), { maxZoom: 16, attribution: ATTR }).addTo(map);
+    var map = L.map(el, { scrollWheelZoom: false, minZoom: 4, maxZoom: 16, maxBounds: [[2, 96], [27, 121]], maxBoundsViscosity: 0.8 }).setView([16.0, 108.2], 6);
+    var base = L.tileLayer(TILE.replace("{style}", dark() ? "World_Dark_Gray_Base" : "World_Light_Gray_Base"), { maxZoom: 16, attribution: ATTR });
+    var ocean = L.tileLayer(OCEAN, { maxZoom: OCEAN_MAX_ZOOM, attribution: OCEAN_ATTR });
+    L.layerGroup(ISLANDS.map(function (ll) {
+      return L.circleMarker(ll, { radius: 3, weight: 1.5, color: "#1F3B3D", fillColor: "#F4F1E8", fillOpacity: 1, interactive: false });
+    })).addTo(map);
     var fixed = FIXED.map(function (x) { var m = label(x.ll, x.cls); m._vie = x; return m.addTo(map); });
     var prov = Object.keys(PROVINCES).map(function (id) { var m = label(PROVINCES[id], "prov"); m._vieId = id; return m; });
     var provLayer = L.layerGroup(prov);
@@ -51,8 +68,14 @@
       fixed.forEach(function (m) { setText(m, en ? m._vie.en : m._vie.vi); });
       prov.forEach(function (m) { setText(m, VIE.regionLabel(m._vieId)); });
     }
-    function zoomed() { if (map.getZoom() >= PROVINCE_MIN_ZOOM) provLayer.addTo(map); else provLayer.remove(); }
-    function retheme() { base.setUrl(TILE.replace("{style}", dark() ? "World_Dark_Gray_Base" : "World_Light_Gray_Base")); }
+    /* Sáng: Ocean Base tới mức 10, nền xám từ 11. Tối: luôn nền xám đậm. */
+    function useOcean() { return !dark() && map.getZoom() <= OCEAN_MAX_ZOOM; }
+    function pickBase() {
+      var on = useOcean();
+      if (on) { ocean.addTo(map); base.remove(); } else { base.addTo(map); ocean.remove(); }
+    }
+    function zoomed() { if (map.getZoom() >= PROVINCE_MIN_ZOOM) provLayer.addTo(map); else provLayer.remove(); pickBase(); }
+    function retheme() { base.setUrl(TILE.replace("{style}", dark() ? "World_Dark_Gray_Base" : "World_Light_Gray_Base")); pickBase(); }
     relabel(); zoomed();
     map.on("zoomend", zoomed);
     document.addEventListener("vie:lang", relabel);
