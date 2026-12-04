@@ -1,7 +1,8 @@
 id: startup-brain-life-link
 name:
-  vi: Brain-life Link
+  vi: Brain-Life
 alt_names:
+- Brain-life Link
 - Công ty Cổ Phần Công Nghệ Brain-life Link
 - CÔNG TY CỔ PHẦN CÔNG NGHỆ BRAIN-LIFE LINK BRAIN-LIFE LINK TECHNOLOGY JSC
 - Brain-life Link Technology
@@ -11,14 +12,19 @@ sectors:
 - ai
 - deeptech
 founded: 2024
+website: https://brainlife.ai/
+linkedin: https://www.linkedin.com/company/brain-life
 address: 1/22 Đường Cầu xéo, Phường Tân Sơn Nhì, Quận Tân Phú, Thành phố Hồ Chí Minh, Việt Nam
 description:
-  vi: Thiết bị đeo ứng dụng AI theo dõi và cải thiện khả năng tập trung theo thời gian thực.
-  en: AI-powered wearable that monitors and improves focus in real time.
+  vi: Công nghệ thần kinh (neurotech) ứng dụng AI. Sản phẩm Focus+ là băng đô đo điện não (EEG) kèm ứng dụng, theo dõi và cải thiện khả năng tập trung theo thời gian thực.
+  en: AI neurotechnology (neurotech). Its Focus+ headband measures brain activity (EEG) with a companion app to monitor and improve focus in real time.
 region: ho-chi-minh
 verification:
-  level: unverified
+  level: source_checked
 sources:
 - indanang.vn
+- Website chính thức
 - HOIP – Nền tảng kết nối ĐMST TP.HCM (SIHUB), 11/2026
-source_url: https://indanang.vn/ecosystem-activities/startup-wheel-2026
+- Cổng dịch vụ dữ liệu Đà Nẵng – DAVAS 2026 (Sở KH&CN, 26/06/2026)
+- JETRO J-Bridge, hồ sơ BRAIN-LIFE LINK TECHNOLOGY JSC (website brainlife.ai, Focus+, thành lập 2024)
+source_url: https://www.jetro.go.jp/j-bridge/companies/2026/brainlifelinktechnology.html
