@@ -50,7 +50,8 @@
     },
     "event_date": {
       "type": "string",
-      "format": "date"
+      "description": "Ngày diễn ra: YYYY-MM-DD; chưa rõ ngày thì ghi YYYY-MM hoặc YYYY",
+      "pattern": "^\\d{4}(-(0[1-9]|1[0-2])(-(0[1-9]|[12]\\d|3[01]))?)?$"
     },
     "focus": {
       "type": "array",
