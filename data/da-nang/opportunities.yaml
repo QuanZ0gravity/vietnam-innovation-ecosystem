@@ -356,6 +356,8 @@
   - Sinh viên
   primary_source: https://docs.google.com/spreadsheets/d/1eFDIsjSwkr1y0I5S60WTzurd92pwsLGx_CH_4lm57JA
   opens: '2026-09-09'
+  outcome:
+    note: Cuộc thi đã kết thúc (cập nhật 04/12/2026). Chưa có số liệu hồ sơ, đội đoạt giải.
 - id: opp-influx-2026
   title: InFLUX 2026
   type: competition

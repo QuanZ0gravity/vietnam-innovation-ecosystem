@@ -81,6 +81,9 @@ OPP_TYPES = {"call_for_applications": ("Kêu gọi hồ sơ", "Call for applicat
 def opp_key_date(o):
     return o.get("deadline") or o.get("event_date") or o.get("opens") or ""
 def opp_status(o):
+    # Đã có kết quả (outcome) mà không còn hạn nộp ở tương lai → đã kết thúc
+    if o.get("outcome") and not (o.get("deadline") and o["deadline"] >= TODAY):
+        return "closed"
     if o.get("deadline") and o["deadline"] >= TODAY:
         return "open"
     if o.get("opens") and not o.get("deadline") and not o.get("event_date") and o["opens"] <= TODAY:
