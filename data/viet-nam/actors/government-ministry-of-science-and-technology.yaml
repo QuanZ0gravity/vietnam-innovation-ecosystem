@@ -1,15 +1,22 @@
 id: government-ministry-of-science-and-technology
 name:
-  vi: Ministry of Science and Technology
+  vi: Bộ Khoa học và Công nghệ
+  en: Ministry of Science and Technology
+alt_names:
+- Ministry of Science and Technology
+- Bộ KH&CN
+- MOST
+- MST
 type: government
 website: https://mst.gov.vn/
+description:
+  vi: Cơ quan của Chính phủ quản lý nhà nước về khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số và bưu chính, viễn thông. Các đơn vị trực thuộc gồm Cục Đổi mới sáng tạo và Cục Khởi nghiệp và Doanh nghiệp công nghệ; Bộ chủ trì Ngày Đổi mới sáng tạo Việt Nam và Techfest Việt Nam.
+  en: Government ministry responsible for state management of science, technology, innovation, digital transformation, and post and telecommunications. Its agencies include the Innovation Agency and the Agency for Startups and Technology Enterprises; it leads Vietnam Innovation Day and Techfest Vietnam.
 region: viet-nam
 verification:
-  level: unverified
+  level: source_checked
 sources:
 - indanang.vn
 - Website chính thức
-source_url: https://indanang.vn/ecosystem-activities/vietnam-innovation-day-2026
-description:
-  vi: Bộ Khoa học và Công nghệ.
-  en: Ministry of Science and Technology.
+- Bộ KH&CN (english.mst.gov.vn)
+source_url: https://english.mst.gov.vn/

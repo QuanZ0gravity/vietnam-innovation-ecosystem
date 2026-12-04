@@ -1,10 +1,26 @@
 id: government-innovation-agency
 name:
-  vi: Innovation Agency
+  vi: Cục Đổi mới sáng tạo (Bộ KH&CN)
+  en: Innovation Agency (Ministry of Science and Technology)
+alt_names:
+- Innovation Agency
+- SATI
+- State Agency for Technology and Innovation
+- State Agency for Technology Innovation
+- SATI, Ministry of Science and Technology
+- Cục Phát triển công nghệ và Đổi mới sáng tạo
 type: government
+website: https://sati.gov.vn/
+address: 113 Trần Duy Hưng, Hà Nội, Việt Nam
+description:
+  vi: Cơ quan thuộc Bộ Khoa học và Công nghệ giúp Bộ trưởng quản lý nhà nước về ứng dụng, phát triển công nghệ và đổi mới sáng tạo; đơn vị tổ chức Ngày Đổi mới sáng tạo Việt Nam. Hình thành từ việc hợp nhất Cục Phát triển công nghệ và Đổi mới sáng tạo (SATI) với Vụ Ứng dụng công nghệ và Tiến bộ kỹ thuật.
+  en: Agency under the Ministry of Science and Technology that assists the Minister in state management of technology application, technology development and innovation, and organises Vietnam Innovation Day. Formed by merging the State Agency for Technology Innovation (SATI) with the Department of Technology Application and Technical Progress.
 region: viet-nam
 verification:
-  level: unverified
+  level: source_checked
 sources:
 - indanang.vn
-source_url: https://indanang.vn/ecosystem-activities/vietnam-innovation-day-2026
+- Website chính thức (sati.gov.vn, tiêu đề "Cục Đổi mới sáng tạo – State Agency for Technology and Innovation")
+- Bộ KH&CN (english.mst.gov.vn), trang State Agency for Technology Innovation và bài 06/05/2026 ghi ông Nguyễn Mai Dương là Director General of the Innovation Agency
+- Viettimes, lãnh đạo các cục, vụ sau hợp nhất của Bộ KH&CN
+source_url: https://english.mst.gov.vn/innovation-driver-of-new-growth-model-197260506151140887.htm
